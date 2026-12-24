@@ -109,11 +109,8 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
-  // Check if we're on a blog detail page
-  const isBlogDetailPage = location.pathname.startsWith('/blog/');
-  
-  // Always show white background on blog detail pages
-  const shouldShowWhiteBg = scrolled || isBlogDetailPage;
+  // The home page opens on a dark photo; every other page gets the white bar at once
+  const shouldShowWhiteBg = scrolled || location.pathname !== '/';
 
   const langToggle = (
     <button
