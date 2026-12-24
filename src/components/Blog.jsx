@@ -151,8 +151,7 @@ const Blog = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
                 
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-[11px] font-semibold uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
                   {t(blogPosts[0].badge)}
                 </span>
 
@@ -188,8 +187,7 @@ const Blog = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
                 
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-[11px] font-semibold uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
                   {t(blogPosts[1].badge)}
                 </span>
 
@@ -224,8 +222,7 @@ const Blog = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
                   
-                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-[11px] font-semibold uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
                   {t(post.badge)}
                 </span>
 

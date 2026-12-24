@@ -124,7 +124,7 @@ const Services = () => {
                       <img 
                         src={service.image} 
                         alt={service.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                       {/* Gradient Overlay - Stronger */}
                       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/80" />

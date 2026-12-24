@@ -4,6 +4,7 @@
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
  *     posts carry along their bottom cut off (the lowest 12.8%), 1200px wide
  *   - media/hero-1200.webp, media/hero-2000.webp: the hero background at two widths
+ *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
  * Run after adding a project:  npm run media
  */
 const fs = require('fs');
@@ -43,6 +44,19 @@ async function main() {
   const hero = path.join(pub, 'hero-bg.webp');
   await save(hero, path.join(out, 'hero-1200.webp'), 1200, { quality: 74 });
   await save(hero, path.join(out, 'hero-2000.webp'), 2000, { quality: 74 });
+  fs.mkdirSync(path.join(out, 'steps'), { recursive: true });
+  const panes = {
+    survey: ['Survey', 604, 2, 594, 452],
+    load: ['Load Analysis', 656, 2, 542, 574],
+    simulation: ['System Simulation', 536, 372, 662, 522],
+    monitoring: ['Monitoring', 2, 2, 686, 584],
+  };
+  for (const [name, [file, left, top, width, height]] of Object.entries(panes)) {
+    await sharp(path.join(pub, 'Process', `${file}.webp`))
+      .extract({ left, top, width, height })
+      .webp({ quality: 82, effort: 6 })
+      .toFile(path.join(out, 'steps', `${name}.webp`));
+  }
   console.log(`media: ${photos.length} project photos`);
 }
 

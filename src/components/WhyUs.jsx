@@ -39,30 +39,30 @@ const WhyUs = () => {
   return (
     <section 
       id="why-us" 
-      className="py-20 lg:py-28 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden"
-      style={{
-        backgroundImage: `url(/bg.png)`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
+      className="py-20 lg:py-28 bg-gray-50 overflow-hidden"
     >
-      {/* Overlay for better text readability */}
-      <div className="absolute inset-0 bg-white/80"></div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title={t('สิ่งที่คุณจะได้รับเมื่อเลือก', 'What you get when you choose')}
           highlight="KB SOLAR"
         />
 
         {/* Features Grid */}
-        <StaggerContainer className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-16" staggerDelay={0.15}>
+        <div className="grid lg:grid-cols-12 gap-6 mb-6">
+        <img
+          src="/bg.png"
+          alt={t('ครูบอลและทีมช่าง KB Solar หน้างานติดตั้ง', 'Kru Ball and the KB Solar team at an installation')}
+          loading="lazy"
+          width="865"
+          height="602"
+          className="lg:col-span-5 w-full h-full max-h-[320px] lg:max-h-none object-cover object-[55%_50%] rounded-2xl"
+        />
+        <StaggerContainer className="lg:col-span-7 grid md:grid-cols-2 gap-6" staggerDelay={0.1}>
           {features.map((feature, idx) => (
             <StaggerItem key={idx} className="h-full">
-              <div className="card-kb flex gap-4 p-6 lg:p-7 h-full">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-2xl bg-kb-orange flex items-center justify-center shadow-lg">
+              <div className="card-kb p-6 h-full">
+                <div className="mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-kb-orange flex items-center justify-center">
                     <feature.icon className="w-6 h-6 text-white" />
                   </div>
                 </div>
@@ -74,6 +74,7 @@ const WhyUs = () => {
             </StaggerItem>
           ))}
         </StaggerContainer>
+        </div>
 
         {/* Warranty Bar */}
         <FadeUp delay={0.3}>
