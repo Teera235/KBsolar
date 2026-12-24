@@ -216,6 +216,417 @@ const rawProjects = [
     ]
   },
   {
+    id: 66, slug: 'sigenergy-5kw-ev-charger-pathum-thani-66', category: 'residential', date: '18-12-2026-2',
+    title: 'Sigenergy 5kW + EV Charger', location: 'ปทุมธานี',
+    description: { th: 'ระบบ Sigenergy 5kW 1 Phase พร้อมที่ชาร์จรถไฟฟ้า AC 7kW ใช้ไฟจากหลังคาทั้งในบ้านและชาร์จรถตอนกลางวัน', en: 'Sigenergy 5kW 1 Phase with a 7kW AC EV charger, using rooftop power for the home and for daytime car charging.' },
+    systemSize: '6.5', annualEnergy: '9,750', costSaving: '3,500',
+    images: ['/projects/18-12-2026-2/1.webp', '/projects/18-12-2026-2/2.webp', '/projects/18-12-2026-2/3.webp', '/projects/18-12-2026-2/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 5kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F' },
+      { name: 'EV AC Charger', detail: '7kW' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 10 แผง', en: 'AIKO 650W x 10 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'EV Charger 2 ปี', en: 'EV Charger 2 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 76, slug: 'sigenergy-25kw-3-phase-battery-54kwh-bangkok-76', category: 'residential', date: '11-12-2026',
+    title: 'Sigenergy 25kW 3 Phase + Battery 54kWh', location: 'กรุงเทพมหานคร',
+    description: { th: 'บ้านย่านตลิ่งชัน ระบบ Sigenergy 25kW 3 Phase แบตเตอรี่ 9kWh จำนวน 6 ลูก ติดตั้งไว้ในบ้านได้ แผงเต็มหลังคา 40 แผง', en: 'A home in Taling Chan: Sigenergy 25kW 3 Phase with six 9kWh batteries installed indoors and 40 panels across the roof.' },
+    systemSize: '27', annualEnergy: '40,500', costSaving: '14,000 - 15,000', payback: '5-6',
+    images: ['/projects/11-12-2026/1.webp', '/projects/11-12-2026/2.webp', '/projects/11-12-2026/3.webp', '/projects/11-12-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW 3 Phase' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 6 ลูก', en: 'Sigenergy 9kWh x 6 units' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 675W x 40 แผง', en: 'AIKO 675W x 40 panels' } }
+    ],
+    warranty: [
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+    ]
+  },
+  {
+    id: 75, slug: 'sigenergy-25kw-3-phase-battery-54kwh-shop-amnat-charoen-75', category: 'commercial', date: '2-12-2026',
+    title: 'Sigenergy 25kW 3 Phase + Battery 54kWh', location: 'อำนาจเจริญ',
+    description: { th: 'ร้านอักษรสาส์น เพิ่มระบบ Sigenergy 25kW 3 Phase และแบตเตอรี่ 54kWh ทำงานร่วมกับ Hoymiles 16kW ชุดเดิม ค่าไฟจากราว 20,000 เหลือราว 1,000 บาทต่อเดือน', en: 'A stationery shop that added Sigenergy 25kW 3 Phase and 54kWh of batteries alongside its existing Hoymiles 16kW. Bills went from about 20,000 to about 1,000 THB a month.' },
+    systemSize: '20', annualEnergy: '30,000', costSaving: '19,000', payback: '4-5',
+    images: ['/projects/2-12-2026/1.webp', '/projects/2-12-2026/2.webp', '/projects/2-12-2026/3.webp', '/projects/2-12-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW 3 Phase' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 6 ลูก', en: 'Sigenergy 9kWh x 6 units' } },
+      { name: 'Solar Panel', detail: { th: 'LONGi Hi-MO X10 x 30 แผง', en: 'LONGi Hi-MO X10 x 30 panels' } },
+      { name: 'Inverter', detail: { th: 'Hoymiles 16kW (ชุดเดิม)', en: 'Hoymiles 16kW (existing)' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 74, slug: 'sigenergy-10kw-battery-9kwh-ev-charger-pathum-thani-74', category: 'residential', date: '19-10-2026',
+    title: 'Sigenergy 10kW + Battery 9kWh + EV Charger', location: 'ปทุมธานี',
+    description: { th: 'บ้านที่ลำลูกกา ระบบ Sigenergy 10kW 1 Phase แบบแขวนผนัง แบตเตอรี่ 9kWh พร้อมที่ชาร์จรถไฟฟ้า DC 12.5kW และตาข่ายกันนกใต้แผง', en: 'A home in Lam Luk Ka: wall-mounted Sigenergy 10kW 1 Phase with a 9kWh battery, a 12.5kW DC EV charger and bird netting under the panels.' },
+    systemSize: '9.45', annualEnergy: '14,175',
+    images: ['/projects/19-10-2026/1.webp', '/projects/19-10-2026/2.webp', '/projects/19-10-2026/3.webp', '/projects/19-10-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'EV DC Charger', detail: '12.5kW' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 675W x 14 แผง', en: 'AIKO 675W x 14 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 65, slug: 'sigenergy-10kw-battery-9kwh-upgrade-samut-prakan-65', category: 'residential', date: '18-10-2026',
+    title: 'Sigenergy 10kW + Battery 9kWh', location: 'สมุทรปราการ',
+    description: { th: 'ปรับปรุงระบบโซลาร์เดิมของบ้าน รื้อแผงเก่าออก เปลี่ยนเป็น Sigenergy 10kW พร้อมแบตเตอรี่ 9kWh และติดตาข่ายกันนกใต้แผง', en: 'An upgrade of an existing home system: old panels removed, replaced with Sigenergy 10kW and a 9kWh battery, plus bird netting under the panels.' },
+    systemSize: '6.5', annualEnergy: '9,750',
+    images: ['/projects/18-10-2026/1.webp', '/projects/18-10-2026/2.webp', '/projects/18-10-2026/3.webp', '/projects/18-10-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 10 แผง', en: 'AIKO 650W x 10 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 64, slug: 'sigenergy-10kw-battery-9kwh-samut-prakan-64', category: 'residential', date: '16-09-2026',
+    title: 'Sigenergy 10kW + Battery 9kWh', location: 'สมุทรปราการ',
+    description: { th: 'ระบบ Sigenergy 10kW 1 Phase พร้อมแบตเตอรี่ 9kWh เก็บไฟส่วนเกินไว้ใช้ช่วงที่ไม่มีแดด และสำรองไฟในชุดเดียวกัน', en: 'Sigenergy 10kW 1 Phase with a 9kWh battery: surplus power stored for after sunset, with backup in the same unit.' },
+    systemSize: '9.38', annualEnergy: '14,070',
+    images: ['/projects/16-09-2026/1.webp', '/projects/16-09-2026/2.webp', '/projects/16-09-2026/3.webp', '/projects/16-09-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F 22K' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 14 แผง', en: 'AIKO 670W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 73, slug: 'sigenergy-10kw-battery-27kwh-ev-charger-chachoengsao-73', category: 'residential', date: '8-09-2026',
+    title: 'Sigenergy 10kW + Battery 27kWh + EV Charger', location: 'ฉะเชิงเทรา',
+    description: { th: 'บ้านที่พนมสารคาม ระบบ Sigenergy 10kW 1 Phase แบตเตอรี่ 9kWh จำนวน 3 ลูก พร้อมที่ชาร์จรถไฟฟ้า DC 25kW ที่ดึงไฟจากรถกลับมาใช้ในบ้านได้ (V2H)', en: 'A home in Phanom Sarakham: Sigenergy 10kW 1 Phase with three 9kWh batteries and a 25kW DC EV charger that can feed power from the car back to the home (V2H).' },
+    systemSize: '9.1', annualEnergy: '13,650',
+    images: ['/projects/8-09-2026/1.webp', '/projects/8-09-2026/2.webp', '/projects/8-09-2026/3.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 3 ลูก', en: 'Sigenergy 9kWh x 3 units' } },
+      { name: 'EV DC Charger', detail: '25kW V2H' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 14 แผง', en: 'AIKO 650W x 14 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 72, slug: 'hybrid-8kw-battery-16kwh-carport-chachoengsao-72', category: 'residential', date: '2-09-2026',
+    title: 'Hybrid 8kW + Battery 16kWh', location: 'ฉะเชิงเทรา',
+    description: { th: 'บ้านที่แปลงยาวที่ไฟตกบ่อย ใช้แผงโซลาร์ทำเป็นหลังคาโรงรถ ระบบ Solis Hybrid 8kW พร้อมแบตเตอรี่ 16kWh และตู้สลับไฟอัตโนมัติ', en: 'A home in Plaeng Yao with frequent voltage drops: the panels form a carport roof, with Solis Hybrid 8kW, a 16kWh battery and an automatic transfer switch.' },
+    systemSize: '9.17', annualEnergy: '13,755',
+    images: ['/projects/2-09-2026/1.webp', '/projects/2-09-2026/2.webp', '/projects/2-09-2026/3.webp', '/projects/2-09-2026/4.webp'],
+    equipment: [
+      { name: 'Inverter', detail: 'Solis Hybrid 8kW' },
+      { name: 'Battery', detail: 'LVTOPSUN G4 16kWh' },
+      { name: 'ATS', detail: { th: 'ตู้สลับไฟอัตโนมัติ', en: 'Automatic transfer switch' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 655W x 14 แผง', en: 'AIKO 655W x 14 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 63, slug: 'sigenergy-10kw-battery-18kwh-ev-charger-bangkok-63', category: 'residential', date: '25-08-2026',
+    title: 'Sigenergy 10kW + Battery 18kWh + EV Charger', location: 'กรุงเทพมหานคร',
+    description: { th: 'ระบบ Sigenergy 10kW 1 Phase แบตเตอรี่รวม 18kWh พร้อมที่ชาร์จรถไฟฟ้า DC 25kW คุมการใช้ไฟทั้งบ้านในระบบเดียว', en: 'Sigenergy 10kW 1 Phase with 18kWh of batteries and a 25kW DC EV charger, all managed as one system.' },
+    systemSize: '9.1', annualEnergy: '13,650',
+    images: ['/projects/25-08-2026/1.webp', '/projects/25-08-2026/2.webp', '/projects/25-08-2026/3.webp', '/projects/25-08-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+      { name: 'EV DC Charger', detail: '25kW' },
+      { name: 'Solar Panel', detail: { th: 'LONGi 650W x 14 แผง', en: 'LONGi 650W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'EV Charger 2 ปี', en: 'EV Charger 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 62, slug: 'sigenergy-5kw-battery-9kwh-nonthaburi-62', category: 'residential', date: '12-08-2026',
+    title: 'Sigenergy 5kW + Battery 9kWh', location: 'นนทบุรี',
+    description: { th: 'ระบบ Sigenergy 5kW 1 Phase พร้อมแบตเตอรี่ 9kWh ใช้ไฟจากแดดตอนกลางวัน เก็บส่วนเกินไว้ใช้ต่อ และมีไฟสำรองเมื่อไฟดับ', en: 'Sigenergy 5kW 1 Phase with a 9kWh battery: solar by day, surplus stored for later, and backup during outages.' },
+    systemSize: '6.7', annualEnergy: '10,050',
+    images: ['/projects/12-08-2026/1.webp', '/projects/12-08-2026/2.webp', '/projects/12-08-2026/3.webp', '/projects/12-08-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 5kW 1 Phase' },
+      { name: 'Gateway', detail: 'Home Single Phase 12K' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 10 แผง', en: 'AIKO 670W x 10 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 61, slug: 'sigenergy-20kw-battery-9kwh-chonburi-61', category: 'residential', date: '5-08-2026', lead: 3,
+    title: 'Sigenergy 20kW + Battery 9kWh', location: 'ชลบุรี',
+    description: { th: 'ระบบ Sigenergy 20kW พร้อมแบตเตอรี่ 9kWh ติดแผง 14 แผงบนหลังคาเมทัลชีท ลดค่าไฟและมีไฟสำรอง', en: 'Sigenergy 20kW with a 9kWh battery and 14 panels on a metal-sheet roof, for lower bills and backup power.' },
+    systemSize: '9.38', annualEnergy: '14,070',
+    images: ['/projects/5-08-2026/1.webp', '/projects/5-08-2026/2.webp', '/projects/5-08-2026/3.webp', '/projects/5-08-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 20kW' },
+      { name: 'Gateway', detail: 'Home Single Phase 12K' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 14 แผง', en: 'AIKO 670W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 60, slug: 'sigenergy-20kw-3-phase-battery-36kwh-bangkok-60', category: 'residential', date: '3-08-2026', lead: 3,
+    title: 'Sigenergy 20kW 3 Phase + Battery 36kWh', location: 'กรุงเทพมหานคร',
+    description: { th: 'ระบบ Sigenergy 20kW 3 Phase แบตเตอรี่ 9kWh จำนวน 4 ลูก สำหรับบ้านหลังใหญ่ที่ใช้ไฟมาก', en: 'Sigenergy 20kW 3 Phase with four 9kWh batteries, for a large home with high power use.' },
+    systemSize: '22.78', annualEnergy: '34,170',
+    images: ['/projects/3-08-2026/1.webp', '/projects/3-08-2026/2.webp', '/projects/3-08-2026/3.webp', '/projects/3-08-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 20kW 3 Phase' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 4 ลูก', en: 'Sigenergy 9kWh x 4 units' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 34 แผง', en: 'AIKO 670W x 34 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 71, slug: 'sigenergy-25kw-3-phase-resort-ev-station-kanchanaburi-71', category: 'hotel', date: '3-08-2026-2',
+    title: 'Sigenergy 25kW 3 Phase + EV Station', location: 'กาญจนบุรี',
+    description: { th: 'ทับทิมสยาม ริเวอร์แคว รีสอร์ท ติดโซลาร์ 60 แผง แบตเตอรี่ 45kWh ลดค่าไฟและรับมือไฟตกไฟดับ พร้อมเปิดสถานีชาร์จรถไฟฟ้าให้คนทั่วไปใช้ผ่านแอป', en: 'Tubtim Siam River Kwai Resort: 60 panels and 45kWh of batteries to cut bills and ride through outages, plus an EV charging station open to the public through an app.' },
+    systemSize: '40.2', annualEnergy: '60,300',
+    images: ['/projects/3-08-2026-2/1.webp', '/projects/3-08-2026-2/2.webp', '/projects/3-08-2026-2/3.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW 3 Phase' },
+      { name: 'Gateway', detail: 'C120-6' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 5 ลูก', en: 'Sigenergy 9kWh x 5 units' } },
+      { name: 'EV DC Charger', detail: '25kW' },
+      { name: 'EV AC Charger', detail: { th: '22kW x 2 ตู้', en: '22kW x 2 units' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 60 แผง', en: 'AIKO 670W x 60 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 59, slug: 'sigenergy-10kw-battery-18kwh-bangkok-59', category: 'residential', date: '28-07-2026', lead: 3,
+    title: 'Sigenergy 10kW + Battery 18kWh', location: 'กรุงเทพมหานคร',
+    description: { th: 'ระบบ Sigenergy 10kW 1 Phase แบตเตอรี่ 9kWh จำนวน 2 ลูก เก็บไฟไว้ใช้กลางคืนและใช้ต่อได้เมื่อไฟดับ', en: 'Sigenergy 10kW 1 Phase with two 9kWh batteries, storing power for the night and for outages.' },
+    systemSize: '9.38', annualEnergy: '14,070',
+    images: ['/projects/28-07-2026/1.webp', '/projects/28-07-2026/2.webp', '/projects/28-07-2026/3.webp', '/projects/28-07-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F 22K' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 14 แผง', en: 'AIKO 670W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 58, slug: 'sigenergy-10kw-battery-9kwh-nakhon-ratchasima-58', category: 'residential', date: '19-07-2026',
+    title: 'Sigenergy 10kW + Battery 9kWh', location: 'นครราชสีมา',
+    description: { th: 'งานบ้านเราที่โคราช ระบบ Sigenergy 10kW 1 Phase พร้อมแบตเตอรี่ 9kWh ผลิตไฟใช้เองและมีไฟสำรองเมื่อไฟขัดข้อง', en: 'A job in our home province: Sigenergy 10kW 1 Phase with a 9kWh battery, making its own power with backup for outages.' },
+    systemSize: '9.1', annualEnergy: '13,650',
+    images: ['/projects/19-07-2026/1.webp', '/projects/19-07-2026/2.webp', '/projects/19-07-2026/3.webp', '/projects/19-07-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F 22K' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 14 แผง', en: 'AIKO 650W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 57, slug: 'hybrid-8kw-battery-16kwh-nakhon-ratchasima-57', category: 'residential', date: '16-07-2026',
+    title: 'Hybrid 8kW + Battery 16kWh', location: 'นครราชสีมา',
+    description: { th: 'ระบบ Solis Hybrid On-Off Grid 8kW พร้อมแบตเตอรี่ 16kWh ใช้ไฟจากแดดตอนกลางวัน และสำรองไว้ใช้กลางคืนหรือเมื่อไฟดับ', en: 'Solis Hybrid On-Off Grid 8kW with a 16kWh battery: solar by day, stored power at night or during outages.' },
+    systemSize: '9.1', annualEnergy: '13,650',
+    images: ['/projects/16-07-2026/1.webp', '/projects/16-07-2026/2.webp', '/projects/16-07-2026/3.webp', '/projects/16-07-2026/4.webp'],
+    equipment: [
+      { name: 'Inverter', detail: 'Solis Hybrid 8kW' },
+      { name: 'Battery', detail: 'LV TOPSUN G4 16kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 14 แผง', en: 'AIKO 650W x 14 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Inverter 5 ปี', en: 'Inverter 5 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 70, slug: 'sigenergy-25kw-3-phase-battery-45kwh-ev-charger-ubon-ratchathani-70', category: 'residential', date: '16-07-2026-2',
+    title: 'Sigenergy 25kW 3 Phase + Battery 45kWh + EV Charger', location: 'อุบลราชธานี',
+    description: { th: 'บ้านและห้องเย็นที่เดชอุดม ระบบ Sigenergy 25kW 3 Phase แบตเตอรี่ 45kWh พร้อมที่ชาร์จรถไฟฟ้า DC 25kW ที่ดึงไฟจากรถกลับมาใช้ในบ้านได้ (V2H)', en: 'A home with a cold room in Det Udom: Sigenergy 25kW 3 Phase with 45kWh of batteries and a 25kW DC EV charger that can feed power from the car back to the home (V2H).' },
+    systemSize: '26.2', annualEnergy: '39,300',
+    images: ['/projects/16-07-2026-2/1.webp', '/projects/16-07-2026-2/2.webp', '/projects/16-07-2026-2/3.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW 3 Phase' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 5 ลูก', en: 'Sigenergy 9kWh x 5 units' } },
+      { name: 'EV DC Charger', detail: '25kW V2H' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 655W กว่า 40 แผง', en: 'AIKO 655W, over 40 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 56, slug: 'sigenergy-on-grid-5kw-pathum-thani-56', category: 'residential', date: '12-07-2026', lead: 3,
+    title: 'Sigenergy On-Grid 5kW', location: 'ปทุมธานี',
+    description: { th: 'ระบบ Sigenergy On-Grid 5kW ที่ตำบลบางคูวัด ใช้ไฟจากแดดลดค่าไฟช่วงกลางวัน', en: 'Sigenergy On-Grid 5kW in Bang Khu Wat, using solar power to cut daytime electricity bills.' },
+    systemSize: '6.7', annualEnergy: '10,050',
+    images: ['/projects/12-07-2026/1.webp', '/projects/12-07-2026/2.webp', '/projects/12-07-2026/3.webp', '/projects/12-07-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 5kW 1 Phase' },
+      { name: 'Gateway', detail: 'Home Single Phase 12K' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 10 แผง', en: 'AIKO 670W x 10 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 55, slug: 'sigenergy-25kw-3-phase-ev-charger-nakhon-pathom-55', category: 'residential', date: '7-07-2026', lead: 4,
+    title: 'Sigenergy 25kW 3 Phase + EV Charger', location: 'นครปฐม',
+    description: { th: 'ระบบ Sigenergy 25kW 3 Phase แบตเตอรี่ 9kWh จำนวน 2 ลูก พร้อมที่ชาร์จรถไฟฟ้า DC 25kW มีไฟใช้ต่อเมื่อไฟดับหรือไฟตก', en: 'Sigenergy 25kW 3 Phase with two 9kWh batteries and a 25kW DC EV charger, keeping power on through outages and voltage drops.' },
+    systemSize: '12.06', annualEnergy: '18,090',
+    images: ['/projects/7-07-2026/1.webp', '/projects/7-07-2026/2.webp', '/projects/7-07-2026/3.webp', '/projects/7-07-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW 3 Phase' },
+      { name: 'Gateway', detail: 'Home 3 Phase 30K' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+      { name: 'EV DC Charger', detail: '25kW' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 18 แผง', en: 'AIKO 670W x 18 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'EV Charger 2 ปี', en: 'EV Charger 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+    ]
+  },
+  {
+    id: 69, slug: 'sigenergy-25kw-3-phase-battery-54kwh-tofu-nakhon-pathom-69', category: 'commercial', date: '3-07-2026',
+    title: 'Sigenergy 25kW 3 Phase + Battery 54kWh', location: 'นครปฐม',
+    description: { th: 'ร้านเต้าหู้ต้ามู่ เพิ่มระบบ Sigenergy 25kW และแบตเตอรี่ 54kWh ทำงานร่วมกับโซลาร์ชุดเดิม ให้การผลิตเดินต่อได้เมื่อไฟขัดข้อง', en: 'Ta Mu tofu makers added Sigenergy 25kW and 54kWh of batteries alongside their existing solar, so production keeps going when the grid fails.' },
+    systemSize: '12.06', annualEnergy: '18,090',
+    images: ['/projects/3-07-2026/1.webp', '/projects/3-07-2026/2.webp', '/projects/3-07-2026/3.webp', '/projects/3-07-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 25kW' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 6 ลูก', en: 'Sigenergy 9kWh x 6 units' } },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 18 แผง', en: 'AIKO 670W x 18 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 68, slug: 'sigenergy-10kw-battery-9kwh-smart-home-chiang-mai-68', category: 'residential', date: '29-06-2026',
+    title: 'Sigenergy 10kW + Battery 9kWh', location: 'เชียงใหม่',
+    description: { th: 'บ้านย่านสันทราย-แม่โจ้ ระบบ Sigenergy 10kW 1 Phase แบตเตอรี่ 9kWh ต่อกับ Smart Home และตั้งชาร์จรถไฟฟ้าอัตโนมัติจากไฟโซลาร์', en: 'A home in the San Sai and Mae Jo area: Sigenergy 10kW 1 Phase with a 9kWh battery, linked to a smart home that charges the car automatically.' },
+    systemSize: '6.7', annualEnergy: '10,050',
+    images: ['/projects/29-06-2026/1.webp', '/projects/29-06-2026/2.webp', '/projects/29-06-2026/3.webp', '/projects/29-06-2026/4.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+      { name: 'Gateway', detail: 'HomePro SP-F' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 670W x 10 แผง', en: 'AIKO 670W x 10 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 67, slug: 'sigenergy-10kw-3-phase-ev-charger-pak-chong-67', category: 'residential', date: '1-06-2026',
+    title: 'Sigenergy 10kW 3 Phase + EV Charger', location: 'นครราชสีมา',
+    description: { th: 'บ้านที่ปากช่อง ระบบ Sigenergy 10kW 3 Phase แบตเตอรี่ 9kWh จำนวน 2 ลูก พร้อมที่ชาร์จรถไฟฟ้า DC 25kW ใช้แดดส่วนเกินชาร์จรถ', en: 'A home in Pak Chong: Sigenergy 10kW 3 Phase with two 9kWh batteries and a 25kW DC EV charger that runs on surplus solar.' },
+    systemSize: '9', annualEnergy: '13,500',
+    images: ['/projects/1-06-2026/1.webp', '/projects/1-06-2026/2.webp', '/projects/1-06-2026/3.webp'],
+    equipment: [
+      { name: 'Controller', detail: 'Sigen 10kW 3 Phase' },
+      { name: 'Gateway', detail: 'C60-2' },
+      { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+      { name: 'EV DC Charger', detail: '25kW V2X' },
+      { name: 'Solar Panel', detail: { th: 'Neo Star 500W x 18 แผง', en: 'Neo Star 500W x 18 panels' } }
+    ],
+    warranty: []
+  },
+  {
+    id: 54, slug: 'hybrid-5kw-battery-9kwh-chiang-mai-54', category: 'residential', date: '15-01-2026', lead: 5, skip: 2,
+    title: 'Hybrid 5kW + Battery 9kWh', location: 'เชียงใหม่',
+    description: { th: 'บ้านสวนที่เชียงใหม่ ระบบ Solis Hybrid On-Off Grid 5kW พร้อมแบตเตอรี่ 9kWh และ Optimizer ใช้ไฟได้ทั้งกลางวันและกลางคืน', en: 'A garden home in Chiang Mai: Solis Hybrid On-Off Grid 5kW with a 9kWh battery and optimizers, powered day and night.' },
+    systemSize: '6.5', annualEnergy: '9,750',
+    images: ['/projects/15-01-2026/1.webp', '/projects/15-01-2026/2.webp', '/projects/15-01-2026/3.webp', '/projects/15-01-2026/4.webp', '/projects/15-01-2026/5.webp'],
+    equipment: [
+      { name: 'Inverter', detail: 'Solis Hybrid On-Off Grid 5kW 1 Phase' },
+      { name: 'Gateway', detail: 'Home Single Phase 12K' },
+      { name: 'Battery', detail: 'Sigenergy 9kWh' },
+      { name: 'Optimizer', detail: 'AndSolar' },
+      { name: 'Solar Panel', detail: { th: 'AIKO 650W x 10 แผง', en: 'AIKO 650W x 10 panels' } }
+    ],
+    warranty: [
+      { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+      { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+      { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+      { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+      { th: 'Optimizer 25 ปี', en: 'Optimizers 25 years' },
+      { th: 'แผง 12-30 ปี', en: 'Panels 12-30 years' },
+    ]
+  },
+  {
     id: 1, slug: 'hybrid-5kw-smart-optimizer-uttaradit-1', category: 'residential', date: '21-02-2025', lead: 4,
     title: 'Hybrid 5kW + Smart Optimizer', location: 'อุตรดิตถ์',
     description: { th: 'ระบบ Hybrid 5kW On-Off Grid พร้อม Smart Optimizer ดูการทำงานรายแผงได้ มีระบบ Rapid Shutdown และสำรองไฟขณะไฟดับ', en: 'Hybrid 5kW On-Off Grid system with Smart Optimizers for panel-level monitoring, Rapid Shutdown, and backup power during outages.' },
@@ -1026,6 +1437,10 @@ const provinceSlugs = {
   'นครราชสีมา': 'nakhon-ratchasima',
   'ขอนแก่น': 'khon-kaen',
   'นครปฐม': 'nakhon-pathom',
+  'เชียงใหม่': 'chiang-mai',
+  'กาญจนบุรี': 'kanchanaburi',
+  'อุบลราชธานี': 'ubon-ratchathani',
+  'อำนาจเจริญ': 'amnat-charoen',
   'สิงห์บุรี': 'sing-buri',
   'ลพบุรี': 'lopburi',
   'มหาสารคาม': 'maha-sarakham',

@@ -303,9 +303,11 @@ const Projects = () => {
                                   <span className="bg-kb-orange text-kb-dark text-[10px] px-1.5 py-0.5 rounded font-bold">
                                     {project.systemSize} kWp
                                   </span>
-                                  <span className="text-[10px] text-green-600 font-medium">
-                                    ฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}
-                                  </span>
+                                  {project.costSaving && (
+                                    <span className="text-[10px] text-green-600 font-medium">
+                                      ฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
 
@@ -457,7 +459,7 @@ const Projects = () => {
                                       <span className="text-[10px] text-kb-gray">{getCategoryName(project.category)}</span>
                                     </div>
                                     <p className="font-bold text-sm text-kb-dark truncate">{tx(project.title)}</p>
-                                    <p className="text-xs text-green-600 font-medium">฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}</p>
+                                    {project.costSaving && <p className="text-xs text-green-600 font-medium">฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}</p>}
                                   </div>
                                 </div>
                               );
@@ -604,7 +606,7 @@ const Projects = () => {
                       {[
                         { label: t('ขนาดระบบ', 'System size'), value: selectedProject.systemSize, unit: 'kWp' },
                         { label: t('พลังงานต่อปี', 'Annual energy'), value: selectedProject.annualEnergy, unit: t('kWh/ปี', 'kWh/yr') },
-                        { label: t('ประหยัดต่อเดือน', 'Monthly saving'), value: selectedProject.costSaving.split(' - ')[0], unit: t('บาท', 'THB') },
+                        selectedProject.costSaving && { label: t('ประหยัดต่อเดือน', 'Monthly saving'), value: selectedProject.costSaving.split(' - ')[0], unit: t('บาท', 'THB') },
                         selectedProject.payback && { label: t('คืนทุน', 'Payback'), value: selectedProject.payback, unit: t('ปี', 'years') },
                       ].filter(Boolean).map((item, i, all) => (
                         <div key={item.label} className={`border-t-2 border-kb-orange pt-3 ${all.length === 3 && i === 2 ? 'col-span-2' : ''}`}>
@@ -627,12 +629,14 @@ const Projects = () => {
                     </div>
 
                     <div className="pb-4">
+                      {selectedProject.warranty.length > 0 && (<>
                       <h4 className="font-bold text-kb-dark mb-3">{t('การรับประกัน', 'Warranty')}</h4>
                       <ul className="space-y-1.5 text-[15px] text-kb-dark">
                         {selectedProject.warranty.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2.5"><Check className="w-4 h-4 mt-1 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />{t(item)}</li>
                         ))}
                       </ul>
+                      </>)}
                       <Link to={`/projects/${selectedProject.slug}`} className="btn-kb mt-8">{t('เปิดหน้าเต็มของงานนี้', 'Open the full page')}</Link>
                     </div>
                   </div>
