@@ -163,7 +163,7 @@ for (const page of pages) {
   meta('og:type', page.type); meta('og:url', SITE + page.url); meta('og:title', page.title);
   meta('og:description', page.description); meta('og:image', SITE + page.image); meta('og:image:alt', page.title);
   meta('twitter:url', SITE + page.url); meta('twitter:title', page.title); meta('twitter:description', page.description); meta('twitter:image', SITE + page.image);
-  if (page.url !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*hero-2000[^>]*>|<link rel="preload"[^>]*teacher\.webp[^>]*>/g, '');
+  if (page.url !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*sky-2000[^>]*>|<link rel="preload"[^>]*teacher\.webp[^>]*>/g, '');
   if (page.schema) html = swap(html, /<\/head>/, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': page.schema }).replace(/</g, '\\u003c')}</script></head>`);
   html = swap(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`);
   const file = path.join(build, page.file);

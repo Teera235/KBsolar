@@ -27,14 +27,11 @@ const HomePage = () => {
 
   useEffect(() => {
     const target = location.state?.scrollTo || location.hash.slice(1);
-    if (target) {
-      setTimeout(() => {
-        const element = document.getElementById(target);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
-    }
+    if (!target) return undefined;
+    // Jump straight there: a smooth scroll down this long page gets cut off. The second jump corrects for photos loading above.
+    const jump = () => document.getElementById(target)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const timers = [100, 700].map((ms) => setTimeout(jump, ms));
+    return () => timers.forEach(clearTimeout);
   }, [location]);
 
   return (

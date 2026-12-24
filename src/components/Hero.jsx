@@ -35,13 +35,13 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="on-dark relative min-h-screen flex flex-col overflow-hidden bg-kb-dark mobile-full-width bg-section-mobile">
+    <section id="home" className="relative min-h-screen flex flex-col overflow-hidden bg-white mobile-full-width bg-section-mobile">
       {/* Photo + Kru Ball. */}
       <div className="relative flex-1 flex">
         <div className="absolute inset-0">
           <img
-            src="/media/hero-2000.webp"
-            srcSet="/media/hero-1200.webp 1200w, /media/hero-2000.webp 2000w"
+            src="/media/sky-2000.webp"
+            srcSet="/media/sky-1200.webp 1200w, /media/sky-2000.webp 2000w"
             sizes="100vw"
             fetchpriority="high"
             alt=""
@@ -66,12 +66,12 @@ const Hero = () => {
             initial={reduceMotion ? false : 'hidden'}
             animate="visible"
           >
-            <motion.h1 className="text-[2.5rem] sm:text-6xl lg:text-[4.75rem] font-bold text-white !leading-[1.14]" variants={itemVariants}>
-              <span className="block text-kb-orange">KB Solar Energy</span>
+            <motion.h1 className="text-[2.5rem] sm:text-6xl lg:text-[4.75rem] font-bold text-kb-dark !leading-[1.14]" variants={itemVariants}>
+              <span className="block text-[#EA580C]">KB Solar Energy</span>
               <span className="block">{t('Solar Solution', 'Complete Solar')} <span className="inline-block">{t('ครบวงจร', 'Solutions')}</span></span>
             </motion.h1>
 
-            <motion.p className="mt-6 text-white/85 text-lg lg:text-xl !leading-relaxed max-w-[34rem]" variants={itemVariants}>
+            <motion.p className="mt-6 text-gray-700 text-lg lg:text-xl !leading-relaxed max-w-[34rem]" variants={itemVariants}>
               {t(
                 'ออกแบบ ติดตั้ง และให้คำปรึกษาระบบโซลาร์เซลล์แบบครบวงจร ด้วยทีมวิศวกรมืออาชีพ พร้อมบริการหลังการขายที่ใส่ใจ',
                 'End-to-end solar design, installation and consulting by a professional engineering team, with attentive after-sales service.'
@@ -90,17 +90,17 @@ const Hero = () => {
 
             <motion.ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-2.5 max-w-[34rem]" variants={itemVariants}>
               {features.map((feature) => (
-                <li key={feature} className="flex items-center gap-2.5 text-white/90 text-[15px]">
-                  <Check className="w-4 h-4 text-kb-orange flex-shrink-0" strokeWidth={3} />
+                <li key={feature} className="flex items-center gap-2.5 text-kb-dark text-[15px]">
+                  <Check className="w-4 h-4 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />
                   {feature}
                 </li>
               ))}
             </motion.ul>
 
-            <motion.p className="mt-9 text-white/80 text-base lg:text-lg flex flex-wrap items-baseline gap-x-7 gap-y-1 pr-16 sm:pr-0" variants={itemVariants}>
+            <motion.p className="mt-9 text-gray-700 text-base lg:text-lg flex flex-wrap items-baseline gap-x-7 gap-y-1 pr-16 sm:pr-0" variants={itemVariants}>
               {stats.map((stat) => (
                 <span key={stat.label} className="whitespace-nowrap">
-                  <CountUp value={stat.value} className="font-heading font-bold text-white text-2xl lg:text-3xl mr-2" />{stat.label}
+                  <CountUp value={stat.value} className="font-heading font-bold text-kb-dark text-2xl lg:text-3xl mr-2" />{stat.label}
                 </span>
               ))}
             </motion.p>

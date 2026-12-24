@@ -2,23 +2,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { useLang } from '../i18n';
 
+/** Words the browser wrongly splits at a line end; invisible joiners keep each one whole on screen. */
+const UNBROKEN = ['ออนกริด', 'ออฟกริด', 'ไฮบริด', 'เม้าท์ติ้ง', 'โซลาร์เซลล์', 'โซล่าเซลล์'];
+export const keepWords = (text) => UNBROKEN.reduce((s, w) => s.replaceAll(w, w.replace(/[ก-ฮเ-ไ]/g, (c, i) => (i ? `\u2060${c}` : c))), String(text));
+
 /**
  * Section heading used by every section: large, left-aligned, one colour. The subtitle sits to its
  * right on wide screens, or under it with `stacked`. `title` + `highlight` are one sentence in two
  * parts: a space goes between them in English, and in Thai only next to Latin text.
  */
-export function SectionHeading({ title, highlight, subtitle, dark = false, stacked = false, className = '' }) {
+export function SectionHeading({ title, highlight, subtitle, stacked = false, className = '' }) {
   const { lang } = useLang();
   const latinEdge = /[A-Za-z0-9]$/.test(String(title || '')) || /^[A-Za-z0-9]/.test(String(highlight || ''));
   const gap = title && highlight && (lang === 'en' || latinEdge) ? ' ' : '';
   return (
     <div className={`mb-10 lg:mb-14 ${stacked ? '' : 'lg:flex lg:items-end lg:justify-between lg:gap-16'} ${className}`}>
-      <h2 className={`max-w-3xl text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold !leading-[1.25] ${dark ? 'text-white' : 'text-kb-dark'}`}>
+      <h2 className={`max-w-3xl text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold !leading-[1.25] text-kb-dark`}>
         {/* Two whole phrases with a break point between them, so Thai wraps there and not mid-word */}
         {title && <span className="inline-block">{title}</span>}{gap}<wbr />{highlight && <span className="inline-block">{highlight}</span>}
       </h2>
       {subtitle && (
-        <p className={`mt-4 text-base sm:text-lg leading-relaxed max-w-md ${stacked ? '' : 'lg:mt-0 lg:pb-2 lg:w-[24rem] lg:flex-shrink-0'} ${dark ? 'text-white/70' : 'text-gray-600'}`}>
+        <p className={`mt-4 text-base sm:text-lg leading-relaxed max-w-md ${stacked ? '' : 'lg:mt-0 lg:pb-2 lg:w-[24rem] lg:flex-shrink-0'} text-gray-600`}>
           {subtitle}
         </p>
       )}

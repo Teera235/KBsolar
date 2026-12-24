@@ -109,17 +109,17 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
-  // The home page opens on a dark photo; every other page gets the white bar at once
+  // The home page opens on a photo; every other page gets the white bar at once
   const shouldShowWhiteBg = scrolled || location.pathname !== '/';
 
-  const onColor = shouldShowWhiteBg ? 'text-kb-orange-dark' : 'text-kb-orange';
+  const onColor = 'text-kb-orange-dark';
 
   const langToggle = (
     <button
       onClick={() => setLang(lang === 'th' ? 'en' : 'th')}
       aria-label={lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'}
       className={`text-sm font-semibold whitespace-nowrap px-3 py-1.5 rounded-full border transition-colors ${
-        shouldShowWhiteBg ? 'border-gray-300 text-kb-dark hover:border-kb-orange' : 'border-white/40 text-white hover:border-white'
+        shouldShowWhiteBg ? 'border-gray-300 text-kb-dark hover:border-kb-orange' : 'border-kb-dark/30 bg-white/60 text-kb-dark hover:border-kb-orange'
       }`}
     >
       <span className={lang === 'th' ? onColor : 'opacity-75'}>TH</span>
@@ -143,7 +143,7 @@ const Navbar = () => {
               className="h-10 sm:h-12 w-auto rounded-lg"
             />
             <div>
-              <span className={`font-heading font-bold text-lg sm:text-xl whitespace-nowrap ${shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'}`}>
+              <span className={`font-heading font-bold text-lg sm:text-xl whitespace-nowrap text-kb-dark`}>
                 KB Solar Energy
               </span>
             </div>
@@ -159,7 +159,7 @@ const Navbar = () => {
                 className={`font-medium whitespace-nowrap transition-all duration-300 hover:text-kb-orange relative ${
                   activeSection === link.id && location.pathname === '/'
                     ? onColor
-                    : shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'
+                    : 'text-kb-dark'
                 }`}
               >
                 {link.name}
@@ -185,7 +185,7 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t('ปิดเมนู', 'Close menu') : t('เปิดเมนู', 'Open menu')}
             aria-expanded={isOpen}
-            className={`p-2 rounded-lg ${shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'}`}
+            className={`p-2 rounded-lg text-kb-dark`}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

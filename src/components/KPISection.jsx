@@ -53,36 +53,36 @@ const KPISection = () => {
     { title: t('บริการครบวงจร', 'End-to-End Service'), text: t('ฟรีสำรวจหน้างาน ออกแบบระบบ ขออนุญาตการไฟฟ้า ติดตั้งโดยทีมช่างมืออาชีพ และบำรุงรักษาระบบอย่างสม่ำเสมอ', 'Free site survey, system design, utility permit applications, installation by professional technicians, and regular system maintenance.') },
   ];
 
-  const big = 'font-heading font-bold text-white';
+  const big = 'font-heading font-bold text-kb-dark';
 
   return (
-    <section className="bg-kb-dark on-dark overflow-hidden mobile-full-width">
-      {/* One photo, one number. The picture melts into the navy that carries the rest of the section. */}
+    <section className="bg-white overflow-hidden mobile-full-width">
+      {/* One photo, one number. The picture melts into the white that carries the rest of the section. */}
       <div className="relative">
         <img
-          src="/media/scene/dusk.webp"
-          alt={t('แผงโซลาร์บนหลังคายามเย็น ผลงานของ KB Solar', 'A KB Solar rooftop at dusk')}
+          src="/media/scene/roof.webp"
+          alt={t('แผงโซลาร์บนหลังคาใต้ท้องฟ้าใส ผลงานของ KB Solar', 'A KB Solar rooftop under a clear sky')}
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover object-[50%_100%]"
         />
-        <div className="absolute inset-0 dusk-shade" />
+        <div className="absolute inset-0 sky-shade" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix pt-20 lg:pt-28 pb-4 min-h-[44rem] lg:min-h-[62rem] flex flex-col justify-between">
           <div>
-            <h2 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold text-white !leading-[1.25]">
+            <h2 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold text-kb-dark !leading-[1.25]">
               <span className="inline-block">{t('ทำไมต้องติดตั้ง', 'Why go')}</span>{t('', ' ')}<wbr /><span className="inline-block">{t('โซลาร์เซลล์?', 'solar?')}</span>
             </h2>
-            <p className="mt-3 text-white/90 text-lg lg:text-xl">{t('ประหยัดค่าไฟ และสร้างพลังงานสะอาด', 'Save on electricity and make clean energy')}</p>
+            <p className="mt-3 text-gray-700 text-lg lg:text-xl">{t('ประหยัดค่าไฟ และสร้างพลังงานสะอาด', 'Save on electricity and make clean energy')}</p>
           </div>
 
           <div className="mt-40 lg:flex lg:items-end lg:gap-14">
             <p className="flex-shrink-0">
-              <CountUp value="168" className={`${big} block text-[8.5rem] sm:text-[13rem] lg:text-[19rem] leading-[.78] tracking-[-.05em]`} />
-              <span className="block mt-6 lg:mt-9 text-white text-xl lg:text-2xl font-semibold">{t('แห่ง ที่เราติดตั้งระบบ Sigenergy', 'Sigenergy systems we installed')} <span className="whitespace-nowrap">{t('ในปี 2569', 'in 2026')}</span></span>
+              <CountUp value="168" className={`font-heading font-bold text-kb-orange block text-[8.5rem] sm:text-[13rem] lg:text-[19rem] leading-[.78] tracking-[-.05em]`} />
+              <span className="block mt-6 lg:mt-9 text-kb-dark text-xl lg:text-2xl font-semibold">{t('แห่ง ที่เราติดตั้งระบบ Sigenergy', 'Sigenergy systems we installed')} <span className="whitespace-nowrap">{t('ในปี 2569', 'in 2026')}</span></span>
             </p>
-            <p className="mt-8 lg:mt-0 text-white/80 text-xl lg:text-[1.75rem] !leading-[1.65] max-w-xl">
+            <p className="mt-8 lg:mt-0 text-gray-700 text-xl lg:text-[1.75rem] !leading-[1.65] max-w-xl">
               {t('รวมเป็นแบตเตอรี่ ', 'That adds up to ')}<span className={`${big} whitespace-nowrap`}>3.5+ MWh</span>
               {t(' ', ' of batteries and ')}<span className="whitespace-nowrap">{t('และแผงโซลาร์ ', '')}<span className={big}>3+ MW</span></span>
-              {t(' ลูกค้าคืนทุนจากค่าไฟที่ประหยัดได้ภายใน ', ' of solar panels. Savings on the bill pay the system back within ')}<span className="font-heading font-bold text-kb-orange whitespace-nowrap">{t('4-6 ปี', '4-6 years')}</span>
+              {t(' ลูกค้าคืนทุนจากค่าไฟที่ประหยัดได้ภายใน ', ' of solar panels. Savings on the bill pay the system back within ')}<span className="font-heading font-bold text-kb-orange-dark whitespace-nowrap">{t('4-6 ปี', '4-6 years')}</span>
             </p>
           </div>
         </div>
@@ -100,12 +100,12 @@ const KPISection = () => {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:py-32">
           <div className="lg:w-[42%] mt-8 lg:mt-0">
-            <h3 className="text-3xl lg:text-5xl font-bold text-white !leading-[1.3]">{t('ทำไมต้องเลือก', 'Why choose')} <span className="inline-block">KB Solar</span></h3>
+            <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.3]">{t('ทำไมต้องเลือก', 'Why choose')} <span className="inline-block">KB Solar</span></h3>
             <div className="mt-8 lg:mt-12 space-y-8 lg:space-y-10">
               {benefits.map((b) => (
                 <div key={b.title}>
-                  <h4 className="text-white font-bold text-xl lg:text-2xl mb-2">{b.title}</h4>
-                  <p className="text-white/75 text-base lg:text-lg leading-relaxed">{b.text}</p>
+                  <h4 className="text-kb-dark font-bold text-xl lg:text-2xl mb-2">{b.title}</h4>
+                  <p className="text-gray-700 text-base lg:text-lg leading-relaxed">{b.text}</p>
                 </div>
               ))}
             </div>
@@ -114,19 +114,21 @@ const KPISection = () => {
       </div>
 
       {/* One customer at a time, big enough to read */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix py-20 lg:py-32">
-        <h3 className="text-lg lg:text-xl font-semibold text-kb-orange">{t('เสียงจากลูกค้าจริง', 'What our customers say')}</h3>
-        <blockquote aria-live="polite" className="mt-5 lg:min-h-[13.5rem] max-w-5xl font-heading font-medium text-white text-2xl lg:text-[2.5rem] !leading-[1.5]">“{review.text}”</blockquote>
+      <div className="bg-kb-peach mt-16 lg:mt-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix py-20 lg:py-28">
+        <h3 className="text-lg lg:text-xl font-semibold text-kb-orange-dark">{t('เสียงจากลูกค้าจริง', 'What our customers say')}</h3>
+        <blockquote aria-live="polite" className="mt-5 lg:min-h-[13.5rem] max-w-5xl font-heading font-medium text-kb-dark text-2xl lg:text-[2.5rem] !leading-[1.5]">“{review.text}”</blockquote>
         <div className="mt-8 flex items-center justify-between gap-6">
-          <p className="text-white font-semibold text-lg">
+          <p className="text-kb-dark font-semibold text-lg">
             {review.name}
-            <span className="block text-white/65 text-base font-normal">{review.role}</span>
+            <span className="block text-gray-600 text-base font-normal">{review.role}</span>
           </p>
           <div className="flex gap-2 flex-shrink-0">
             <button type="button" onClick={() => step(-1)} aria-label={t('รีวิวก่อนหน้า', 'Previous review')} className="btn-round"><ArrowLeft className="w-5 h-5" /></button>
             <button type="button" onClick={() => step(1)} aria-label={t('รีวิวถัดไป', 'Next review')} className="btn-round"><ArrowRight className="w-5 h-5" /></button>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

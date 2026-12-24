@@ -481,12 +481,12 @@ const Calculator = () => {
                 <p className="text-sm text-gray-500">{calculationProgress}% {t('เสร็จแล้ว', 'complete')}</p>
               </motion.div>
             ) : !results ? (
-              <div className="relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-end bg-kb-dark">
-                <img src="/media/scene/garage.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/10 to-transparent" />
+              <div className="relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-start bg-white">
+                <img src="/media/scene/home.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-b from-white via-white/60 to-transparent to-45%" />
                 <div className="relative p-6 lg:p-10">
-                  <h3 className="text-3xl lg:text-4xl font-bold text-white !leading-[1.3]">{t('พร้อมคำนวณ', 'Ready to calculate')}</h3>
-                  <p className="mt-2 text-white/80 text-lg">{t('กรอกข้อมูลแล้วกดคำนวณ', 'Fill in the form and press Calculate')}</p>
+                  <h3 className="text-3xl lg:text-4xl font-bold text-kb-dark !leading-[1.3]">{t('พร้อมคำนวณ', 'Ready to calculate')}</h3>
+                  <p className="mt-2 text-gray-700 text-lg">{t('กรอกข้อมูลแล้วกดคำนวณ', 'Fill in the form and press Calculate')}</p>
                 </div>
               </div>
             ) : (
@@ -498,7 +498,7 @@ const Calculator = () => {
               >
                 {/* Success Header */}
                 <motion.div 
-                  className="bg-kb-dark rounded-2xl p-6 text-white mb-6"
+                  className="bg-kb-peach rounded-2xl p-6 text-kb-dark mb-6"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -513,7 +513,7 @@ const Calculator = () => {
                     </motion.div>
                     <div>
                       <h3 className="text-xl font-bold">{t('คำนวณเสร็จแล้ว!', 'Calculation complete!')}</h3>
-                      <p className="text-green-100">{t('ระบบโซลาร์เซลล์ที่เหมาะสมกับคุณ', 'The right solar system for you')}</p>
+                      <p className="text-gray-700">{t('ระบบโซลาร์เซลล์ที่เหมาะสมกับคุณ', 'The right solar system for you')}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -526,7 +526,7 @@ const Calculator = () => {
                     { id: 'projection', label: t('25 ปี', '25 years') },
                   ].map((tab) => (
                     <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                      className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-kb-dark text-white' : 'text-gray-600 hover:bg-gray-50'}`}>
+                      className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-kb-orange text-kb-dark' : 'text-gray-600 hover:bg-gray-50'}`}>
                       {tab.label}
                     </button>
                   ))}

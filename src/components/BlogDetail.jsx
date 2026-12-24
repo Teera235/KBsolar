@@ -2,8 +2,10 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Battery, Grid, Zap, ArrowLeft, Home, Phone, Calculator as CalcIcon } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useLang } from '../i18n';
+import { keepWords } from './ui';
 import { blogPosts } from '../data/posts';
 import NewsDetail from './NewsDetail';
+import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { usePageTitle } from '../seo';
@@ -658,18 +660,18 @@ const BlogDetail = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Orange Header with Blog Title */}
-      <div className="bg-kb-dark mt-20">
+      <div className="bg-kb-light mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            <p className="text-2xl sm:text-3xl font-bold text-white">{t('บทความ', 'Blog')}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-kb-dark">{t('บทความ', 'Blog')}</p>
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-sm text-white/90">
-              <Link to="/" className="hover:text-white transition-colors flex items-center gap-1">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Link to="/" className="hover:text-kb-orange-dark transition-colors flex items-center gap-1">
                 <Home className="w-4 h-4" />
                 {t('หน้าหลัก', 'Home')}
               </Link>
               <span>/</span>
-              <Link to="/blog" className="hover:text-white transition-colors">
+              <Link to="/blog" className="hover:text-kb-orange-dark transition-colors">
                 {t('บทความ', 'Blog')}
               </Link>
             </div>
@@ -689,7 +691,7 @@ const BlogDetail = () => {
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-kb-dark mb-6 leading-tight">
-            {blog.title}
+            {keepWords(blog.title)}
           </h1>
           <p className="text-xl sm:text-2xl text-gray-600 leading-relaxed mb-6">
             {blog.subtitle}
@@ -746,7 +748,7 @@ const BlogDetail = () => {
                   className={index > 0 ? 'mt-16 pt-16 border-t border-gray-200' : ''}
                 >
                   <h2 className="text-3xl sm:text-4xl font-bold text-kb-dark mb-8 leading-tight">
-                    {section.title}
+                    {keepWords(section.title)}
                   </h2>
 
                   {section.isList ? (
@@ -924,22 +926,7 @@ const BlogDetail = () => {
                 </div>
               </section>
 
-              {/* Bottom CTA */}
-              <div className="mt-16 pt-16 border-t border-gray-200 text-center">
-                <h3 className="text-2xl font-bold text-kb-dark mb-4">
-                  {t('พร้อมเริ่มต้นแล้วหรือยัง?', 'Ready to get started?')}
-                </h3>
-                <p className="text-gray-600 mb-8 text-lg">
-                  {t('ปรึกษาฟรีกับทีมผู้เชี่ยวชาญของเรา เราพร้อมช่วยคุณออกแบบระบบที่เหมาะสมที่สุด', 'Get a free consultation with our specialists. We will help you design the system that suits you best.')}
-                </p>
-                <button
-                  onClick={() => navigate('/', { state: { scrollTo: 'contact' } })}
-                  className="bg-kb-orange text-kb-dark px-10 py-4 rounded-lg font-bold hover:bg-orange-400 transition-all inline-flex items-center gap-2 text-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  {t('ติดต่อเราเลย', 'Contact Us Now')}
-                </button>
-              </div>
+              <AskBox about={blog.title} className="mt-16" />
             </article>
           </div>
 

@@ -11,20 +11,20 @@ const CTABand = () => {
   };
 
   return (
-    <section className="section-dark on-dark overflow-hidden">
+    <section className="bg-kb-orange text-kb-dark overflow-hidden">
       <div className="grid lg:grid-cols-2">
         <div className="px-4 sm:px-6 lg:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] py-16 lg:py-28 flex flex-col justify-center">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold !leading-[1.25] text-white">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold !leading-[1.25] text-kb-dark">
             <span className="inline-block">{t('พร้อมลดค่าไฟ', 'Ready to cut')}</span>{t('', ' ')}<wbr /><span className="inline-block">{t('แล้วหรือยัง?', 'your power bill?')}</span>
           </h2>
-          <p className="mt-5 text-lg text-white/75 leading-relaxed max-w-lg">
+          <p className="mt-5 text-lg text-kb-dark leading-relaxed max-w-lg">
             {t(
               'ปรึกษาและสำรวจหน้างานฟรี ออกแบบระบบให้ตามการใช้ไฟจริง',
               'Free consultation and site survey, with a system designed around how you actually use power.'
             )}
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
-            <button type="button" onClick={scrollToContact} className="btn-kb btn-kb-lg">
+            <button type="button" onClick={scrollToContact} className="btn-kb btn-kb-white btn-kb-lg">
               {t('ขอใบเสนอราคาฟรี', 'Get a free quote')}
               <ArrowRight className="w-5 h-5" />
             </button>
@@ -33,9 +33,9 @@ const CTABand = () => {
               {t('แชทผ่าน LINE', 'Chat on LINE')}
             </a>
           </div>
-          <a href="tel:0872500566" className="mt-7 inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+          <a href="tel:0872500566" className="mt-7 inline-flex items-center gap-2 text-kb-dark hover:underline underline-offset-4">
             <Phone className="w-4 h-4" />
-            {t('หรือโทร', 'Or call')} <span className="font-semibold text-white">087-250-0566</span>
+            {t('หรือโทร', 'Or call')} <span className="font-semibold">087-250-0566</span>
           </a>
         </div>
         <img

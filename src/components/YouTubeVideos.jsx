@@ -51,11 +51,10 @@ const YouTubeVideos = () => {
   };
 
   return (
-    <section id="videos" className="section-dark on-dark py-20 lg:py-28">
+    <section id="videos" className="bg-kb-light py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SectionHeading
-          dark
           title={t('วิดีโอรีวิว', 'Project Review')}
           highlight={t('ผลงาน', 'Videos')}
           subtitle={t('รวมวิดีโอรีวิวการติดตั้งจริง พร้อมอธิบายระบบอย่างละเอียด จากช่อง i am teacher', 'Reviews of real installations with detailed system explanations, from the i am teacher channel')}
@@ -119,8 +118,8 @@ const YouTubeVideos = () => {
 
           {/* Title under the picture: the thumbnail already has its own words */}
           <div className="mt-5">
-            <h3 className="text-white text-xl lg:text-3xl font-bold mb-2 !leading-snug">{videos[0].title}</h3>
-            <p className="text-white/65 text-base lg:text-lg leading-relaxed">{videos[0].description}</p>
+            <h3 className="text-kb-dark text-xl lg:text-3xl font-bold mb-2 !leading-snug">{videos[0].title}</h3>
+            <p className="text-gray-600 text-base lg:text-lg leading-relaxed">{videos[0].description}</p>
           </div>
         </motion.div>
 
@@ -151,10 +150,10 @@ const YouTubeVideos = () => {
               </div>
 
               <div className="pt-4">
-                <h3 className="text-white text-lg font-semibold leading-snug group-hover:text-orange-300 transition-colors line-clamp-2">
+                <h3 className="text-kb-dark text-lg font-semibold leading-snug group-hover:text-kb-orange-dark transition-colors line-clamp-2">
                   {video.title}
                 </h3>
-                <p className="text-white/65 text-[15px] mt-1.5 line-clamp-2">{video.description}</p>
+                <p className="text-gray-600 text-[15px] mt-1.5 line-clamp-2">{video.description}</p>
               </div>
             </motion.div>
           ))}

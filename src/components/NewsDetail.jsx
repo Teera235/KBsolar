@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
+import { keepWords } from './ui';
 import { blogPosts } from '../data/posts';
+import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 
@@ -21,14 +22,10 @@ const NewsDetail = ({ post }) => {
             <span className="mx-2">/</span>
             <Link to="/blog" className="hover:text-kb-orange-dark">{t('ข่าวและบทความ', 'News and articles')}</Link>
           </nav>
-          <h1 className="mt-5 text-3xl lg:text-[2.75rem] font-bold text-kb-dark !leading-[1.35]">{t(post.title)}</h1>
+          <h1 className="mt-5 text-3xl lg:text-[2.75rem] font-bold text-kb-dark !leading-[1.35]">{keepWords(t(post.title))}</h1>
           <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed">{t(post.description)}</p>
 
-          <h2 className="mt-10 text-xl font-bold text-kb-dark">{t('อยากรู้ว่าบ้านหรือธุรกิจของคุณควรใช้ระบบไหน?', 'Which system suits your home or business?')}</h2>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ถามครูบอลทาง LINE', 'Ask Kru Ball on LINE')}</a>
-            <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />087-250-0566</a>
-          </div>
+          <AskBox about={t(post.title)} className="mt-10" />
         </div>
       </article>
 
