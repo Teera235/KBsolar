@@ -1,4 +1,4 @@
-// Articles that answer what people ask before buying. Prices are the package prices in components/Packages.jsx:
+// Articles that answer what people ask before buying. Prices are the package prices in data/prices.js:
 // change both together. Government rules and tariffs change: check `sources` again, then move `updated`.
 // `jobs` are ids from data/projects.js shown under the article.
 export const guides = [
