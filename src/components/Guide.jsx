@@ -9,6 +9,7 @@ import { Crumbs, JobGrid, Opening, useTop, wrap } from './ProjectPages';
 import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
+import { photo } from '../photo';
 
 const linkStyle = 'font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark';
 
@@ -18,7 +19,7 @@ export const PostGrid = ({ posts }) => {
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
       {posts.map((p) => (
         <Link key={p.slug} to={`/blog/${p.slug}`} className="group">
-          <div className="card-kb-img rounded-2xl h-56"><img src={p.image} alt="" loading="lazy" className="w-full h-full object-cover" /></div>
+          <div className="card-kb-img rounded-2xl h-56"><img loading="lazy" {...photo(p.image, '(max-width: 639px) 66vw, 380px')} alt="" className="w-full h-full object-cover" /></div>
           <h3 className="mt-4 text-xl font-bold text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors">{t(p.title)}</h3>
           <p className="mt-2 text-gray-600 leading-relaxed line-clamp-3">{t(p.description)}</p>
         </Link>

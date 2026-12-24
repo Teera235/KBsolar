@@ -20,10 +20,9 @@ const AboutUs = () => {
   return (
     <section id="about" className="bg-kb-light overflow-hidden">
       <div className="grid lg:grid-cols-2">
-        <img
+        <img loading="lazy"
           src="/media/scene/kruball.webp"
           alt={t('ครูบอลกับระบบที่ติดตั้งเสร็จแล้ว', 'Kru Ball beside a finished installation')}
-          loading="lazy"
           className="w-full h-[24rem] sm:h-[34rem] lg:h-full object-cover object-[78%_30%]"
         />
         <div className="px-4 sm:px-6 lg:pl-16 xl:pl-20 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] py-14 lg:py-28">
@@ -62,10 +61,9 @@ const AboutUs = () => {
 
       {/* The four principles, said as one sentence */}
       <div className="grid lg:grid-cols-2">
-        <img
+        <img loading="lazy"
           src="/media/scene/survey.webp"
           alt={t('ช่าง KB Solar อธิบายระบบให้ลูกค้าที่วัด', 'A KB Solar technician explains the system to customers at a temple')}
-          loading="lazy"
           className="w-full h-[22rem] sm:h-[30rem] lg:h-full lg:min-h-[38rem] object-cover lg:order-2"
         />
         <div className="px-4 sm:px-6 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] py-14 lg:py-24 flex flex-col justify-center">

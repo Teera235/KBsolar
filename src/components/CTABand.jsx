@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
+import { photo } from '../photo';
 
 /** Closing band with a real roof photo that leads into the contact form. */
 const CTABand = () => {
@@ -38,10 +39,9 @@ const CTABand = () => {
             {t('หรือโทร', 'Or call')} <span className="font-semibold">087-250-0566</span>
           </a>
         </div>
-        <img
-          src="/media/work/16-12-2026-2-2.webp"
+        <img loading="lazy"
+          {...photo('/media/work/16-12-2026-2-2.webp', '(max-width: 1023px) 100vw, 50vw')}
           alt={t('แผงโซลาร์บนหลังคาบ้านที่ KB Solar ติดตั้ง มุมมองจากโดรน', 'Drone view of a home solar roof installed by KB Solar')}
-          loading="lazy"
           className="w-full h-72 sm:h-96 lg:h-full lg:min-h-[36rem] object-cover"
         />
       </div>

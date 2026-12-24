@@ -35,10 +35,9 @@ const WhyUs = () => {
         <SectionHeading title={t('สิ่งที่คุณจะได้รับเมื่อเลือก', 'What you get when you choose')} highlight="KB SOLAR" />
 
       </div>
-      <img
+      <img loading="lazy"
         src="/media/scene/team.webp"
         alt={t('ครูบอลและทีมช่าง KB Solar หน้างานติดตั้ง', 'Kru Ball and the KB Solar team at an installation')}
-        loading="lazy"
         className="w-full h-80 sm:h-[30rem] lg:h-auto lg:aspect-[5/3] lg:max-h-[62rem] object-cover object-[50%_32%]"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

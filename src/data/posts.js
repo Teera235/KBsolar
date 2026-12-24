@@ -92,7 +92,7 @@ export const blogPosts = [
       th: 'ระบบโซล่าเซลล์แบบอิสระที่ไม่ต้องพึ่งพาการไฟฟ้า (Solar Cell Rooftop Home) มีแบตเตอรี่เก็บพลังงาน',
       en: 'A standalone solar system that does not depend on the utility (Solar Cell Rooftop Home), with batteries to store energy.'
     },
-    image: '/Blog/off-grid.webp',
+    image: '/media/work/14-07-2025-4.webp',
     slug: 'off-grid-solar-system'
   },
   {
@@ -109,7 +109,7 @@ export const blogPosts = [
       th: 'ระบบโซล่าเซลล์ที่ผสมผสาน (Solar Panels Hybrid) สามารถใช้พลังงานจากโซลาร์เซลล์ แบตเตอรี่ และโครงข่ายการไฟฟ้าร่วมกันได้',
       en: 'A combined solar system (Solar Panels Hybrid) that can use power from solar panels, batteries and the utility grid together.'
     },
-    image: '/Blog/hrbrid.webp',
+    image: '/media/work/27-10-2025-4.webp',
     slug: 'hybrid-solar-system'
   }
 ];

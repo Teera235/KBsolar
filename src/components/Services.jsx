@@ -68,7 +68,7 @@ const Services = () => {
           {services.map((service) => (
             <article key={service.title} className="group snap-start w-[82vw] sm:w-[400px] lg:w-[430px] flex-shrink-0">
               <div className="card-kb-img rounded-2xl h-64 sm:h-[320px] bg-gray-100">
-                <img src={service.image} alt={service.title} loading="lazy" className="w-full h-full object-cover object-top" />
+                <img loading="lazy" src={service.image} alt={service.title} className="w-full h-full object-cover object-top" />
               </div>
               <h3 className="mt-6 text-xl lg:text-2xl font-bold text-kb-dark !leading-snug">{service.title}</h3>
               <p className="mt-2.5 text-gray-600 leading-relaxed">{service.description}</p>

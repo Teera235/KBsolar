@@ -10,6 +10,7 @@ import BlogDetail from './BlogDetail';
 import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
+import { photo } from '../photo';
 
 export const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -39,7 +40,7 @@ export const ContactButtons = () => {
 /** Light opening with the photo melting into it. */
 export const Opening = ({ image, alt, children }) => (
   <header className="bg-kb-light text-kb-dark relative overflow-hidden pt-20">
-    <img src={image} alt={alt} className="fade-left w-full h-72 sm:h-96 object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:h-full" />
+    <img {...photo(image, '(max-width: 1023px) 120vw, 62vw')} alt={alt} className="fade-left w-full h-72 sm:h-96 object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:h-full" />
     <div className={`${wrap} relative pt-5 pb-14 lg:py-24 lg:min-h-[38rem] lg:flex lg:items-center`}>
       <div className="lg:w-[52%]">{children}</div>
     </div>
@@ -53,7 +54,7 @@ export const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-8 lg:gap-y-12">
       {jobs.map((p) => (
         <Link key={p.id} to={`/projects/${p.slug}`} className="group">
-          <div className="card-kb-img rounded-2xl aspect-[4/3]"><img src={p.images[0]} alt="" loading="lazy" className="w-full h-full object-cover" /></div>
+          <div className="card-kb-img rounded-2xl aspect-[4/3]"><img loading="lazy" {...photo(p.images[0], '(max-width: 639px) 66vw, 380px')} alt="" className="w-full h-full object-cover" /></div>
           <Heading className="mt-4 text-base lg:text-xl font-bold text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors">{tx(p.title)}</Heading>
           <p className="mt-1 text-gray-600">{t(placeName(p.location))} <span className="ml-2 font-semibold text-kb-dark whitespace-nowrap">{p.systemSize} kWp</span></p>
         </Link>
@@ -156,7 +157,7 @@ const Job = ({ job }) => {
 
         <section aria-label={t('ภาพหน้างาน', 'Photos from the job')} className="grid grid-cols-2 lg:flex">
           {job.images.slice(1).map((src, i) => (
-            <img key={src} src={src} alt={`${heading} ${i + 2}`} loading="lazy" className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto lg:h-[30rem] object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
+            <img loading="lazy" key={src} {...photo(src, '(max-width: 1023px) 110vw, 50vw')} alt={`${heading} ${i + 2}`} className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto lg:h-[30rem] object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
           ))}
         </section>
 
