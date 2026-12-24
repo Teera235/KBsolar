@@ -103,7 +103,7 @@ const Job = ({ job }) => {
 
   const facts = [
     [t('กำลังแผง', 'Panel capacity'), job.systemSize, 'kWp'],
-    [t('ลดค่าไฟต่อเดือน (ประมาณ)', 'Monthly saving (estimate)'), job.costSaving, t('บาท', 'THB')],
+    job.costSaving && [t('ลดค่าไฟต่อเดือน (ประมาณ)', 'Monthly saving (estimate)'), job.costSaving, t('บาท', 'THB')],
     [t('ผลิตไฟต่อปี (ประมาณ)', 'Yearly output (estimate)'), job.annualEnergy, t('หน่วย', 'kWh')],
     job.payback && [t('คืนทุน (ประมาณ)', 'Payback (estimate)'), job.payback, t('ปี', 'years')],
   ].filter(Boolean);
@@ -137,12 +137,14 @@ const Job = ({ job }) => {
                 </div>
               ))}
             </dl>
+            {job.warranty.length > 0 && (<>
             <h2 className="mt-12 text-2xl lg:text-4xl font-bold text-kb-dark">{t('การรับประกัน', 'Warranty')}</h2>
             <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-lg text-kb-dark">
               {job.warranty.map((item, i) => (
                 <li key={i} className="flex items-start gap-3"><Check className="w-5 h-5 mt-1 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />{t(item)}</li>
               ))}
             </ul>
+            </>)}
             {article && (
               <p className="mt-10 text-lg text-gray-700">
                 {t('อยากรู้ว่าระบบแบบนี้ทำงานอย่างไร อ่าน ', 'To see how this kind of system works, read ')}

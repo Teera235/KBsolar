@@ -24,6 +24,10 @@ const provinces = {
   TH24: { th: 'ฉะเชิงเทรา', en: 'Chachoengsao' },
   TH74: { th: 'สมุทรสาคร', en: 'Samut Sakhon' },
   TH53: { th: 'อุตรดิตถ์', en: 'Uttaradit' },
+  TH50: { th: 'เชียงใหม่', en: 'Chiang Mai' },
+  TH71: { th: 'กาญจนบุรี', en: 'Kanchanaburi' },
+  TH34: { th: 'อุบลราชธานี', en: 'Ubon Ratchathani' },
+  TH37: { th: 'อำนาจเจริญ', en: 'Amnat Charoen' },
 };
 
 // Thai name -> SVG id

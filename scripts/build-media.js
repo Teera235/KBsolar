@@ -46,6 +46,7 @@ async function main() {
   const hero = source('/projects/12-05-2025/4.webp');
   await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 76, crop: true });
   await save(hero, path.join(out, 'sky-2000.webp'), 2000, { quality: 76, crop: true });
+  await save(path.join(pub, 'teacher.webp'), path.join(out, 'kruball-720.webp'), 720, { quality: 82 }); // hero cut-out on phones
   fs.mkdirSync(path.join(out, 'steps'), { recursive: true });
   const panes = {
     survey: ['Survey', 604, 2, 594, 452],

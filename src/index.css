@@ -570,18 +570,8 @@ h1, h2, h3, h4, h5, h6 {
   
   /* Images never run past the screen; their height stays what each component sets
      (a blanket height:auto stretched the footer logo to full width and emptied cover images) */
-  img:not(#home .absolute.inset-0 img) {
+  img {
     max-width: 100% !important;
-  }
-  
-  /* Mobile Hero Background Image Fix */
-  #home .absolute.inset-0 img {
-    width: 100vw !important;
-    height: 120vh !important;
-    object-fit: cover !important;
-    object-position: center top !important;
-    min-height: 120vh !important;
-    max-width: none !important;
   }
   
   /* Mobile Modal Close Button Fix */
@@ -690,7 +680,7 @@ h1, h2, h3, h4, h5, h6 {
 
   /* Hero photo: white where the words sit, clear on the roof */
   .hero-shade { background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.92) 34%, rgba(255,255,255,.35) 62%, rgba(255,255,255,0) 82%); }
-  @media (max-width: 767px) { .hero-shade { background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 70%, rgba(255,255,255,.55) 100%); } }
+  @media (max-width: 1023px) { .hero-shade { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.94) 34%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 66%); } }
 
   /* Photo that melts into the white page below it */
   .sky-shade { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.75) 14%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 52%, rgba(255,255,255,.9) 76%, #fff 88%); }
