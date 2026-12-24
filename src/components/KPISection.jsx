@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Zap, Percent, Clock, Leaf, TrendingUp, Shield, Award, Sun, Battery, Wrench } from 'lucide-react';
+import { Zap, Clock, Shield, Award, Sun, Battery, Wrench } from 'lucide-react';
 import { useLang } from '../i18n';
 import { SectionHeading, CountUp } from './ui';
 
@@ -92,28 +92,10 @@ const KPISection = () => {
     };
   }, [isPaused]);
   const kpis = [
-    { icon: Zap, value: '150,000+', unit: 'kWh', label: t('พลังงานที่ผลิต', 'Energy Generated'), mobileLabel: t('พลังงานที่ผลิตได้', 'Energy Generated'), description: t('พลังงานไฟฟ้าที่ผลิตได้ทั้งหมด', 'Total Energy Generated') },
-    { icon: Percent, value: '70', unit: '%', label: t('ลดค่าไฟฟ้า', 'Lower Electricity Bills'), description: t('ค่าไฟฟ้าที่ลดลง', 'Electricity Cost Reduction') },
-    { icon: Clock, value: '4-6', unit: t('ปี', 'years'), label: t('ระยะเวลาคืนทุน', 'Payback Time'), description: t('คืนทุนจากค่าไฟที่ประหยัดได้', 'Payback Period') },
-    { icon: Leaf, value: '85', unit: t('ตัน', 'Tons'), label: t('ลด CO₂ ต่อปี', 'CO₂ Reduced per Year'), mobileLabel: t('ลด CO₂', 'CO₂ Reduced'), description: t('การลดการปล่อยคาร์บอน', 'Carbon Reduction') }
-  ];
-
-  // eslint-disable-next-line no-unused-vars
-  const features = [
-    { icon: Sun, text: t('ใช้พลังงานสะอาด 100%', '100% clean energy'), mobileText: t('พลังงานสะอาด 100%', '100% clean energy') },
-    { icon: Battery, text: t('สำรองไฟเมื่อไฟดับ', 'Backup power during outages') },
-    { icon: TrendingUp, text: t('ค่าไฟลดทันทีที่ติดตั้ง', 'Lower bills from day one'), mobileText: t('ค่าไฟลดทันที', 'Instant savings') },
-    { icon: Shield, text: t('รับประกันยาวนาน 25 ปี', 'Long 25-year warranty'), mobileText: t('รับประกัน 25 ปี', '25-year warranty') },
-    { icon: Wrench, text: t('บริการหลังการขายตลอดชีพ', 'Lifetime after-sales service'), mobileText: t('บริการหลังการขาย', 'After-sales service') },
-    { icon: Award, text: t('อุปกรณ์มาตรฐานสากล', 'International-standard equipment'), mobileText: t('อุปกรณ์มาตรฐาน', 'Standard equipment') },
-  ];
-
-  // eslint-disable-next-line no-unused-vars
-  const achievements = [
-    { number: '50+', label: t('โปรเจกต์สำเร็จ', 'Projects completed'), mobileLabel: t('โปรเจกต์', 'Projects') },
-    { number: '100%', label: t('ลูกค้าพึงพอใจ', 'Customer satisfaction'), mobileLabel: t('พึงพอใจ', 'Satisfaction') },
-    { number: '5+', label: t('ปีประสบการณ์', 'Years of experience') },
-    { number: '500kW+', label: t('กำลังติดตั้งรวม', 'Total installed capacity'), mobileLabel: t('กำลังรวม', 'Total capacity') },
+    { icon: Sun, value: '168', unit: t('แห่ง', 'sites'), label: t('ติดตั้ง Sigenergy ปี 2026', 'Sigenergy installs in 2026'), description: t('นับเฉพาะระบบ Sigenergy', 'Sigenergy systems alone') },
+    { icon: Battery, value: '3.5+', unit: 'MWh', label: t('แบตเตอรี่ที่ติดตั้ง', 'Battery storage installed'), description: t('ความจุรวมในปี 2026', 'Total capacity in 2026') },
+    { icon: Zap, value: '3+', unit: 'MW', label: t('แผงโซลาร์ที่ติดตั้ง', 'Solar panels installed'), description: t('กำลังผลิตรวมในปี 2026', 'Total capacity in 2026') },
+    { icon: Clock, value: '4-6', unit: t('ปี', 'years'), label: t('ระยะเวลาคืนทุน', 'Payback Time'), description: t('คืนทุนจากค่าไฟที่ประหยัดได้', 'Paid back from your electricity savings') }
   ];
 
   return (
@@ -146,15 +128,15 @@ const KPISection = () => {
                 <div className="w-11 h-11 lg:w-14 lg:h-14 bg-kb-orange rounded-2xl flex items-center justify-center mb-5 lg:mb-6 shadow-lg">
                   <kpi.icon className="w-5 h-5 lg:w-7 lg:h-7 text-white" />
                 </div>
-                <div className="flex items-baseline gap-1.5 mb-3 flex-wrap">
-                  <CountUp value={kpi.value} className="text-[1.75rem] sm:text-5xl lg:text-4xl xl:text-5xl font-bold leading-none tracking-tight text-kb-accent" />
+                <div className="flex items-baseline gap-1.5 mb-3 flex-wrap sm:flex-nowrap">
+                  <CountUp value={kpi.value} className="text-[1.75rem] sm:text-5xl lg:text-[2rem] xl:text-[2.6rem] font-bold leading-none tracking-tight text-kb-accent" />
                   <span className="text-sm lg:text-lg text-white/70 font-semibold whitespace-nowrap">{kpi.unit}</span>
                 </div>
                 <p className="text-white font-bold text-sm lg:text-base break-words leading-snug kpi-label-mobile mobile-break-text mb-1.5">
                   <span className="block sm:hidden">{kpi.mobileLabel || kpi.label}</span>
                   <span className="hidden sm:block">{kpi.label}</span>
                 </p>
-                <p className="text-xs lg:text-sm text-gray-400 break-words leading-relaxed kpi-description-mobile mobile-break-text">{kpi.description}</p>
+                <p className="text-sm text-gray-300 break-words leading-relaxed kpi-description-mobile mobile-break-text">{kpi.description}</p>
               </div>
             </motion.div>
           ))}
@@ -234,7 +216,7 @@ const KPISection = () => {
                   <div>
                     <h4 className="text-white font-bold text-lg mb-2">{t('ประสบการณ์กว่า 5 ปี', 'Over 5 Years of Experience')}</h4>
                     <p className="text-gray-300 text-sm leading-relaxed">
-                      {t('ติดตั้งโซลาร์เซลล์มากกว่า 50 โครงการ ทั้งบ้านพักอาศัย โรงงาน และอาคารพาณิชย์ ด้วยทีมงานมืออาชีพและอุปกรณ์คุณภาพสูง', 'More than 50 solar projects installed across homes, factories and commercial buildings, by a professional team using high-quality equipment.')}
+                      {t('ปี 2026 ปีเดียวติดตั้งระบบ Sigenergy ไป 168 แห่ง ดูแลทั้งบ้านพักอาศัย โรงงาน และอาคารพาณิชย์ ด้วยทีมงานมืออาชีพและอุปกรณ์คุณภาพสูง', '168 Sigenergy systems installed in 2026 alone. We work on homes, factories and commercial buildings, with a professional team using high-quality equipment.')}
                     </p>
                   </div>
                 </div>

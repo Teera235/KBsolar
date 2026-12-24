@@ -26,6 +26,208 @@ const Projects = () => {
   ];
 
   const rawProjects = [
+    // 2026 jobs, from the "I am teacher" Facebook page. `date` is the posting date (also the photo folder).
+    {
+      id: 48, category: 'residential', date: '16-12-2026-2',
+      title: 'Sigenergy 20kW 3 Phase + EV Charger', location: 'กรุงเทพมหานคร',
+      description: { th: 'ระบบ Sigenergy 20kW 3 Phase แบตเตอรี่ 9kWh จำนวน 2 ลูก พร้อมที่ชาร์จรถไฟฟ้า DC 25kW ประหยัดค่าไฟได้สูงสุดประมาณ 8,000 บาท/เดือน', en: 'Sigenergy 20kW 3 Phase with two 9kWh batteries and a 25kW DC EV charger, saving up to about 8,000 THB/month.' },
+      systemSize: '22.78', annualEnergy: '34,170', costSaving: '8,000',
+      images: ['/projects/16-12-2026-2/1.webp', '/projects/16-12-2026-2/2.webp', '/projects/16-12-2026-2/3.webp', '/projects/16-12-2026-2/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 20kW 3 Phase' },
+        { name: 'Gateway', detail: 'C&I 60kW' },
+        { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+        { name: 'EV DC Charger', detail: '25kW 10m Cable CCS2' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 670W x 34 แผง', en: 'AIKO 670W x 34 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'EV Charger 2 ปี', en: 'EV Charger 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 52, category: 'residential', date: '19-12-2026',
+      title: 'SigenStor Neo 10kW 3 Phase + Battery 15kWh', location: 'ฉะเชิงเทรา',
+      description: { th: 'ระบบ SigenStor Neo 10kW 3 Phase พร้อมแบตเตอรี่ 7.5kWh จำนวน 2 ลูก ผลิตและเก็บไฟจากแสงแดดไว้ใช้ในบ้าน', en: 'SigenStor Neo 10kW 3 Phase with two 7.5kWh batteries, producing and storing solar power for the home.' },
+      systemSize: '12.15', annualEnergy: '18,225', costSaving: '5,000 - 7,000',
+      images: ['/projects/19-12-2026/1.webp', '/projects/19-12-2026/2.webp', '/projects/19-12-2026/3.webp', '/projects/19-12-2026/4.webp'],
+      equipment: [
+        { name: 'Inverter', detail: 'SigenStor Neo 10kW 3 Phase' },
+        { name: 'Battery', detail: { th: 'Sigenergy 7.5kWh x 2 ลูก', en: 'Sigenergy 7.5kWh x 2 units' } },
+        { name: 'Solar Panel', detail: { th: 'AIKO 675W x 18 แผง', en: 'AIKO 675W x 18 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Inverter 10 ปี', en: 'Inverter 10 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 51, category: 'residential', date: '19-12-2026-2',
+      title: 'Sigenergy 10kW + Battery 9kWh', location: 'นนทบุรี',
+      description: { th: 'ระบบ Sigenergy 10kW 1 Phase พร้อมแบตเตอรี่ 9kWh ใช้ไฟจากแดดตอนกลางวัน เก็บที่เหลือไว้ใช้กลางคืน และมีไฟสำรองเมื่อไฟดับ', en: 'Sigenergy 10kW 1 Phase with a 9kWh battery: solar by day, stored power at night, and backup during outages.' },
+      systemSize: '9.45', annualEnergy: '14,175', costSaving: '4,500 - 5,000',
+      images: ['/projects/19-12-2026-2/1.webp', '/projects/19-12-2026-2/2.webp', '/projects/19-12-2026-2/3.webp', '/projects/19-12-2026-2/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+        { name: 'Gateway', detail: 'Home SP-F' },
+        { name: 'Battery', detail: 'Sigenergy 9kWh' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 675W x 14 แผง', en: 'AIKO 675W x 14 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 50, category: 'residential', date: '18-12-2026',
+      title: 'Sigenergy 5kW + Battery 9kWh', location: 'สมุทรสาคร',
+      description: { th: 'ระบบ Sigenergy 5kW 1 Phase พร้อมแบตเตอรี่ 9kWh เก็บไฟส่วนเกินไว้ใช้ในช่วงที่ไม่มีแดด', en: 'Sigenergy 5kW 1 Phase with a 9kWh battery that stores surplus power for when the sun is down.' },
+      systemSize: '6.75', annualEnergy: '10,125', costSaving: '2,500 - 3,500',
+      images: ['/projects/18-12-2026/1.webp', '/projects/18-12-2026/2.webp', '/projects/18-12-2026/3.webp', '/projects/18-12-2026/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 5kW 1 Phase' },
+        { name: 'Gateway', detail: 'Home Single Phase 12K' },
+        { name: 'Battery', detail: 'Sigenergy 9kWh' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 675W x 10 แผง', en: 'AIKO 675W x 10 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 49, category: 'residential', date: '16-12-2026',
+      title: 'Sigenergy 5kW + Battery 9kWh', location: 'สมุทรปราการ',
+      description: { th: 'ระบบ Sigenergy 5kW 1 Phase พร้อมแบตเตอรี่ 9kWh ช่วยลดค่าแอร์ทั้งกลางวันและกลางคืน และมีไฟใช้ต่อเมื่อไฟดับ', en: 'Sigenergy 5kW 1 Phase with a 9kWh battery, easing air-conditioning costs day and night and keeping power on during outages.' },
+      systemSize: '6.55', annualEnergy: '9,825', costSaving: '2,500 - 3,500',
+      images: ['/projects/16-12-2026/1.webp', '/projects/16-12-2026/2.webp', '/projects/16-12-2026/3.webp', '/projects/16-12-2026/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 5kW 1 Phase' },
+        { name: 'Gateway', detail: 'Home Single Phase 12K' },
+        { name: 'Battery', detail: 'Sigenergy 9kWh' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 655W x 10 แผง', en: 'AIKO 655W x 10 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 44, category: 'residential', date: '14-12-2026-2',
+      title: 'Sigenergy 10kW 3 Phase + Battery 9kWh', location: 'ชลบุรี',
+      description: { th: 'ระบบ Sigenergy 10kW 3 Phase พร้อมแบตเตอรี่ 9kWh สำหรับบ้านไฟ 3 เฟส ใช้ไฟจากแดดได้ทั้งกลางวันและกลางคืน', en: 'Sigenergy 10kW 3 Phase with a 9kWh battery for a three-phase home, using solar power day and night.' },
+      systemSize: '9.38', annualEnergy: '14,070', costSaving: '3,500 - 4,500',
+      images: ['/projects/14-12-2026-2/1.webp', '/projects/14-12-2026-2/2.webp', '/projects/14-12-2026-2/3.webp', '/projects/14-12-2026-2/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 10kW 3 Phase' },
+        { name: 'Gateway', detail: 'Home 3 Phase 30K' },
+        { name: 'Battery', detail: 'Sigenergy 9kWh' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 670W x 14 แผง', en: 'AIKO 670W x 14 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 47, category: 'residential', date: '16-12-2026-3',
+      title: 'Sigenergy 10kW + Battery 9kWh', location: 'นนทบุรี',
+      description: { th: 'ระบบ Sigenergy 10kW 1 Phase พร้อมแบตเตอรี่ 9kWh ลดการดึงไฟจากการไฟฟ้าในช่วงเย็นและกลางคืน', en: 'Sigenergy 10kW 1 Phase with a 9kWh battery, drawing less grid power in the evening and at night.' },
+      systemSize: '6.5', annualEnergy: '9,750', costSaving: '2,500 - 3,500',
+      images: ['/projects/16-12-2026-3/1.webp', '/projects/16-12-2026-3/2.webp', '/projects/16-12-2026-3/3.webp', '/projects/16-12-2026-3/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+        { name: 'Gateway', detail: 'Home Single Phase 12K' },
+        { name: 'Battery', detail: 'Sigenergy 9kWh' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 650W x 10 แผง', en: 'AIKO 650W x 10 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 46, category: 'residential', date: '15-12-2026',
+      title: 'Sigenergy 10kW + Battery 18kWh + EV Charger', location: 'กรุงเทพมหานคร',
+      description: { th: 'ระบบ Sigenergy 10kW 1 Phase แบตเตอรี่รวม 18kWh พร้อมที่ชาร์จรถไฟฟ้า DC 12.5kW ชาร์จรถด้วยไฟจากแสงแดดโดยตรง', en: 'Sigenergy 10kW 1 Phase with 18kWh of batteries and a 12.5kW DC EV charger that charges the car straight from solar.' },
+      systemSize: '9.75', annualEnergy: '14,625', costSaving: '4,500 - 5,000',
+      images: ['/projects/15-12-2026/1.webp', '/projects/15-12-2026/2.webp', '/projects/15-12-2026/3.webp', '/projects/15-12-2026/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 10kW 1 Phase' },
+        { name: 'Gateway', detail: 'HomePro SP-F' },
+        { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+        { name: 'EV DC Charger', detail: '12.5kW' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 650W x 15 แผง', en: 'AIKO 650W x 15 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'EV Charger 2 ปี', en: 'EV Charger 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 45, category: 'residential', date: '14-12-2026',
+      title: 'Sigenergy 10kW 3 Phase + Battery 18kWh', location: 'กรุงเทพมหานคร',
+      description: { th: 'ระบบ Sigenergy 10kW 3 Phase แบตเตอรี่ 9kWh จำนวน 2 ลูก เสริม Optimizer และสวิตช์ตัดไฟฉุกเฉิน', en: 'Sigenergy 10kW 3 Phase with two 9kWh batteries, plus optimizers and an emergency cut-off switch.' },
+      systemSize: '9.38', annualEnergy: '14,070', costSaving: '3,500 - 4,500',
+      images: ['/projects/14-12-2026/1.webp', '/projects/14-12-2026/2.webp', '/projects/14-12-2026/3.webp', '/projects/14-12-2026/4.webp'],
+      equipment: [
+        { name: 'Controller', detail: 'Sigen 10kW 3 Phase' },
+        { name: 'Gateway', detail: 'C&I 60kW' },
+        { name: 'Battery', detail: { th: 'Sigenergy 9kWh x 2 ลูก', en: 'Sigenergy 9kWh x 2 units' } },
+        { name: 'Optimizer', detail: 'AMCP1200-1500' },
+        { name: 'Solar Panel', detail: { th: 'AIKO 670W x 14 แผง', en: 'AIKO 670W x 14 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Controller 10 ปี', en: 'Controller 10 years' },
+        { th: 'Gateway 2 ปี', en: 'Gateway 2 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
+    {
+      id: 53, category: 'residential', date: '24-12-2026',
+      title: 'SigenStor Neo 6kW + Battery 15kWh', location: 'พระนครศรีอยุธยา',
+      description: { th: 'ระบบ SigenStor Neo 6kW พร้อมแบตเตอรี่ 7.5kWh จำนวน 2 ลูก เก็บไฟจากแสงแดดไว้ใช้ช่วงเย็นและกลางคืน', en: 'SigenStor Neo 6kW with two 7.5kWh batteries, storing daytime solar for the evening and night.' },
+      systemSize: '6.75', annualEnergy: '10,125', costSaving: '2,500 - 3,500',
+      images: ['/projects/24-12-2026/1.webp', '/projects/24-12-2026/2.webp', '/projects/24-12-2026/3.webp', '/projects/24-12-2026/4.webp'],
+      equipment: [
+        { name: 'Inverter', detail: 'SigenStor Neo 6kW' },
+        { name: 'Battery', detail: { th: 'Sigenergy 7.5kWh x 2 ลูก', en: 'Sigenergy 7.5kWh x 2 units' } },
+        { name: 'Solar Panel', detail: { th: 'AIKO 675W x 10 แผง', en: 'AIKO 675W x 10 panels' } }
+      ],
+      warranty: [
+        { th: 'งานติดตั้ง 3 ปี', en: 'Installation 3 years' },
+        { th: 'Inverter 10 ปี', en: 'Inverter 10 years' },
+        { th: 'แบตเตอรี่ 10 ปี', en: 'Battery 10 years' },
+        { th: 'แผง 15-30 ปี', en: 'Panels 15-30 years' },
+      ]
+    },
     {
       id: 1, category: 'residential', date: '21-02-2025',
       title: 'Hybrid 5kW + Smart Optimizer', location: 'อุตรดิตถ์',
@@ -910,7 +1112,7 @@ const Projects = () => {
               {t('ผลงานติดตั้งจริงจากลูกค้าที่ไว้วางใจ พร้อมข้อมูลประสิทธิภาพระบบ', 'Real installations for customers who trusted us, with system performance data')}
               <br />
               <span className="text-kb-orange font-semibold">
-                <CountUp value={t('43+ โปรเจกต์ทั่วประเทศไทยและต่างประเทศ', '43+ projects across Thailand and abroad')} />
+                <CountUp value={t('ติดตั้งแล้วกว่า 168 โปรเจกต์ทั่วไทยและต่างประเทศ', 'Over 168 projects across Thailand and abroad')} />
               </span>
             </>
           }
@@ -973,16 +1175,16 @@ const Projects = () => {
                       {tx(project.title)}
                     </h4>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 bg-kb-orange text-white text-[11px] lg:text-xs px-2.5 py-1 rounded-full font-bold shadow-md">
+                      <span className="inline-flex items-center gap-1 bg-kb-orange text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-bold shadow-md">
                         <Zap className="w-3 h-3" />
                         {project.systemSize} kW
                       </span>
-                      <span className="inline-flex items-center gap-1 bg-white/15 border border-white/20 text-white text-[11px] lg:text-xs px-2.5 py-1 rounded-full font-medium min-w-0">
+                      <span className="inline-flex items-center gap-1 bg-white/15 border border-white/20 text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-medium min-w-0">
                         <MapPin className="w-3 h-3 flex-shrink-0" />
                         <span className="truncate">{t(placeName(project.location))}</span>
                       </span>
                       {big && (
-                        <span className="hidden sm:inline-flex items-center bg-white/15 border border-white/20 text-white text-[11px] lg:text-xs px-2.5 py-1 rounded-full font-medium">
+                        <span className="hidden sm:inline-flex items-center bg-white/15 border border-white/20 text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-medium">
                           {getCategoryName(project.category)}
                         </span>
                       )}
@@ -1019,7 +1221,6 @@ const Projects = () => {
         <FadeUp delay={0.1} className="mt-14 lg:mt-20 max-w-xl mx-auto">
           <div className="bg-white rounded-[1.25rem] shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)] ring-1 ring-black/5 overflow-hidden">
             <div className="bg-kb-orange px-4 lg:px-6 py-4 lg:py-5 relative overflow-hidden">
-              <div className="absolute inset-0 opacity-20" style={{backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"}}></div>
               <div className="relative">
                 <h3 className="text-white font-bold text-base lg:text-xl flex items-center gap-2 mb-1">
                   <MapPin className="w-5 h-5 lg:w-6 lg:h-6" />
@@ -1052,7 +1253,6 @@ const Projects = () => {
               >
                 {/* Header */}
                 <div className="bg-kb-orange px-6 py-4 relative overflow-hidden">
-                  <div className="absolute inset-0 opacity-20" style={{backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"}}></div>
                   <div className="relative flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
@@ -1434,19 +1634,21 @@ const Projects = () => {
                         </div>
                         <p className="text-2xl font-bold text-kb-dark">{selectedProject.annualEnergy} <span className="text-sm font-normal text-kb-gray">{t('kWh/ปี', 'kWh/yr')}</span></p>
                       </div>
-                      <div className="bg-green-50 rounded-2xl p-4 border border-green-100">
+                      <div className={`bg-green-50 rounded-2xl p-4 border border-green-100 ${selectedProject.payback ? '' : 'col-span-2'}`}>
                         <div className="flex items-center gap-2 text-green-600 mb-1">
                           <span className="text-sm font-bold">฿</span>
                           <span className="text-xs font-semibold uppercase tracking-wide">{t('ประหยัดต่อเดือน', 'MONTHLY SAVING')}</span>
                         </div>
                         <p className="text-2xl font-bold text-kb-dark">{selectedProject.costSaving.split(' - ')[0]} <span className="text-sm font-normal text-kb-gray">{t('บาท/เดือน', 'THB/month')}</span></p>
                       </div>
+                      {selectedProject.payback && (
                       <div className="bg-blue-50 rounded-2xl p-4 border border-blue-100">
                         <div className="flex items-center gap-2 text-blue-600 mb-1">
                           <span className="text-xs font-semibold uppercase tracking-wide">{t('คืนทุน', 'PAYBACK')}</span>
                         </div>
                         <p className="text-2xl font-bold text-kb-dark">{selectedProject.payback} <span className="text-sm font-normal text-kb-gray">{t('ปี', 'years')}</span></p>
                       </div>
+                      )}
                     </div>
 
                     <div className="mb-6">

@@ -14,49 +14,49 @@ const YouTubeVideos = () => {
       title: t('ธุรกิจไม่สะดุด! รีวิว Solis 50kW + แบต High Volt', 'Keep your business running! Solis 50kW + High Volt battery review'),
       description: t('สำรองไฟโรงแรม อพาร์ทเม้นท์ ชั้น 1 ไฟดับก็ยังรอด', 'Backup power for a hotel and apartment ground floor that keeps going through outages'),
       tag: t('เชิงพาณิชย์', 'Commercial'),
-      tagColor: 'bg-blue-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: 'qjJBaqn_HtI',
       title: t('รีวิว Solis 8kW จับคู่แบต BYD และแผง Aiko', 'Review: Solis 8kW paired with a BYD battery and Aiko panels'),
       description: t('ชาร์จรถ EV ได้ คืนทุนไวใน 5 ปี', 'Charges an EV, pays back in 5 years'),
       tag: t('บ้านพักอาศัย', 'Residential'),
-      tagColor: 'bg-green-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: 'BPPscTnZMig',
       title: t('Sigenergy 10kW 1P สลับไฟ 0 วินาที', 'Sigenergy 10kW 1P with 0-second switchover'),
       description: t('ทำงานร่วมกับ On-Grid เดิม ไฟดับ ไฟตก ช่วยได้ 100%', 'Works with an existing On-Grid system and fully covers outages and voltage drops'),
       tag: 'Hybrid',
-      tagColor: 'bg-purple-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: 'LDH-_5_Przw',
       title: t('Sigenergy เจาะลึก 3 โหมดชาร์จ V2X', 'Sigenergy deep dive: 3 V2X charging modes'),
       description: t('ดึงไฟรถมาใช้ในบ้าน ภัยธรรมชาติเข้า ไฟดับก็รอด!', 'Power your home from your car and get through outages and natural disasters!'),
       tag: t('ชาร์จ EV', 'EV Charger'),
-      tagColor: 'bg-amber-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: 'zzCjIS6j8WM',
       title: t('ATMOCE ติดตั้งกับอะไรก็ได้!', 'ATMOCE installs with almost anything!'),
       description: t('ทำ On-Grid เดิมๆ ให้เป็น Hybrid สำรองไฟเวลาไฟดับ', 'Turn an existing On-Grid system into a Hybrid with backup power during outages'),
       tag: t('อัปเกรด', 'Upgrade'),
-      tagColor: 'bg-rose-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: '__MG42V6lHc',
       title: 'Sigenergy 25kW + DC/AC EV Charger',
       description: t('Bi-directional V2X, V2H, AIKO PV สำรองไฟจัดเต็ม', 'Bi-directional V2X, V2H, AIKO PV with full backup power'),
       tag: t('พรีเมียม', 'Premium'),
-      tagColor: 'bg-indigo-500'
+      tagColor: 'bg-kb-orange'
     },
     {
       id: 'H-w_6PA0WbE',
       title: t('ATMOCE Micro Inverter @ 7-Eleven ลาว', 'ATMOCE Micro Inverter @ 7-Eleven Laos'),
       description: t('ที่แรกของ สปป.ลาว ลดค่าไฟกลางวัน คืนทุนเร็ว กำไรยาวๆ', 'The first in Laos (Lao PDR): lower daytime bills, fast payback, long-term returns'),
       tag: t('กรณีศึกษา', 'Case Study'),
-      tagColor: 'bg-teal-500'
+      tagColor: 'bg-kb-orange'
     }
   ];
 

@@ -16,7 +16,7 @@ const Hero = () => {
   ];
 
   const stats = [
-    { icon: Zap, value: '50+', label: t('โปรเจกต์', 'Projects') },
+    { icon: Zap, value: '168+', label: t('โปรเจกต์', 'Projects') },
     { icon: Users, value: '100%', label: t('พึงพอใจ', 'Satisfaction') },
     { icon: Award, value: '5+', label: t('ปีประสบการณ์', 'Years of experience') },
   ];
@@ -25,7 +25,7 @@ const Hero = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.3 }
+      transition: { staggerChildren: 0.07, delayChildren: 0 }
     }
   };
 
@@ -65,7 +65,7 @@ const Hero = () => {
         className="absolute right-[2%] sm:right-[5%] bottom-0 hidden md:block z-10"
         initial={{ opacity: 0, x: 100 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Soft orange glow behind Kru Ball */}
         <img
@@ -80,7 +80,7 @@ const Hero = () => {
         className="absolute bottom-[8%] sm:bottom-[12%] right-[8%] sm:right-[12%] hidden md:block z-20"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1.2 }}
+        transition={{ duration: 0.5, delay: 0.5 }}
       >
         <motion.div 
           className="bg-white/10 rounded-2xl px-4 py-3 sm:px-6 sm:py-5 border border-white/20 shadow-2xl"
@@ -167,13 +167,13 @@ const Hero = () => {
                     className="flex items-center gap-2 sm:gap-3"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.8 + index * 0.1 }}
+                    transition={{ delay: 0.25 + index * 0.05 }}
                   >
                     <motion.div 
                       className="flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 bg-green-500 rounded-full flex items-center justify-center"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      transition={{ delay: 0.9 + index * 0.1, type: 'spring' }}
+                      transition={{ delay: 0.3 + index * 0.05, type: 'spring' }}
                     >
                       <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" strokeWidth={3} />
                     </motion.div>
@@ -186,7 +186,7 @@ const Hero = () => {
                 className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
+                transition={{ delay: 0.6 }}
               >
                 <p className="text-base sm:text-lg font-bold text-white">
                   {t('ลงทุนวันนี้', 'Invest today,')} <span className="text-kb-orange">{t('คืนทุนไว 4-6 ปี', 'pay back in 4-6 years')}</span>

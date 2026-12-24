@@ -20,6 +20,9 @@ const provinces = {
   TH70: { th: 'ราชบุรี', en: 'Ratchaburi' },
   TH92: { th: 'ตรัง', en: 'Trang' },
   TH48: { th: 'นครพนม', en: 'Nakhon Phanom' },
+  TH14: { th: 'พระนครศรีอยุธยา', en: 'Ayutthaya' },
+  TH24: { th: 'ฉะเชิงเทรา', en: 'Chachoengsao' },
+  TH74: { th: 'สมุทรสาคร', en: 'Samut Sakhon' },
   TH53: { th: 'อุตรดิตถ์', en: 'Uttaradit' },
 };
 
@@ -303,7 +306,7 @@ const ThailandMap = ({ projects, onProvinceClick }) => {
           <p className="text-[10px] lg:text-sm text-kb-gray">{t('โปรเจกต์', 'Projects')}</p>
         </div>
         <div className="border-t border-gray-200 mt-1.5 lg:mt-3 pt-1.5 lg:pt-3 text-center">
-          <p className="text-lg lg:text-2xl font-bold"><CountUp value={provincesWithProjects.length} className="text-kb-accent" /></p>
+          <p className="text-lg lg:text-2xl font-bold"><CountUp value={provincesWithProjects.filter((name) => provinceIdMap[name]).length} className="text-kb-accent" /></p>
           <p className="text-[10px] lg:text-sm text-kb-gray">{t('จังหวัด', 'Provinces')}</p>
         </div>
       </div>

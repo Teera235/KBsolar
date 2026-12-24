@@ -26,7 +26,7 @@ export function SectionHeading({ title, highlight, highlightFirst = false, subti
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight ${dark ? 'text-white' : 'text-kb-dark'}`}>
+      <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.3] ${dark ? 'text-white' : 'text-kb-dark'}`}>
         {highlightFirst && hl}{highlightFirst && title && hl ? gap : ''}{title}{!highlightFirst && title && hl ? gap : ''}{!highlightFirst && hl}
       </h2>
       {subtitle && (

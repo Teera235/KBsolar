@@ -9,10 +9,10 @@ const AboutUs = () => {
   const { t } = useLang();
 
   const features = [
-    { icon: Database, title: t('ศึกษา', 'Study'), desc: t('วิเคราะห์ข้อมูลการใช้ไฟจริง', 'Analyse real electricity-use data'), color: 'from-orange-500 to-amber-500' },
-    { icon: TrendingUp, title: t('เรียนรู้', 'Learn'), desc: t('อัปเดตเทคโนโลยีอย่างต่อเนื่อง', 'Keep up with new technology'), color: 'from-blue-500 to-cyan-500' },
-    { icon: Layers, title: t('สร้าง', 'Build'), desc: t('ออกแบบระบบที่เหมาะสม', 'Design the right system'), color: 'from-emerald-500 to-teal-500' },
-    { icon: Settings, title: t('บริการ', 'Service'), desc: t('ดูแลหลังการขายระยะยาว', 'Long-term after-sales care'), color: 'from-purple-500 to-pink-500' }
+    { icon: Database, title: t('ศึกษา', 'Study'), desc: t('วิเคราะห์ข้อมูลการใช้ไฟจริง', 'Analyse real electricity-use data') },
+    { icon: TrendingUp, title: t('เรียนรู้', 'Learn'), desc: t('อัปเดตเทคโนโลยีอย่างต่อเนื่อง', 'Keep up with new technology') },
+    { icon: Layers, title: t('สร้าง', 'Build'), desc: t('ออกแบบระบบที่เหมาะสม', 'Design the right system') },
+    { icon: Settings, title: t('บริการ', 'Service'), desc: t('ดูแลหลังการขายระยะยาว', 'Long-term after-sales care') }
   ];
 
   const highlights = [
@@ -24,7 +24,7 @@ const AboutUs = () => {
   ];
 
   const stats = [
-    { value: 50, suffix: '+', label: t('โปรเจกต์', 'Projects'), },
+    { value: 168, suffix: '+', label: t('โปรเจกต์', 'Projects'), },
     { value: 100, suffix: '%', label: t('ความพึงพอใจ', 'Satisfaction') },
     { value: 5, suffix: '+', label: t('ปีประสบการณ์', 'Years Exp.') }
   ];
@@ -98,11 +98,11 @@ const AboutUs = () => {
                     key={idx}
                     className="card-kb p-3 sm:p-4"
                   >
-                    <div className={`w-10 h-10 bg-gradient-to-br ${feature.color} rounded-xl flex items-center justify-center mb-2`}>
+                    <div className="w-10 h-10 bg-kb-orange rounded-xl flex items-center justify-center mb-2">
                       <feature.icon className="w-5 h-5 text-white" />
                     </div>
-                    <h4 className="text-sm font-bold text-gray-900 mb-1">{feature.title}</h4>
-                    <p className="text-xs text-gray-600 leading-snug">{feature.desc}</p>
+                    <h4 className="text-base font-bold text-gray-900 mb-1">{feature.title}</h4>
+                    <p className="text-sm text-gray-600 leading-snug">{feature.desc}</p>
                   </div>
                 ))}
               </div>
@@ -121,7 +121,8 @@ const AboutUs = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="card-kb hover:translate-y-0 p-6 h-full">
+            <div className="card-kb hover:translate-y-0 h-full overflow-hidden grid sm:grid-cols-2">
+              <div className="p-6 lg:p-7">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-9 h-9 bg-kb-orange rounded-xl flex items-center justify-center">
                   <CheckCircle className="w-5 h-5 text-white" />
@@ -132,7 +133,7 @@ const AboutUs = () => {
                 {highlights.map((item, idx) => (
                   <motion.li
                     key={idx}
-                    className="flex items-center gap-2 text-sm text-gray-700"
+                    className="flex items-center gap-2 text-base text-gray-700"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -145,6 +146,13 @@ const AboutUs = () => {
                   </motion.li>
                 ))}
               </ul>
+              </div>
+              <img
+                src="/media/work/25-07-2025-4.webp"
+                alt={t('ครูบอลกับระบบที่ติดตั้งเสร็จแล้ว', 'Kru Ball beside a finished installation')}
+                loading="lazy"
+                className="w-full h-64 sm:h-full object-cover object-[85%_40%] sm:min-h-0"
+              />
             </div>
           </motion.div>
 

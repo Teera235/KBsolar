@@ -15,7 +15,7 @@ const HowItWorks = () => {
       titleTh: 'สำรวจพื้นที่',
       shortDesc: { th: 'ลงพื้นที่สำรวจหน้างานจริง', en: 'On-site survey' },
       description: { th: 'ทีมงานลงพื้นที่สำรวจหน้างานจริง วัดขนาดหลังคา ตรวจสอบโครงสร้างความแข็งแรง ประเมินทิศทางและมุมรับแสงอาทิตย์ เพื่อออกแบบระบบที่เหมาะสมที่สุด', en: 'Our team visits the site to measure the roof, check that the structure is strong enough, and assess its orientation and angle to the sun, so we can design the best-fit system.' },
-      image: '/Process/Survey.webp',
+      image: '/media/steps/survey.webp',
       highlights: [{ th: 'ตรวจสอบโครงสร้างหลังคา', en: 'Roof structure check' }, { th: 'วัดพื้นที่ติดตั้ง', en: 'Installation area measurement' }, { th: 'ประเมินทิศทางแสง', en: 'Sun direction assessment' }]
     },
     {
@@ -24,7 +24,7 @@ const HowItWorks = () => {
       titleTh: 'วิเคราะห์โหลด',
       shortDesc: { th: 'วิเคราะห์การใช้ไฟฟ้า', en: 'Electricity use analysis' },
       description: { th: 'วิเคราะห์พฤติกรรมการใช้ไฟฟ้าของคุณอย่างละเอียด ศึกษาบิลค่าไฟย้อนหลัง ดูช่วงเวลาที่ใช้ไฟมากที่สุด เพื่อออกแบบระบบที่ตอบโจทย์การใช้งานจริง', en: 'We look closely at how you use electricity, review your past bills and find your peak hours, so the system fits how you actually use power.' },
-      image: '/Process/Load Analysis.webp',
+      image: '/media/steps/load.webp',
       highlights: [{ th: 'วิเคราะห์บิลค่าไฟ', en: 'Electricity bill analysis' }, { th: 'ศึกษาพฤติกรรมการใช้ไฟ', en: 'Usage pattern review' }, { th: 'คำนวณโหลดที่เหมาะสม', en: 'Right-sized load calculation' }]
     },
     {
@@ -33,7 +33,7 @@ const HowItWorks = () => {
       titleTh: 'จำลองระบบ',
       shortDesc: { th: 'จำลองการผลิตไฟฟ้า', en: 'Power generation simulation' },
       description: { th: 'ใช้ซอฟต์แวร์ PVsyst จำลองการผลิตไฟฟ้าตลอดทั้งปี คำนวณผลตอบแทนการลงทุน (ROI) ระยะเวลาคืนทุน และประมาณการประหยัดค่าไฟในแต่ละเดือน', en: 'We use PVsyst software to simulate a full year of power generation and calculate return on investment (ROI), payback period and estimated monthly savings.' },
-      image: '/Process/System Simulation.webp',
+      image: '/media/steps/simulation.webp',
       highlights: [{ th: 'จำลองด้วย PVsyst', en: 'PVsyst simulation' }, { th: 'คำนวณ ROI', en: 'ROI calculation' }, { th: 'ประมาณการคืนทุน', en: 'Payback estimate' }]
     },
     {
@@ -42,7 +42,7 @@ const HowItWorks = () => {
       titleTh: 'ติดตั้งระบบ',
       shortDesc: { th: 'ติดตั้งโดยทีมมืออาชีพ', en: 'Professional installation' },
       description: { th: 'ทีมช่างมืออาชีพดำเนินการติดตั้งตามมาตรฐานความปลอดภัย ใช้อุปกรณ์คุณภาพสูง พร้อมทดสอบระบบให้ทำงานได้เต็มประสิทธิภาพก่อนส่งมอบ', en: 'Our professional technicians install to safety standards using high-quality equipment, and test the system for full performance before handover.' },
-      image: '/Process/Installation.webp',
+      image: '/media/work/24-11-2025-2.webp',
       highlights: [{ th: 'ทีมช่างมืออาชีพ', en: 'Professional technicians' }, { th: 'มาตรฐานความปลอดภัย', en: 'Safety standards' }, { th: 'ทดสอบก่อนส่งมอบ', en: 'Tested before handover' }]
     },
     {
@@ -51,7 +51,7 @@ const HowItWorks = () => {
       titleTh: 'ติดตามผล',
       shortDesc: { th: 'ติดตามผลแบบ Real-time', en: 'Real-time monitoring' },
       description: { th: 'ระบบ Monitoring ติดตามการผลิตไฟฟ้าแบบ Real-time ผ่านแอปพลิเคชัน พร้อมรายงานประจำเดือน และบริการดูแลรักษาตลอดอายุการใช้งาน', en: 'A monitoring app tracks power generation in real time, with monthly reports and maintenance service for the life of the system.' },
-      image: '/Process/Monitoring.webp',
+      image: '/media/steps/monitoring.webp',
       highlights: [{ th: 'Monitoring Real-time', en: 'Real-time monitoring' }, { th: 'รายงานประจำเดือน', en: 'Monthly reports' }, { th: 'บริการหลังการขาย', en: 'After-sales service' }]
     }
   ];
@@ -142,13 +142,13 @@ const HowItWorks = () => {
                 </h3>
 
                 {/* Quote/Description */}
-                <div className="bg-gradient-to-br from-orange-50 to-white border-l-4 border-kb-orange rounded-r-2xl p-6 mb-6">
-                  <p className="text-gray-700 leading-relaxed text-lg italic mb-4">
-                    "{t(steps[activeStep].description)}"
+                <div className="bg-orange-50 rounded-2xl p-6 mb-6">
+                  <p className="text-gray-700 leading-relaxed text-lg mb-4">
+                    {t(steps[activeStep].description)}
                   </p>
                   <div className="pt-4 border-t border-orange-200">
                     <p className="text-sm font-semibold text-gray-900">{t(steps[activeStep].shortDesc)}</p>
-                    <p className="text-xs text-gray-500">{t('ขั้นตอนที่', 'Step')} {steps[activeStep].step}</p>
+                    <p className="text-sm text-gray-600">{t('ขั้นตอนที่', 'Step')} {steps[activeStep].step}</p>
                   </div>
                 </div>
 
@@ -179,7 +179,7 @@ const HowItWorks = () => {
                       className="flex items-center gap-3 text-gray-700"
                     >
                       <div className="w-2 h-2 bg-kb-orange rounded-full flex-shrink-0" />
-                      <span className="text-sm">{t(highlight)}</span>
+                      <span className="text-base">{t(highlight)}</span>
                     </motion.div>
                   ))}
                 </div>

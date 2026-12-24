@@ -275,7 +275,7 @@ const Testimonials = () => {
         <SectionHeading
           title={t('รีวิว', 'Customer')}
           highlight={t('จากลูกค้า', 'Reviews')}
-          subtitle={t('ความไว้วางใจจากลูกค้ากว่า 50+ โปรเจกต์ คือความภูมิใจของเรา', 'The trust of customers across 50+ projects is our pride.')}
+          subtitle={t('ความไว้วางใจจากลูกค้ากว่า 168 โปรเจกต์ คือความภูมิใจของเรา', 'The trust of customers across 168+ projects is our pride.')}
         />
 
         {/* Auto-scroll Carousel - Two Rows */}

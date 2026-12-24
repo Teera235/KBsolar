@@ -182,7 +182,7 @@ const Contact = () => {
                         {item.isAddress ? (
                           <>
                             {t('555/270 หมู่ 3 ต.หนองจะบก อ.เมือง', '555/270 Moo 3, Nong Chabok, Mueang,')}<br className="sm:hidden" />
-                            {t('จ.นครราชสีมา', ' Nakhon Ratchasima')}{'\u00A0'}30000
+                            {t(' จ.นครราชสีมา', ' Nakhon Ratchasima')}{'\u00A0'}30000
                           </>
                         ) : (
                           item.value
@@ -192,6 +192,14 @@ const Contact = () => {
                   </StaggerItem>
                 ))}
               </StaggerContainer>
+
+              {/* Impersonation warning, from Kru Ball's pinned Facebook post (8 April 2026) */}
+              <div className="rounded-2xl bg-orange-50 border border-orange-200 p-4 sm:p-5 mb-6 sm:mb-8">
+                <p className="font-bold text-kb-dark mb-1">{t('ระวังมิจฉาชีพแอบอ้างชื่อครูบอล', 'Beware of people impersonating Kru Ball')}</p>
+                <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  {t('คุยรายละเอียดกับครูบอลโดยตรงก่อนตกลงทุกครั้ง และโอนเงินเข้าบัญชีชื่อ บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด เท่านั้น', 'Always speak with Kru Ball directly before agreeing to anything, and only transfer money to the account named บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด (KB Solar Energy Co., Ltd.).')}
+                </p>
+              </div>
 
               {/* Google Map - Mobile Responsive */}
               <motion.div 
