@@ -37,7 +37,7 @@ export function CountUp({ value, duration = 1.6, className = '' }) {
   const reduce = useReducedMotion();
   const str = String(value);
   const match = str.match(/(\d[\d,]*\.?\d*)(?!.*\d)/);
-  const [shown, setShown] = useState(match && !reduce ? str.replace(match[1], '0') : str);
+  const [shown, setShown] = useState(match && !reduce && typeof window !== 'undefined' ? str.replace(match[1], '0') : str);
 
   useEffect(() => {
     if (!match || reduce || !inView) {

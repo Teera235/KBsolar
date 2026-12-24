@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 
@@ -75,19 +75,14 @@ const FAQ = () => {
                     <Plus className={`w-6 h-6 flex-shrink-0 text-kb-orange-dark transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-7 pr-4 lg:pr-12 text-gray-600 leading-relaxed whitespace-pre-line text-base lg:text-lg break-words">{faq.answer}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  initial={false}
+                  animate={open ? { height: 'auto', opacity: 1, visibility: 'visible' } : { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-7 pr-4 lg:pr-12 text-gray-600 leading-relaxed whitespace-pre-line text-base lg:text-lg break-words">{faq.answer}</p>
+                </motion.div>
               </div>
             );
           })}

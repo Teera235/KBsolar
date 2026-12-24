@@ -21,8 +21,17 @@
       "dest": "/$1"
     },
     {
+      "src": "/blog/([a-z0-9-]+)/?",
+      "dest": "/blog/$1/index.html",
+      "check": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "status": 404,
+      "dest": "/404.html"
     }
   ],
   "headers": [

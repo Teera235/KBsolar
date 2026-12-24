@@ -1,11 +1,16 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Battery, Grid, Zap, ArrowLeft, Home, Phone, Calculator as CalcIcon } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { useLang } from '../i18n';
+import { blogPosts } from '../data/posts';
+import NewsDetail from './NewsDetail';
+import Footer from './Footer';
+import FloatingContact from './FloatingContact';
+import { usePageTitle } from '../seo';
 
 // Each article keeps shared fields (icon, color, badge, image) at the top level
 // and its text per language under `th` / `en` with the same structure.
-const blogContent = {
+export const blogContent = {
     'hybrid-solar-system': {
       icon: Battery,
       color: 'orange',
@@ -619,11 +624,19 @@ const BlogDetail = () => {
     }
   };
 
+  // A new page starts at its top, even when opened from halfway down another one
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slug]);
+
+  const news = blogPosts.find((p) => p.news && p.slug === slug);
+  usePageTitle(blog?.title || (news && t(news.title)) || t('ไม่พบหน้านี้', 'Page not found'));
+
+  if (news) return <NewsDetail post={news} />;
+
   if (!blog) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-kb-dark mb-4">{t('ไม่พบบทความ', 'Article not found')}</h1>
+          <h1 className="text-4xl font-bold text-kb-dark mb-4">{t('ไม่พบหน้านี้', 'Page not found')}</h1>
           <button
             onClick={() => navigate('/')}
             className="bg-kb-orange text-kb-dark px-6 py-3 rounded-full font-semibold hover:bg-orange-400 transition-all"
@@ -648,17 +661,17 @@ const BlogDetail = () => {
       <div className="bg-kb-dark mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">{t('บทความ', 'Blog')}</h1>
+            <p className="text-2xl sm:text-3xl font-bold text-white">{t('บทความ', 'Blog')}</p>
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm text-white/90">
-              <button onClick={() => navigate('/')} className="hover:text-white transition-colors flex items-center gap-1">
+              <Link to="/" className="hover:text-white transition-colors flex items-center gap-1">
                 <Home className="w-4 h-4" />
                 {t('หน้าหลัก', 'Home')}
-              </button>
+              </Link>
               <span>/</span>
-              <button onClick={() => navigate('/#blog')} className="hover:text-white transition-colors">
+              <Link to="/#blog" className="hover:text-white transition-colors">
                 {t('บทความ', 'Blog')}
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -968,10 +981,10 @@ const BlogDetail = () => {
                     .map(([key, content]) => {
                       const RelatedIcon = content.icon;
                       return (
-                        <button
+                        <Link
                           key={key}
-                          onClick={() => navigate(`/blog/${key}`)}
-                          className="w-full text-left group"
+                          to={`/blog/${key}`}
+                          className="block w-full text-left group"
                         >
                           <div className="flex items-start gap-3">
                             <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${colorClasses[content.color]} flex items-center justify-center flex-shrink-0`}>
@@ -983,7 +996,7 @@ const BlogDetail = () => {
                               </h4>
                             </div>
                           </div>
-                        </button>
+                        </Link>
                       );
                     })}
                 </div>
@@ -991,18 +1004,20 @@ const BlogDetail = () => {
 
               {/* Back to Blog */}
               <div className="pt-8 border-t border-gray-200">
-                <button
-                  onClick={() => navigate('/#blog')}
+                <Link
+                  to="/#blog"
                   className="w-full text-left text-kb-orange font-semibold text-sm hover:text-orange-600 transition-colors flex items-center gap-2"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t('กลับไปดูบทความอื่น', 'Back to all articles')}
-                </button>
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <Footer />
+      <FloatingContact />
     </div>
   );
 };
