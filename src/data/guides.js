@@ -225,8 +225,8 @@ export const guides = [
       {
         h: { th: 'ควรติดแบตเตอรี่เลย ถ้า', en: 'Get a battery now if' },
         list: {
-          th: ['ไฟดับหรือไฟตกบ่อย', 'มีคนป่วย ตู้แช่ หรืออุปกรณ์ที่ขาดไฟไม่ได้', 'ทุกคนออกไปทำงานตอนกลางวัน แล้วใช้ไฟหนักตอนเย็นถึงเช้า', 'ชาร์จรถไฟฟ้าตอนกลางคืน'],
-          en: ['Outages or voltage drops are common', 'Someone is ill, or a freezer or other equipment cannot lose power', 'Everyone is out by day and you use most power from evening to morning', 'You charge an electric car at night'],
+          th: ['ไฟดับหรือไฟตกบ่อย', 'มีคนป่วย ตู้แช่ หรืออุปกรณ์ที่ขาดไฟไม่ได้', 'ทุกคนออกไปทำงานตอนกลางวัน แล้วใช้ไฟหนักตอนเย็นถึงเช้า'],
+          en: ['Outages or voltage drops are common', 'Someone is ill, or a freezer or other equipment cannot lose power', 'Everyone is out by day and you use most power from evening to morning'],
         },
         p: {
           th: ['ถ้ายังไม่แน่ใจ เริ่มจากอินเวอร์เตอร์แบบ Hybrid ก่อน แล้วค่อยเพิ่มแบตเตอรี่ทีหลังก็ได้ แต่ควรเลือกรุ่นที่รองรับตั้งแต่แรก'],
@@ -298,6 +298,360 @@ export const guides = [
     ],
     sources: [
       [{ th: 'การไฟฟ้าส่วนภูมิภาค (PEA) 15 ธ.ค. 2569: เงื่อนไขขายไฟส่วนเกิน', en: 'PEA, 15 Dec 2026: rules for selling surplus power (in Thai)' }, 'https://www.pea.co.th/news/corporate-news/2761'],
+    ],
+  },
+  {
+    slug: 'solar-size-by-electricity-bill',
+    published: '2026-12-24', updated: '2026-12-24',
+    image: '/media/work/12-07-2026-3.webp',
+    jobs: [56, 4, 72],
+    title: { th: 'ค่าไฟ 2,000-6,000 บาท ติดโซลาร์กี่ kW ดี', en: 'What size solar system do you need for your electricity bill?' },
+    description: {
+      th: 'ค่าไฟ 2,000 3,000 4,000 หรือ 6,000 บาท ควรติดโซลาร์กี่ kW ราคาเท่าไหร่ และกี่ปีคืนทุน พร้อมวิธีจดมิเตอร์เองเพื่อดูว่าบ้านใช้ไฟกลางวันแค่ไหน',
+      en: 'What size suits a bill of 2,000 to 6,000 THB a month, what it costs and how long it takes to pay back, plus how to read your own meter to find your daytime use.',
+    },
+    answer: {
+      th: 'ค่าไฟไม่ถึง 2,500 บาทเหมาะกับ 3kW ค่าไฟ 2,500-4,000 บาทเหมาะกับ 5kW และค่าไฟ 4,000-6,000 บาทเหมาะกับ 6-8kW แต่ถ้ากลางวันไม่มีคนอยู่บ้าน ให้ลดลงหนึ่งขนาด เพราะแผงผลิตไฟเฉพาะตอนมีแดด',
+      en: 'Below 2,500 THB a month, 3kW fits. For 2,500-4,000 THB choose 5kW, and for 4,000-6,000 THB choose 6-8kW. If the house is empty by day, go one size down, because panels only work while the sun is up.',
+    },
+    sections: [
+      {
+        h: { th: 'ค่าไฟเท่านี้ ติดขนาดไหน', en: 'Sizes and prices by bill' },
+        p: {
+          th: ['ค่าไฟและเงินที่ลดได้คิดเป็นต่อเดือน ราคาเป็นราคาเริ่มต้นของระบบ On-Grid โดยคิดว่าบ้านใช้ไฟกลางวันครึ่งหนึ่งของทั้งหมด นับเฉพาะไฟที่ใช้เอง ไม่รวมเงินจากการขายไฟ'],
+          en: ['Bills and savings are per month, and prices are starting prices for on-grid systems. The table assumes a home that uses half its power by day. Only power you use yourself is counted, not money from selling the rest.'],
+        },
+        table: {
+          head: { th: ['ค่าไฟ (บาท)', 'ขนาด', 'ราคา (บาท)', 'ลดได้ (บาท)', 'คืนทุน (ปี)'], en: ['Bill (THB)', 'Size', 'Price (THB)', 'Saves (THB)', 'Payback (years)'] },
+          rows: [
+            { th: ['2,000', '3kW', '89,000', '1,000', '7.4'], en: ['2,000', '3kW', '89,000', '1,000', '7.4'] },
+            { th: ['3,000', '5kW', '125,000', '1,500', '6.9'], en: ['3,000', '5kW', '125,000', '1,500', '6.9'] },
+            { th: ['4,000', '5kW', '125,000', '2,000', '5.2'], en: ['4,000', '5kW', '125,000', '2,000', '5.2'] },
+            { th: ['5,000', '8kW', '175,000', '2,500', '5.8'], en: ['5,000', '8kW', '175,000', '2,500', '5.8'] },
+            { th: ['6,000', '8kW', '175,000', '3,000', '4.9'], en: ['6,000', '8kW', '175,000', '3,000', '4.9'] },
+          ],
+        },
+        link: { to: '/#calculator', th: 'ใส่ค่าไฟของคุณเพื่อคำนวณ', en: 'Work it out with your own bill' },
+      },
+      {
+        h: { th: 'ค่าไฟเท่ากัน แต่ขนาดที่เหมาะไม่เท่ากัน', en: 'Same bill, different size' },
+        p: {
+          th: ['บ้านสองหลังจ่ายค่าไฟ 4,000 บาทเหมือนกัน หลังที่เปิดแอร์ทำงานอยู่บ้านใช้ไฟจากแผงได้มากกว่าหลังที่กลับมาเปิดแอร์ตอนค่ำ ขนาดที่คุ้มจึงต่างกัน'],
+          en: ['Two homes may both pay 4,000 THB. The one that runs the air conditioning by day uses far more of its solar power than the one that switches it on in the evening, so the size worth buying differs.'],
+        },
+        table: {
+          head: { th: ['ใช้ไฟกลางวัน', 'ขนาด', 'ลดได้ต่อเดือน', 'คืนทุน'], en: ['Used by day', 'Size', 'Saves a month', 'Payback'] },
+          rows: [
+            { th: ['30%', '3kW', '1,200 บาท', '6.2 ปี'], en: ['30%', '3kW', '1,200 THB', '6.2 years'] },
+            { th: ['50%', '5kW', '2,000 บาท', '5.2 ปี'], en: ['50%', '5kW', '2,000 THB', '5.2 years'] },
+            { th: ['70%', '5kW', '2,300 บาท', '4.5 ปี'], en: ['70%', '5kW', '2,300 THB', '4.5 years'] },
+          ],
+        },
+      },
+      {
+        h: { th: 'วิธีดูว่าบ้านใช้ไฟกลางวันแค่ไหน', en: 'How to find your daytime use' },
+        list: {
+          th: [
+            'จดเลขมิเตอร์ตอน 8 โมงเช้า แล้วจดอีกครั้งตอน 5 โมงเย็น เลขที่ต่างกันคือหน่วยไฟที่ใช้กลางวัน',
+            'ทำแบบนี้ทั้งวันทำงานและวันหยุด แล้วหาค่าเฉลี่ยต่อวัน',
+            'คูณ 30 แล้วหารด้วย 120 จะได้ขนาดระบบเป็น kW เช่น ใช้กลางวันวันละ 20 หน่วย เท่ากับ 600 หน่วยต่อเดือน จึงพอดีกับ 5kW',
+          ],
+          en: [
+            'Note the meter at 8 am and again at 5 pm. The difference is what you used by day.',
+            'Do this on working days and days off, then take the daily average.',
+            'Multiply by 30 and divide by 120 to get the size in kW. For example, 20 units a day is 600 a month, which suits 5kW.',
+          ],
+        },
+        p: {
+          th: ['เลข 120 คือหน่วยไฟที่แผง 1 kW ผลิตได้โดยเฉลี่ยต่อเดือน หลังคาที่มีเงาบังหรือหันไปทางเหนือจะได้น้อยกว่านี้'],
+          en: ['One kW of panels produces about 120 units (kWh) a month on average. A shaded or north-facing roof gives less.'],
+        },
+      },
+      {
+        h: { th: 'ก่อนเลือกขนาดใหญ่ขึ้น', en: 'Before you go bigger' },
+        list: {
+          th: [
+            'ถ้ากำลังจะเพิ่มแอร์หรือซื้อรถไฟฟ้า ให้คิดเผื่อตั้งแต่แรก',
+            'ดูพื้นที่หลังคา 3kW ใช้ 12-15 ตารางเมตร 5kW ใช้ 20-24 ตารางเมตร และ 8kW ใช้ 30-36 ตารางเมตร',
+            'ดูขนาดมิเตอร์ เพราะการไฟฟ้ากำหนดขนาดระบบสูงสุดตามมิเตอร์',
+          ],
+          en: [
+            'If you plan to add air conditioners or buy an electric car, allow for it now',
+            'Check the roof: 3kW needs 12-15 m², 5kW needs 20-24 m² and 8kW needs 30-36 m²',
+            'Check the meter, because the electricity authority caps the system size by meter',
+          ],
+        },
+        link: { to: '/blog/solar-permit', th: 'ดูขนาดสูงสุดของมิเตอร์แต่ละแบบ', en: 'See the limit for each meter' },
+      },
+    ],
+    sources: [
+      [{ th: 'การไฟฟ้าส่วนภูมิภาค (PEA) 15 ธ.ค. 2569: หน่วยไฟที่ผลิตได้', en: 'PEA, 15 Dec 2026: solar output (in Thai)' }, 'https://www.pea.co.th/news/corporate-news/2761'],
+      [{ th: 'การไฟฟ้านครหลวง (MEA): ค่าไฟงวด ม.ค.-เม.ย. 2570', en: 'MEA: electricity tariff, Jan-Apr 2027 (in Thai)' }, 'https://www.mea.or.th/public-relations/corporate-news-activities/announcement/mea-ft-electricity-tariff-jan-apr-2570'],
+    ],
+  },
+  {
+    slug: 'solar-permit',
+    published: '2026-12-24', updated: '2026-12-24',
+    image: '/media/work/19-07-2026-3.webp',
+    jobs: [58, 2, 14],
+    title: { th: 'ติดโซลาร์เซลล์บ้านต้องขออนุญาตอะไรบ้าง', en: 'What permits does a home solar system need?' },
+    description: {
+      th: 'ติดโซลาร์บ้านต้องขออนุญาตใครบ้าง ใช้เองไม่ขายไฟต้องแจ้งไหม ต้องขอ อ.1 หรือไม่ และมิเตอร์แต่ละขนาดติดได้สูงสุดกี่ kW',
+      en: 'Who to ask before installing solar at home in Thailand, whether you must apply if you do not sell power, and the largest system each meter allows.',
+    },
+    answer: {
+      th: 'ถ้าระบบต่อกับไฟหลวง ต้องขอเชื่อมต่อกับการไฟฟ้า แม้จะใช้เองไม่ขายไฟ ส่วนใบอนุญาตดัดแปลงอาคาร (อ.1) ไม่ต้องขอแล้ว ถ้าแผงและโครงหนักไม่เกิน 20 กิโลกรัมต่อตารางเมตร และระบบขนาดบ้านไม่ต้องขอใบอนุญาตผลิตไฟฟ้าจาก กกพ.',
+      en: 'Any system wired to the grid needs approval from the electricity authority, even if you never sell power. A building permit is no longer needed when the panels and frame weigh no more than 20 kg per square metre, and a home system needs no generation licence.',
+    },
+    sections: [
+      {
+        h: { th: 'เรื่องไหนต้องขอ เรื่องไหนไม่ต้อง', en: 'What you need and what you do not' },
+        table: {
+          head: { th: ['เรื่อง', 'ต้องขอไหม'], en: ['Item', 'Needed?'] },
+          rows: [
+            { th: ['ขอเชื่อมต่อกับ กฟน. หรือ กฟภ.', 'ต้องขอ ทั้งระบบ On-Grid และ Hybrid'], en: ['Grid connection with MEA or PEA', 'Yes, for on-grid and hybrid systems'] },
+            { th: ['ใบอนุญาตดัดแปลงอาคาร (อ.1)', 'ไม่ต้อง ถ้าหนักไม่เกิน 20 กก. ต่อ ตร.ม.'], en: ['Building permit', 'No, up to 20 kg per m²'] },
+            { th: ['ใบอนุญาตผลิตไฟฟ้าจาก กกพ.', 'ไม่ต้อง ถ้าเล็กกว่า 1,000 kVA'], en: ['Generation licence from the regulator (ERC)', 'No, below 1,000 kVA'] },
+            { th: ['ขายไฟส่วนเกิน', 'ต้องสมัครโครงการเพิ่ม'], en: ['Selling surplus power', 'Yes, a separate application'] },
+            { th: ['ระบบ Off-Grid ที่ไม่ต่อไฟหลวง', 'ไม่ต้องขอเชื่อมต่อ'], en: ['Off-grid system, not wired to the grid', 'No connection approval'] },
+          ],
+        },
+        p: {
+          th: ['กฎเรื่องน้ำหนักเปลี่ยนเมื่อ 19 พฤศจิกายน 2568 ของเดิมต้องให้วิศวกรโยธารับรองและแจ้งท้องถิ่นก่อน ถึงกฎใหม่จะไม่บังคับ ก็ยังควรตรวจโครงหลังคาก่อนติดทุกครั้ง โดยเฉพาะบ้านเก่า'],
+          en: ['The weight rule changed on 19 November 2025. Before that, a civil engineer had to certify the roof and the local office had to be told. The roof structure should still be checked before every installation, above all on an older house.'],
+        },
+      },
+      {
+        h: { th: 'มิเตอร์ขนาดนี้ ติดได้สูงสุดเท่าไหร่', en: 'The largest system for each meter' },
+        p: {
+          th: ['ตารางนี้เป็นเกณฑ์ของการไฟฟ้านครหลวง (กรุงเทพฯ นนทบุรี สมุทรปราการ) จังหวัดอื่นให้ถามการไฟฟ้าในพื้นที่ ขนาดมิเตอร์เขียนอยู่บนหน้ามิเตอร์'],
+          en: ['These are the limits of MEA, which serves Bangkok, Nonthaburi and Samut Prakan. Elsewhere, ask your local office. The meter size is printed on its face.'],
+        },
+        table: {
+          head: { th: ['มิเตอร์', 'ไฟ 1 เฟส', 'ไฟ 3 เฟส'], en: ['Meter', 'Single-phase', 'Three-phase'] },
+          rows: [
+            { th: ['5(15)', '2.3 kW', '-'], en: ['5(15)', '2.3 kW', '-'] },
+            { th: ['15(45)', '6.9 kW', '20.8 kW'], en: ['15(45)', '6.9 kW', '20.8 kW'] },
+            { th: ['30(100)', '17.3 kW', '52 kW'], en: ['30(100)', '17.3 kW', '52 kW'] },
+          ],
+        },
+        link: { to: '/blog/single-phase-or-three-phase-solar', th: 'วิธีดูว่าบ้านเป็นไฟ 1 เฟสหรือ 3 เฟส', en: 'How to tell single-phase from three-phase' },
+      },
+      {
+        h: { th: 'ขั้นตอนกับการไฟฟ้า', en: 'Steps with the electricity authority' },
+        list: {
+          th: [
+            'ยื่นคำขอออนไลน์ กฟน. ที่ myenergy.mea.or.th หรือ กฟภ. ที่ ppim.pea.co.th',
+            'ส่งเอกสาร เช่น สำเนาบัตรประชาชนเจ้าของมิเตอร์ รูปสถานที่ และแบบวงจรไฟฟ้าที่วิศวกรลงชื่อ',
+            'การไฟฟ้าตรวจเอกสาร แล้วให้ชำระค่าขอเชื่อมต่อ',
+            'เจ้าหน้าที่ตรวจระบบที่ติดตั้งเสร็จ แล้วจึงออกหนังสือรับรองการเชื่อมต่อ',
+          ],
+          en: [
+            'Apply online: myenergy.mea.or.th for MEA or ppim.pea.co.th for PEA',
+            'Send the documents, such as the meter owner\'s ID card, photos of the site and a wiring diagram signed by an engineer',
+            'The authority checks them and asks for the connection fee',
+            'Staff inspect the finished system, then issue the connection certificate',
+          ],
+        },
+        p: {
+          th: ['อินเวอร์เตอร์ต้องเป็นรุ่นที่อยู่ในรายชื่อของการไฟฟ้า ขอดูชื่อรุ่นก่อนเซ็นสัญญา ลูกค้าของเราไม่ต้องยื่นเอง เราทำเอกสารและยื่นให้ โดยทั่วไปใช้เวลาประมาณ 2-4 สัปดาห์'],
+          en: ['The inverter must be a model on the authority\'s approved list, so ask for the model name before you sign. Our customers do not have to apply themselves: we prepare and file the papers. It usually takes about 2-4 weeks.'],
+        },
+      },
+      {
+        h: { th: 'ถ้าอยากขายไฟด้วย', en: 'If you also want to sell power' },
+        p: {
+          th: ['ต้องสมัครโครงการรับซื้อไฟ ได้หน่วยละ 2.20 บาท นาน 10 ปี ขายได้ไม่เกิน 5 kW ต่อมิเตอร์ และชื่อผู้สมัครต้องตรงกับเจ้าของมิเตอร์ กฟน. เก็บค่าเชื่อมต่อของโครงการนี้ 2,140 บาทรวม VAT ถ้าเคยยื่นแบบใช้เองไว้แล้ว ต้องยกเลิกคำขอเดิมก่อน'],
+          en: ['Apply to the buy-back programme. It pays 2.20 THB a unit for 10 years, up to 5 kW per meter, and the applicant must be the meter owner. MEA charges 2,140 THB including VAT to connect under it. If you already applied for own use only, cancel that request first.'],
+        },
+        link: { to: '/blog/solar-subsidy-or-tax-deduction', th: 'ดูเงินช่วยและสิทธิภาษีจากรัฐ', en: 'See the subsidy and the tax deduction' },
+      },
+    ],
+    sources: [
+      [{ th: 'การไฟฟ้านครหลวง (MEA): ผลิตไฟฟ้าใช้เอง ไม่ขายไฟ', en: 'MEA: generating for own use (in Thai)' }, 'https://www.mea.or.th/other-services/electricity-producers/generator-for-self-use/Jh40vVljX'],
+      [{ th: 'การไฟฟ้านครหลวง (MEA): คำถามที่พบบ่อย โครงการขายไฟ 2569', en: 'MEA: questions about selling power, 2026 (in Thai)' }, 'https://www.mea.or.th/other-services/electricity-producers/solar-rooftop-500mw-2569/NHzRkoJBZ'],
+      [{ th: 'การไฟฟ้าส่วนภูมิภาค (PEA): ยื่นขอเชื่อมต่อผ่าน PPIM', en: 'PEA: applying through PPIM (in Thai)' }, 'https://www.pea.co.th/news/corporate-news/939'],
+      [{ th: 'กฎกระทรวง ฉบับที่ 72 (พ.ศ. 2568) เผยแพร่โดยเทศบาลตำบลแม่น้ำคู้', en: 'Ministerial Regulation No. 72, posted by Mae Nam Khu municipality (in Thai)' }, 'https://www.maenamkhu.go.th/news/info/content/3212'],
+    ],
+  },
+  {
+    slug: 'charge-ev-with-solar',
+    published: '2026-12-24', updated: '2026-12-24',
+    image: '/media/work/16-12-2026-2-3.webp',
+    jobs: [66, 74, 73],
+    title: { th: 'ชาร์จรถไฟฟ้าที่บ้าน ต้องติดโซลาร์เพิ่มกี่ kW', en: 'Charging an electric car with solar: how many kW extra?' },
+    description: {
+      th: 'ขับรถไฟฟ้าวันละ 20-80 กม. ต้องติดโซลาร์เพิ่มกี่ kW เทียบค่าไฟชาร์จจากแผง มิเตอร์ปกติ และมิเตอร์ TOU พร้อมเรื่องมิเตอร์ที่ต้องเช็กก่อนติดที่ชาร์จ',
+      en: 'How much extra solar 20-80 km of driving a day needs, what charging costs from panels, the normal meter and a time-of-use meter, and what to check first.',
+    },
+    answer: {
+      th: 'ขับวันละ 40 กม. ใช้ไฟประมาณ 8 หน่วย เท่ากับแผงประมาณ 2 kW เพิ่มจากที่บ้านใช้อยู่ จะคุ้มที่สุดเมื่อรถจอดบ้านตอนกลางวัน ถ้ารถอยู่บ้านเฉพาะกลางคืน ควรเทียบกับมิเตอร์ TOU ก่อน',
+      en: 'Driving 40 km a day takes about 8 units, or roughly 2 kW of panels on top of what the home needs. It pays best when the car is at home by day. If it is only there at night, compare a time-of-use meter first.',
+    },
+    sections: [
+      {
+        h: { th: 'ขับวันละเท่านี้ ติดแผงเพิ่มเท่าไหร่', en: 'Extra panels by distance' },
+        table: {
+          head: { th: ['ขับต่อวัน', 'ใช้ไฟต่อวัน', 'แผงที่ต้องเพิ่ม'], en: ['Driven a day', 'Power a day', 'Extra panels'] },
+          rows: [
+            { th: ['20 กม.', '4 หน่วย', '1 kW'], en: ['20 km', '4 units', '1 kW'] },
+            { th: ['40 กม.', '8 หน่วย', '2 kW'], en: ['40 km', '8 units', '2 kW'] },
+            { th: ['60 กม.', '12 หน่วย', '3 kW'], en: ['60 km', '12 units', '3 kW'] },
+            { th: ['80 กม.', '16 หน่วย', '4 kW'], en: ['80 km', '16 units', '4 kW'] },
+          ],
+        },
+        p: {
+          th: ['คิดจากรถที่ใช้ไฟ 18 หน่วยต่อ 100 กม. ใกล้เคียง BYD Atto 3 บวกไฟที่หายระหว่างชาร์จอีกราว 10% และแผง 1 kW ที่ผลิตได้เฉลี่ยวันละ 4 หน่วย วันฝนตกจะได้น้อยกว่านี้'],
+          en: ['This assumes a car using 18 units per 100 km, close to a BYD Atto 3, about 10% lost while charging, and 4 units a day from each kW of panels on average. Rainy days give less.'],
+        },
+      },
+      {
+        h: { th: 'ชาร์จแบบไหนถูกกว่า', en: 'Which way of charging is cheapest' },
+        p: {
+          th: ['เทียบที่ขับวันละ 40 กม. หรือประมาณ 240 หน่วยต่อเดือน ราคายังไม่รวม VAT'],
+          en: ['For 40 km a day, or about 240 units a month, before VAT.'],
+        },
+        table: {
+          head: { th: ['ชาร์จจาก', 'หน่วยละ (บาท)', 'เดือนละ (บาท)'], en: ['Charging from', 'THB a unit', 'THB a month'] },
+          rows: [
+            { th: ['ไฟจากแผงที่เหลือใช้', '0', '0'], en: ['Spare solar power', '0', '0'] },
+            { th: ['มิเตอร์ TOU หลัง 4 ทุ่ม และเสาร์-อาทิตย์', '2.80', '670'], en: ['Time-of-use meter after 10 pm and at weekends', '2.80', '670'] },
+            { th: ['มิเตอร์ปกติ (ค่าเฉลี่ย)', '3.86', '930'], en: ['Normal meter (average rate)', '3.86', '930'] },
+            { th: ['มิเตอร์ TOU จันทร์-ศุกร์ 9 โมงเช้าถึง 4 ทุ่ม', '5.96', '1,430'], en: ['Time-of-use meter, 9 am to 10 pm on weekdays', '5.96', '1,430'] },
+          ],
+        },
+      },
+      {
+        h: { th: 'รถไม่อยู่บ้านตอนกลางวัน ทำอย่างไร', en: 'If the car is away by day' },
+        list: {
+          th: [
+            'ชาร์จจากแผงวันเสาร์-อาทิตย์ แล้วเติมกลางคืนเท่าที่จำเป็น',
+            'ใช้มิเตอร์ TOU ชาร์จหลัง 4 ทุ่ม แล้วให้แผงช่วยลดไฟช่วงกลางวันที่ราคาแพง',
+            'ใช้แบตเตอรี่เก็บไฟไว้ชาร์จ แต่ 8 หน่วยต่อคืนกินแบตเตอรี่ 10 kWh เกือบทั้งลูก ถ้าติดเพื่อชาร์จรถอย่างเดียว มักคืนทุนช้ากว่าสองแบบแรก',
+          ],
+          en: [
+            'Charge from the panels at weekends and top up at night only as needed',
+            'Use a time-of-use meter to charge after 10 pm, and let the panels cut the expensive daytime power',
+            'Store solar in a battery, but 8 units a night takes almost all of a 10 kWh battery. Bought only for the car, it usually pays back more slowly than the first two',
+          ],
+        },
+        p: {
+          th: ['มิเตอร์ TOU ทำให้ไฟช่วงเย็นถึง 4 ทุ่มของวันทำงานแพงขึ้นด้วย บ้านที่เปิดแอร์หลายตัวตอนเย็นควรคำนวณทั้งบ้านก่อนเปลี่ยน'],
+          en: ['A time-of-use meter also makes weekday evenings until 10 pm dearer. If you run several air conditioners then, work out the whole bill before switching.'],
+        },
+        link: { to: '/blog/solar-battery-worth-it', th: 'แบตเตอรี่แต่ละขนาดใช้ได้กี่ชั่วโมง', en: 'How long each battery size lasts' },
+      },
+      {
+        h: { th: 'เช็กก่อนติดที่ชาร์จ', en: 'Check before fitting a charger' },
+        list: {
+          th: [
+            'มิเตอร์ 15(45) แบบ 1 เฟส รับไฟได้ประมาณ 30 แอมป์ตามเกณฑ์ กฟน. ที่ชาร์จ 7 kW เครื่องเดียวก็ใช้เกือบเต็มแล้ว จึงมักต้องขอเพิ่มขนาดมิเตอร์',
+            'ที่ชาร์จต้องมีวงจรของตัวเอง พร้อมอุปกรณ์ตัดไฟและสายดิน',
+            'ระบบ 5kW ผลิตไฟไม่พอที่ชาร์จ 7 kW ที่ชาร์จเต็มกำลัง ส่วนที่ขาดจะดึงจากไฟหลวง ควรเลือกที่ชาร์จที่ปรับกำลังตามไฟจากแผงได้',
+          ],
+          en: [
+            'By MEA\'s table a 15(45) single-phase meter carries about 30 amps. One 7 kW charger nearly fills it, so a larger meter is often needed',
+            'The charger needs its own circuit, with a breaker and an earth',
+            'A 5kW system cannot feed a 7 kW charger at full power, and the rest comes from the grid. Choose a charger that can follow the solar output',
+          ],
+        },
+        p: {
+          th: ['บางงานของเราใช้ที่ชาร์จแบบ V2H ซึ่งดึงไฟจากรถกลับมาใช้ในบ้านได้ตอนไฟดับ แต่รถต้องเป็นรุ่นที่รองรับด้วย'],
+          en: ['Some of our installations use a V2H charger, which can power the house from the car in an outage. The car must support it too.'],
+        },
+        link: { to: '/blog/solar-permit', th: 'มิเตอร์แต่ละขนาดติดโซลาร์ได้เท่าไหร่', en: 'How much solar each meter allows' },
+      },
+    ],
+    sources: [
+      [{ th: 'การไฟฟ้านครหลวง (MEA): อัตราค่าไฟบ้านอยู่อาศัยและ TOU', en: 'MEA: home and time-of-use tariffs (in Thai)' }, 'https://www.mea.or.th/our-services/service-rates/other/D5xEaEwgU'],
+      [{ th: 'การไฟฟ้านครหลวง (MEA): ค่า Ft งวด ม.ค.-เม.ย. 2570', en: 'MEA: Ft charge, Jan-Apr 2027 (in Thai)' }, 'https://www.mea.or.th/public-relations/corporate-news-activities/announcement/mea-ft-electricity-tariff-jan-apr-2570'],
+      [{ th: 'การไฟฟ้านครหลวง (MEA): กระแสไฟสูงสุดของมิเตอร์แต่ละขนาด', en: 'MEA: maximum current by meter size (in Thai)' }, 'https://www.mea.or.th/other-services/electricity-producers/solar-rooftop-500mw-2569/NHzRkoJBZ'],
+      [{ th: 'EV Database: อัตราใช้ไฟของ BYD Atto 3', en: 'EV Database: BYD Atto 3 consumption' }, 'https://ev-database.org/car/3192/BYD-ATTO-3'],
+    ],
+  },
+  {
+    slug: 'solar-panel-cleaning',
+    published: '2026-12-24', updated: '2026-12-24',
+    image: '/media/work/30-04-2025-2.webp',
+    jobs: [74, 4, 9],
+    title: { th: 'ล้างแผงโซลาร์เซลล์บ่อยแค่ไหน ล้างเองได้ไหม', en: 'How often should solar panels be cleaned, and can you do it yourself?' },
+    description: {
+      th: 'แผงโซลาร์ควรล้างปีละกี่ครั้ง ฝุ่นทำให้ผลิตไฟลดลงเท่าไหร่จากงานวิจัยในไทย วิธีล้างที่ไม่ทำให้แผงเสีย และกรณีที่ควรเรียกช่าง',
+      en: 'How often to clean solar panels in Thailand, how much power dust costs according to Thai research, how to clean without damage, and when to call a technician.',
+    },
+    answer: {
+      th: 'บ้านส่วนใหญ่ล้างปีละ 1-2 ครั้งก็พอ เวลาที่เหมาะคือหน้าแล้ง เพราะฝนไม่ช่วยชะฝุ่น ล้างด้วยน้ำประปากับแปรงขนนุ่มตอนเช้าหรือเย็น ถ้าต้องปีนหลังคาให้ช่างทำจะปลอดภัยกว่า',
+      en: 'Once or twice a year is enough for most homes, ideally in the dry season when no rain rinses the dust away. Use tap water and a soft brush in the early morning or evening. If it means climbing on the roof, leave it to a technician.',
+    },
+    sections: [
+      {
+        h: { th: 'ฝุ่นทำให้ไฟหายไปเท่าไหร่', en: 'How much power dust costs' },
+        p: {
+          th: [
+            'นักวิจัยมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรีวัดระบบที่ไม่เจอฝนเลย 34 วัน พบว่ากำลังไฟลดลง 7.11% อีกงานหนึ่งพบว่าหน้าฝนฝุ่นแทบไม่สะสม ส่วนหน้าหนาวสะสมเร็วที่สุด',
+            'ถ้าเทียบกับระบบ 5kW ที่ผลิตเดือนละ 600 หน่วย ไฟที่หายไป 7% คือประมาณ 42 หน่วย หรือ 160 บาทต่อเดือน การล้างบ่อยทุกเดือนจึงมักไม่คุ้มค่าแรง',
+          ],
+          en: [
+            'Researchers at King Mongkut\'s University of Technology Thonburi measured a system through 34 days without rain and found its output down 7.11%. A second study found almost no build-up in the rainy season and the fastest in the cool months.',
+            'For a 5kW system producing 600 units a month, losing 7% is about 42 units, or 160 THB a month. Paying for a clean every month is rarely worth it.',
+          ],
+        },
+      },
+      {
+        h: { th: 'ควรล้างเร็วกว่ากำหนด ถ้า', en: 'Clean sooner if' },
+        list: {
+          th: [
+            'มีขี้นกหรือใบไม้ติดเป็นจุด เพราะเงาเฉพาะจุดทำให้แผงร้อนและเสียได้',
+            'อยู่ใกล้ที่ก่อสร้าง ถนนดิน โรงโม่หิน หรือไร่ที่กำลังเก็บเกี่ยว',
+            'ฝุ่นหนาจนมองไม่เห็นสีของแผง',
+            'แอปแสดงว่าผลิตไฟน้อยลง เมื่อเทียบวันแดดจัดกับวันแดดจัดก่อนหน้า',
+          ],
+          en: [
+            'Bird droppings or leaves are stuck in one place, because a shaded spot can overheat and damage the panel',
+            'You live near building work, a dirt road, a quarry or fields being harvested',
+            'The dust hides the colour of the panels',
+            'The app shows less power than on an earlier day with the same strong sun',
+          ],
+        },
+        p: {
+          th: ['ถ้านกทำรังใต้แผงบ่อย การติดตาข่ายกันนกช่วยได้มากกว่าการล้างซ้ำ'],
+          en: ['If birds keep nesting under the panels, a mesh around the edge helps more than repeated cleaning.'],
+        },
+      },
+      {
+        h: { th: 'ล้างอย่างไรไม่ให้แผงเสีย', en: 'How to clean without damage' },
+        table: {
+          head: { th: ['ทำได้', 'ห้ามทำ'], en: ['Do', 'Do not'] },
+          rows: [
+            { th: ['ใช้น้ำประปา ไม่ต้องใส่น้ำยา', 'ใช้ผงขัด ผงซักฟอก หรือสารเคมี'], en: ['Use tap water with no detergent', 'Use scouring or washing powder or chemicals'] },
+            { th: ['ใช้ฟองน้ำหรือแปรงขนนุ่ม', 'ใช้ฝอยเหล็ก ใบมีด หรือของแข็ง'], en: ['Use a sponge or a soft brush', 'Use steel wool, blades or anything hard'] },
+            { th: ['ล้างตอนเช้าหรือเย็นที่แผงเย็นแล้ว', 'ราดน้ำเย็นตอนแผงร้อนจัด'], en: ['Clean early or late, when the panels are cool', 'Pour cold water on hot panels'] },
+            { th: ['ใช้สายยางน้ำไหลปกติ', 'ฉีดน้ำแรงดันสูง หรือฉีดใส่สายไฟ'], en: ['Use an ordinary hose', 'Use a pressure washer or spray the cables'] },
+            { th: ['ยืนบนพื้นที่มั่นคง ใช้ด้ามยาว', 'เหยียบบนแผง'], en: ['Stand somewhere firm and use a long handle', 'Step on the panels'] },
+          ],
+        },
+        p: {
+          th: ['คู่มือของผู้ผลิตแผง LONGi กำหนดให้น้ำกับแผงต่างกันไม่เกิน 10 องศา และแรงดันน้ำไม่เกิน 0.7 MPa เครื่องฉีดน้ำแรงดันสูงทั่วไปแรงกว่านี้มาก แผงยี่ห้ออื่นให้ดูคู่มือของรุ่นนั้น'],
+          en: ['The maintenance manual from panel maker LONGi allows at most 10°C between water and panel and 0.7 MPa of water pressure. Common pressure washers are far stronger. For other brands, follow the manual for your model.'],
+        },
+      },
+      {
+        h: { th: 'เมื่อไหร่ควรเรียกช่าง', en: 'When to call a technician' },
+        list: {
+          th: ['ต้องขึ้นหลังคาสูงหรือหลังคาลื่น', 'กระจกแผงแตก หรือเห็นสายไฟชำรุด ห้ามราดน้ำเด็ดขาด', 'ล้างแล้วไฟยังผลิตได้น้อยเหมือนเดิม'],
+          en: ['The roof is high or slippery', 'Glass is broken or a cable is damaged. Never put water on it', 'Output stays low after cleaning'],
+        },
+        p: {
+          th: ['แพ็คเกจ On-Grid 5kW และ 8kW ของเรามีบริการล้างแผงฟรีปีละ 1 ครั้ง'],
+          en: ['Our 5kW and 8kW on-grid packages include one free cleaning a year.'],
+        },
+        link: { to: '/#packages', th: 'ดูว่าแต่ละแพ็คเกจมีอะไรบ้าง', en: 'See what each package includes' },
+      },
+    ],
+    sources: [
+      [{ th: 'Pathumwan Academic Journal (2564): ฝุ่นสะสมบนแผงโซลาร์ โดยนักวิจัย มจธ.', en: 'Pathumwan Academic Journal (2021): soiling on solar panels, KMUTT' }, 'https://ph03.tci-thaijo.org/index.php/pitjournal/article/download/951/629/4731'],
+      [{ th: 'มจธ. (2568): ฝุ่นตามฤดูกาลในโรงไฟฟ้าโซลาร์ 4 แห่ง', en: 'KMUTT (2025): seasonal dust at four solar plants' }, 'https://kirim.kmutt.ac.th/converis/portal/detail/Publication/1511401245?lang=en_GB'],
+      [{ th: 'LONGi: คู่มือดูแลรักษาแผง', en: 'LONGi: panel maintenance manual' }, 'https://static.longi.com/LON_Gi_Maintenance_Manual_V2_0_EN_43815b2263.pdf'],
     ],
   },
 ];

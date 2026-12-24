@@ -58,6 +58,8 @@ const Guide = ({ guide }) => {
   const { t, lang } = useLang();
   usePageTitle(t(guide.title));
   useTop(guide.slug);
+  const at = guides.indexOf(guide);
+  const next = [...guides.slice(at + 1), ...guides.slice(0, at)].slice(0, 3);
   const checked = new Date(`${guide.updated}T12:00:00`).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
@@ -99,7 +101,7 @@ const Guide = ({ guide }) => {
         </section>
         <section className={`${wrap} py-14 lg:py-24`}>
           <h2 className="mb-8 lg:mb-12 text-2xl lg:text-4xl font-bold text-kb-dark">{t('อ่านต่อ', 'Read next')}</h2>
-          <PostGrid posts={guides.filter((g) => g.slug !== guide.slug)} />
+          <PostGrid posts={next} />
         </section>
       </main>
       <Footer />
