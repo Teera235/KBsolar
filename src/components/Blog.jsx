@@ -30,7 +30,7 @@ const Blog = () => {
                   alt={t(blogPosts[0].title)}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/85 via-kb-dark/25 to-transparent" />
                 
                 <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(blogPosts[0].badge)}
@@ -60,7 +60,7 @@ const Blog = () => {
                   alt={t(blogPosts[1].title)}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/85 via-kb-dark/25 to-transparent" />
                 
                 <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(blogPosts[1].badge)}
@@ -89,7 +89,7 @@ const Blog = () => {
                     alt={t(post.title)}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/85 via-kb-dark/25 to-transparent" />
                   
                   <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(post.badge)}

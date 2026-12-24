@@ -275,13 +275,12 @@ const Packages = () => {
     ...(plan.specs.backup ? [{ label: t('สำรองไฟได้', 'Backup time'), value: plan.specs.backup }] : []),
   ];
 
-  // The popular plan is the navy one; the other two are white.
+  // The popular plan stands out with the brand tint and an orange outline.
   const card = (plan) => {
-    const dark = plan.popular;
-    const muted = dark ? 'text-white/65' : 'text-gray-600';
-    const line = dark ? 'border-white/15' : 'border-gray-200';
+    const muted = 'text-gray-600';
+    const line = plan.popular ? 'border-orange-200' : 'border-gray-200';
     return (
-      <div className={`h-full flex flex-col rounded-2xl p-6 lg:p-8 ${dark ? 'on-dark bg-kb-dark text-white' : 'bg-kb-light text-kb-dark'}`}>
+      <div className={`h-full flex flex-col rounded-2xl p-6 lg:p-8 text-kb-dark ${plan.popular ? 'bg-kb-peach ring-2 ring-inset ring-kb-orange' : 'bg-kb-light'}`}>
         <div className="flex items-start justify-between gap-3 min-h-[2rem]">
           <h3 className="text-2xl font-bold">{plan.name}</h3>
           {plan.popular && <span className="bg-kb-orange text-kb-dark text-sm font-bold px-3 py-1 rounded-md whitespace-nowrap">{plan.popularLabel}</span>}
@@ -297,7 +296,7 @@ const Packages = () => {
           <span className="text-lg font-semibold ml-2">{t('บาท', 'THB')}</span>
         </p>
 
-        <button type="button" onClick={() => choosePlan(plan)} className={`${dark ? 'btn-kb' : 'btn-kb-ghost'} w-full mt-7`}>
+        <button type="button" onClick={() => choosePlan(plan)} className={`${plan.popular ? 'btn-kb' : 'btn-kb-ghost'} w-full mt-7`}>
           {t('เลือกแพ็คเกจนี้', 'Choose this package')}
         </button>
 
@@ -314,7 +313,7 @@ const Packages = () => {
           {plan.features.map((feature) => (
             <li key={feature.name} className={`flex items-start gap-2.5 text-[15px] ${feature.included ? '' : muted}`}>
               {feature.included
-                ? <Check className={`w-4 h-4 mt-1 flex-shrink-0 ${dark ? 'text-kb-orange' : 'text-kb-orange-dark'}`} strokeWidth={3} />
+                ? <Check className="w-4 h-4 mt-1 flex-shrink-0 text-kb-orange-dark" strokeWidth={3} />
                 : <X className="w-4 h-4 mt-1 flex-shrink-0 opacity-60" />}
               <span className={feature.included ? '' : 'line-through'}>{feature.name}</span>
             </li>

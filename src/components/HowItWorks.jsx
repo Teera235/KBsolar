@@ -67,7 +67,7 @@ const HowItWorks = () => {
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Photo of the open step */}
-          <div className="lg:col-span-6 relative h-72 sm:h-[28rem] lg:h-[38rem] rounded-2xl overflow-hidden bg-kb-dark">
+          <div className="lg:col-span-6 relative h-72 sm:h-[28rem] lg:h-[38rem] rounded-2xl overflow-hidden bg-gray-200">
             <AnimatePresence initial={false}>
               <motion.img
                 key={activeStep}

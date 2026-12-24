@@ -3,7 +3,7 @@
  *   - media/work/<date>-<n>.webp: every project photo listed in src/data/projects.js except
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
  *     posts carry along their bottom cut off (the lowest 12.8%), 1200px wide
- *   - media/hero-1200.webp, media/hero-2000.webp: the hero background at two widths
+ *   - media/sky-1200.webp, media/sky-2000.webp: the hero background at two widths
  *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
  *   - media/services/<name>.webp: the service cards
  *   - media/scene/<name>.webp: large photos for full-width areas, at full size, strip cut off, one tone
@@ -43,9 +43,9 @@ async function main() {
     const dest = path.join(out, 'work', `${x.date}-${x.n}.webp`);
     if (!fs.existsSync(dest)) await save(source(x.p), dest, 1200, { crop: true });
   }
-  const hero = path.join(pub, 'hero-bg.webp');
-  await save(hero, path.join(out, 'hero-1200.webp'), 1200, { quality: 74 });
-  await save(hero, path.join(out, 'hero-2000.webp'), 2000, { quality: 74 });
+  const hero = source('/projects/12-05-2025/4.webp');
+  await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 76, crop: true });
+  await save(hero, path.join(out, 'sky-2000.webp'), 2000, { quality: 76, crop: true });
   fs.mkdirSync(path.join(out, 'steps'), { recursive: true });
   const panes = {
     survey: ['Survey', 604, 2, 594, 452],
@@ -61,7 +61,7 @@ async function main() {
   }
   fs.mkdirSync(path.join(out, 'scene'), { recursive: true });
   const scenes = {
-    dusk: '6-08-2025/5', cabinet: '5-05-2025/4', roofers: '9-05-2025/3', team: '12-12-2025/3', kruball: '25-07-2025/4',
+    roof: '28-4-2025/4', aerial: '10-11-2025/4', home: '29-09-2025/3', cabinet: '5-05-2025/4', roofers: '9-05-2025/3', team: '12-12-2025/3', kruball: '25-07-2025/4',
     garage: '30-12-2025/4', survey: '7-05-2025/5', load: '12-05-2025/5', layout: '27-10-2025/5', install: '24-11-2025/5', monitor: '2-09-2025/4',
   };
   for (const [name, file] of Object.entries(scenes)) {

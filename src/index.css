@@ -662,7 +662,6 @@ h1, h2, h3, h4, h5, h6 {
 @layer components {
   /* Accent word in headings */
   .text-kb-accent { color: #C2410C; }
-  .section-dark .text-kb-accent, .on-dark .text-kb-accent { color: #FB923C; }
 
   /* Pill buttons */
   .btn-kb, .btn-kb-ghost {
@@ -678,6 +677,9 @@ h1, h2, h3, h4, h5, h6 {
   /* Navy on orange: easier to read than white, and it ties the two brand colours together */
   .btn-kb { background: #F97316; color: #0D1B2E; }
   .btn-kb:hover { background: #FB8B3C; }
+  /* White button for the orange band */
+  .btn-kb-white { background: #fff; }
+  .btn-kb-white:hover { background: #FFF1E4; }
   .btn-kb:active, .btn-kb-ghost:active { transform: scale(.98); }
   .btn-kb-lg { padding: 1.05rem 2rem; font-size: 1.0625rem; }
   .btn-round { width: 3rem; height: 3rem; border-radius: 9999px; border: 1.5px solid #CBD5E1; color: #0D1B2E; display: inline-flex; align-items: center; justify-content: center; transition: background-color .2s ease, color .2s ease; }
@@ -686,30 +688,26 @@ h1, h2, h3, h4, h5, h6 {
   /* Menu bar and floating buttons step aside while a project pop-up is open */
   .popup-open .floating-btn, .popup-open nav.fixed, .popup-open header.fixed { display: none; }
 
-  /* Hero photo: dark where the words sit, clear on the panels */
-  .hero-shade { background: linear-gradient(90deg, rgba(13,27,46,.94) 0%, rgba(13,27,46,.8) 42%, rgba(13,27,46,.25) 100%); }
-  @media (max-width: 767px) { .hero-shade { background: rgba(13,27,46,.8); } }
+  /* Hero photo: white where the words sit, clear on the roof */
+  .hero-shade { background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.92) 34%, rgba(255,255,255,.35) 62%, rgba(255,255,255,0) 82%); }
+  @media (max-width: 767px) { .hero-shade { background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 70%, rgba(255,255,255,.55) 100%); } }
 
-  /* Photo that melts into the navy ground, downwards and sideways */
-  .dusk-shade { background: linear-gradient(180deg, rgba(13,27,46,.82) 0%, rgba(13,27,46,.55) 20%, rgba(13,27,46,.08) 40%, rgba(13,27,46,.12) 55%, rgba(13,27,46,.72) 80%, #0D1B2E 98%); }
+  /* Photo that melts into the white page below it */
+  .sky-shade { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.75) 14%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 52%, rgba(255,255,255,.9) 76%, #fff 88%); }
   .fade-left { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
   @media (min-width: 1024px) {
     .fade-left {
-      -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 22%, #000 50%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-      mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 22%, #000 50%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.04) 10%, rgba(0,0,0,.2) 24%, rgba(0,0,0,.7) 42%, #000 56%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.04) 10%, rgba(0,0,0,.2) 24%, rgba(0,0,0,.7) 42%, #000 56%), linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
       -webkit-mask-composite: source-in; mask-composite: intersect;
       clip-path: inset(0 0 0 2px); /* the two masks leave a hairline on the photo's edge */
     }
   }
-  .on-dark .btn-round { border-color: rgba(255,255,255,.5); color: #fff; }
-  .on-dark .btn-round:hover { background: #fff; color: #0D1B2E; }
 
   /* Service row starts on the page margin and runs off the right edge */
   .services-track { max-width: none !important; margin-right: calc((100vw - min(100vw, 80rem)) / -2 - 2rem); padding-right: 2rem; }
   .btn-kb-ghost { border: 1.5px solid #0D1B2E; color: #0D1B2E; background: transparent; }
   .btn-kb-ghost:hover { background: #0D1B2E; color: #fff; }
-  .on-dark .btn-kb-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); background: transparent; }
-  .on-dark .btn-kb-ghost:hover { border-color: #fff; background: #fff; color: #0D1B2E; }
 
   /* Cards: one radius, one border, a small lift on hover */
   .card-kb {
@@ -722,16 +720,6 @@ h1, h2, h3, h4, h5, h6 {
   .card-kb-img { overflow: hidden; }
   .card-kb-img img { transition: transform .6s ease; }
   .card-kb:hover .card-kb-img img, .group:hover .card-kb-img img { transform: scale(1.03); }
-
-  /* Dark band, same colour as the footer */
-  .section-dark { background-color: #0D1B2E; color: #fff; }
-  .card-kb-dark {
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .1);
-    transition: border-color .25s ease;
-  }
-  .card-kb-dark:hover { border-color: rgba(255, 255, 255, .25); }
 }
 
 @media (prefers-reduced-motion: reduce) {

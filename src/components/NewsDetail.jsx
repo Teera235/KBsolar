@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
+import { keepWords } from './ui';
 import { blogPosts } from '../data/posts';
 import AskBox from './AskBox';
 import Footer from './Footer';
@@ -21,7 +22,7 @@ const NewsDetail = ({ post }) => {
             <span className="mx-2">/</span>
             <Link to="/blog" className="hover:text-kb-orange-dark">{t('ข่าวและบทความ', 'News and articles')}</Link>
           </nav>
-          <h1 className="mt-5 text-3xl lg:text-[2.75rem] font-bold text-kb-dark !leading-[1.35]">{t(post.title)}</h1>
+          <h1 className="mt-5 text-3xl lg:text-[2.75rem] font-bold text-kb-dark !leading-[1.35]">{keepWords(t(post.title))}</h1>
           <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed">{t(post.description)}</p>
 
           <AskBox about={t(post.title)} className="mt-10" />

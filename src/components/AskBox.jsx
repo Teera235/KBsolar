@@ -26,7 +26,7 @@ const AskBox = ({ about, className = '' }) => {
   ].filter(Boolean).join('\n');
 
   return (
-    <section className={`section-dark on-dark rounded-2xl p-6 sm:p-10 ${className}`}>
+    <section className={`bg-kb-peach text-kb-dark rounded-2xl p-6 sm:p-10 ${className}`}>
       <h2 className="text-2xl lg:text-3xl font-bold !leading-[1.35]">{t('ค่าไฟบ้านคุณเดือนละเท่าไหร่', 'How much is your monthly electricity bill?')}</h2>
       <div role="group" aria-label={t('ค่าไฟต่อเดือน (บาท)', 'Monthly bill (THB)')} className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {BILLS.map((b) => (
@@ -35,13 +35,13 @@ const AskBox = ({ about, className = '' }) => {
             type="button"
             aria-pressed={picked === b}
             onClick={() => setPicked(b)}
-            className={`min-h-[3rem] rounded-xl px-2 py-2 font-semibold whitespace-nowrap transition-colors ${picked === b ? 'bg-white text-kb-dark' : 'bg-white/10 text-white hover:bg-white/20'}`}
+            className={`min-h-[3rem] rounded-xl px-2 py-2 font-semibold whitespace-nowrap transition-colors ${picked === b ? 'bg-kb-orange text-kb-dark' : 'bg-white text-kb-dark hover:bg-orange-100'}`}
           >
             {t(b.bill)}
           </button>
         ))}
       </div>
-      <p aria-live="polite" className="mt-6 min-h-[3.5rem] text-lg text-white/85 leading-relaxed">
+      <p aria-live="polite" className="mt-6 min-h-[3.5rem] text-lg text-gray-700 leading-relaxed">
         {!picked && t('เลือกช่วงค่าไฟ (บาท) แล้วดูขนาดกับราคาเริ่มต้นได้ทันที', 'Pick a range (THB) to see a likely size and starting price.')}
         {picked?.size && t(`น่าจะเหมาะกับระบบ On-Grid ${picked.size} ราคาเริ่มต้น ${picked.price} บาท ส่งรูปบิลค่าไฟมาให้ครูบอลดูขนาดที่แน่นอนได้`, `An on-grid ${picked.size} system is a likely fit, from ${picked.price} THB. Send Kru Ball a photo of your bill to confirm the size.`)}
         {picked && !picked.size && t('น่าจะต้องใช้ระบบ 8-10kW ขึ้นไป ส่งรูปบิลค่าไฟมาให้ครูบอลออกแบบและเสนอราคาให้', 'You will likely need 8-10kW or more. Send Kru Ball a photo of your bill for a design and a quote.')}
@@ -50,9 +50,9 @@ const AskBox = ({ about, className = '' }) => {
         <a href={lineUrl(message)} target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
         <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />{t('โทร 087-250-0566', 'Call 087-250-0566')}</a>
       </div>
-      <p className="mt-5 text-white/70">
+      <p className="mt-5 text-gray-700">
         {t('ไม่สะดวกตอนนี้ ', 'Not a good time? ')}
-        <a href="/#contact" onClick={() => sessionStorage.setItem('contactMessage', message)} className="inline-block py-2 font-semibold text-white underline decoration-kb-orange decoration-2 underline-offset-4">{t('ฝากเบอร์ให้เราโทรกลับ', 'Leave your number and we will call back')}</a>
+        <a href="/#contact" onClick={() => sessionStorage.setItem('contactMessage', message)} className="inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4">{t('ฝากเบอร์ให้เราโทรกลับ', 'Leave your number and we will call back')}</a>
       </p>
     </section>
   );

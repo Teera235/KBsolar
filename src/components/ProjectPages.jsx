@@ -16,11 +16,11 @@ export const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 export const useTop = (key) => useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
 
 export const Crumbs = ({ items }) => (
-  <nav className="text-white/70">
+  <nav className="text-gray-600">
     {items.map(([name, to], i) => (
       <React.Fragment key={to}>
         {i > 0 && <span className="mx-2">/</span>}
-        <Link to={to} className="hover:text-white">{name}</Link>
+        <Link to={to} className="hover:text-kb-orange-dark">{name}</Link>
       </React.Fragment>
     ))}
   </nav>
@@ -36,9 +36,9 @@ export const ContactButtons = () => {
   );
 };
 
-/** Navy opening with the photo melting into it. */
+/** Light opening with the photo melting into it. */
 export const Opening = ({ image, alt, children }) => (
-  <header className="section-dark on-dark relative overflow-hidden pt-20">
+  <header className="bg-kb-light text-kb-dark relative overflow-hidden pt-20">
     <img src={image} alt={alt} className="fade-left w-full h-72 sm:h-96 object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:h-full" />
     <div className={`${wrap} relative pt-5 pb-14 lg:py-24 lg:min-h-[38rem] lg:flex lg:items-center`}>
       <div className="lg:w-[52%]">{children}</div>
@@ -113,7 +113,7 @@ const Job = ({ job }) => {
       <Opening image={job.images[0]} alt={heading}>
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects'], ...(area ? [[place, `/projects/province/${area.slug}`]] : [])]} />
         <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.3]">{tx(job.title)} <span className="block">{t(`ที่${place}`, `in ${place}`)}</span></h1>
-        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">{t(job.description)}</p>
+        <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">{t(job.description)}</p>
         <div className="mt-8"><ContactButtons /></div>
       </Opening>
 
@@ -182,10 +182,10 @@ export const ProjectsIndex = () => {
   useTop('all');
   return (
     <div className="bg-white">
-      <Opening image="/media/scene/dusk.webp" alt="">
+      <Opening image="/media/scene/aerial.webp" alt="">
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/']]} />
         <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{title}</h1>
-        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">
+        <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">
           {t(`${projects.length} งานที่เราติดตั้งจริง ตั้งแต่บ้านไปจนถึงโรงงาน ขนาด ${sizeRange(projects)} kWp กดดูอุปกรณ์ รูปหน้างาน และค่าไฟที่ลดได้ของแต่ละงาน`, `${projects.length} real installations, from homes to factories, ${sizeRange(projects)} kWp. Open one to see its equipment, photos and savings.`)}
         </p>
       </Opening>
@@ -219,7 +219,7 @@ const Province = ({ area }) => {
       <Opening image={area.projects[0].images[0]} alt={title}>
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects']]} />
         <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{t('ติดตั้งโซลาร์เซลล์', 'Solar installation')} <span className="block">{t(place, `in ${place}`)}</span></h1>
-        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">
+        <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">
           {t(`ดู ${area.projects.length} งานที่เราติดตั้งจริงใน${place} ขนาด ${sizeRange(area.projects)} kWp พร้อมอุปกรณ์ที่ใช้และค่าไฟที่ลดได้`, `See ${area.projects.length} systems we installed in ${place}, ${sizeRange(area.projects)} kWp, with their equipment and savings.`)}
         </p>
         <div className="mt-8"><ContactButtons /></div>

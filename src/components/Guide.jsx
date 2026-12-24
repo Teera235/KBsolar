@@ -64,7 +64,7 @@ const Guide = ({ guide }) => {
       <Opening image={guide.image} alt="">
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('บทความ', 'Articles'), '/blog']]} />
         <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.35]">{t(guide.title)}</h1>
-        <p className="mt-6 text-white/70">{t('โดยทีม KB Solar Energy ตรวจข้อมูลล่าสุด', 'By the KB Solar Energy team. Last checked')} {checked}</p>
+        <p className="mt-6 text-gray-600">{t('โดยทีม KB Solar Energy ตรวจข้อมูลล่าสุด', 'By the KB Solar Energy team. Last checked')} {checked}</p>
       </Opening>
       <main>
         <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
@@ -124,7 +124,7 @@ export const BlogIndex = () => {
       <Opening image="/media/scene/kruball.webp" alt="">
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/']]} />
         <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{title}</h1>
-        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">{t('คำตอบเรื่องราคา สิทธิจากรัฐ และวิธีเลือกระบบ', 'Prices, government help and choosing a system, answered before you go solar.')}</p>
+        <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">{t('คำตอบเรื่องราคา สิทธิจากรัฐ และวิธีเลือกระบบ', 'Prices, government help and choosing a system, answered before you go solar.')}</p>
       </Opening>
       <main className={`${wrap} py-14 lg:py-24`}>
         {group(t('ก่อนตัดสินใจติดตั้ง', 'Before you buy'), guides)}
