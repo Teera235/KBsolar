@@ -6,6 +6,7 @@ import { blogPosts } from '../data/posts';
 import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
+import { photo } from '../photo';
 
 /** One news item: its photo, its text, ways to get in touch and what to read next. */
 const NewsDetail = ({ post }) => {
@@ -35,7 +36,7 @@ const NewsDetail = ({ post }) => {
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {others.map((p) => (
               <Link key={p.slug} to={`/blog/${p.slug}`} className="group">
-                <div className="card-kb-img rounded-2xl h-52"><img src={p.image} alt="" loading="lazy" className="w-full h-full object-cover" /></div>
+                <div className="card-kb-img rounded-2xl h-52"><img loading="lazy" {...photo(p.image, '(max-width: 639px) 66vw, 380px')} alt="" className="w-full h-full object-cover" /></div>
                 <h3 className="mt-4 text-lg font-bold text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors">{t(p.title)}</h3>
               </Link>
             ))}

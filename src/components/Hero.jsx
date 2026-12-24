@@ -42,7 +42,7 @@ const Hero = () => {
           <img
             src="/media/sky-2000.webp"
             srcSet="/media/sky-1200.webp 1200w, /media/sky-2000.webp 2000w"
-            sizes="100vw"
+            sizes="(max-width: 1023px) 190vw, 100vw"
             fetchpriority="high"
             alt=""
             className="w-full h-full object-cover object-[70%_100%] lg:object-center"

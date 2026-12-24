@@ -2,7 +2,8 @@
  * Builds web-sized photographs into public/media:
  *   - media/work/<date>-<n>.webp: every project photo listed in src/data/projects.js except
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
- *     posts carry along their bottom cut off (the lowest 12.8%), 1200px wide
+ *     posts carry along their bottom cut off (the lowest 12.8%), up to 1600px wide,
+ *     and an 800px copy in media/work/sm for cards and phones
  *   - media/sky-1200.webp, media/sky-2000.webp: the hero background at two widths
  *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
  *   - media/services/<name>.webp: the service cards
@@ -34,18 +35,20 @@ async function save(input, dest, width, { crop = false, quality = 78 } = {}) {
 }
 
 async function main() {
-  fs.mkdirSync(path.join(out, 'work'), { recursive: true });
+  fs.mkdirSync(path.join(out, 'work', 'sm'), { recursive: true });
   const code = fs.readFileSync(path.join(root, 'src/data/projects.js'), 'utf8');
   const photos = [...new Set(code.match(/\/projects\/[^'"/]+\/\d+\.webp/g))]
     .map((p) => ({ p, date: p.split('/')[2], n: Number(p.split('/')[3].split('.')[0]) }))
     .filter((x) => x.n >= 2);
   for (const x of photos) {
     const dest = path.join(out, 'work', `${x.date}-${x.n}.webp`);
-    if (!fs.existsSync(dest)) await save(source(x.p), dest, 1200, { crop: true });
+    const small = path.join(out, 'work', 'sm', `${x.date}-${x.n}.webp`);
+    if (!fs.existsSync(dest)) await save(source(x.p), dest, 1600, { crop: true, quality: 84 });
+    if (!fs.existsSync(small)) await save(source(x.p), small, 800, { crop: true, quality: 82 });
   }
   const hero = source('/projects/12-05-2025/4.webp');
-  await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 76, crop: true });
-  await save(hero, path.join(out, 'sky-2000.webp'), 2000, { quality: 76, crop: true });
+  await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 82, crop: true });
+  await save(hero, path.join(out, 'sky-2000.webp'), 2000, { quality: 82, crop: true });
   await save(path.join(pub, 'teacher.webp'), path.join(out, 'kruball-720.webp'), 720, { quality: 82 }); // hero cut-out on phones
   fs.mkdirSync(path.join(out, 'steps'), { recursive: true });
   const panes = {
@@ -71,8 +74,8 @@ async function main() {
     await sharp(input)
       .extract({ left: 0, top: 0, width, height: Math.round(height * 0.865) })
       .modulate({ saturation: 0.86 }) // the phone photos are over-saturated in different ways; this evens them out
-      .resize({ width: 1800, withoutEnlargement: true })
-      .webp({ quality: 78, effort: 6 })
+      .resize({ width: 2000, withoutEnlargement: true })
+      .webp({ quality: 82, effort: 6 })
       .toFile(path.join(out, 'scene', `${name}.webp`));
   }
   // Pictures shown when a link is shared (LINE and Facebook), 1200x630 jpg
@@ -85,8 +88,8 @@ async function main() {
     'solar-user-training': ['Blog/training-solar.png', 190], // tall photos: where the crop starts, so the face stays in
     'bess-hybrid-125kw-261kwh': ['Blog/bess-hybrid-ci.png', 145],
     'on-grid-solar-system': 'Blog/0n-grid.webp',
-    'off-grid-solar-system': 'Blog/off-grid.webp',
-    'hybrid-solar-system': 'Blog/hrbrid.webp',
+    'off-grid-solar-system': 'media/work/14-07-2025-4.webp',
+    'hybrid-solar-system': 'media/work/27-10-2025-4.webp',
     ...guideImages,
   };
   for (const [name, file] of Object.entries(share)) {
@@ -106,13 +109,14 @@ async function main() {
     residential: 'Solar Rooftop - Residential',
     commercial: 'Solar Rooftop - Commercial',
     industrial: 'Solar Rooftop - Industrial',
-    design: 'Energy Analysis & System Design',
     installation: 'Installation & Commissioning',
     monitoring: 'Monitoring & Maintenance',
   };
   for (const [name, file] of Object.entries(services)) {
-    await save(path.join(pub, 'services', `${file}.jpg`), path.join(out, 'services', `${name}.webp`), 900);
+    await save(path.join(pub, 'services', `${file}.jpg`), path.join(out, 'services', `${name}.webp`), 1200, { quality: 82 });
   }
+  // The design card shows one of our own roofs, seen from above
+  await save(source('/projects/27-10-2025/3.webp'), path.join(out, 'services', 'design.webp'), 1200, { crop: true, quality: 82 });
   console.log(`media: ${photos.length} project photos`);
 }
 

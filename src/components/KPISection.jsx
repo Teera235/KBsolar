@@ -59,10 +59,9 @@ const KPISection = () => {
     <section className="bg-white overflow-hidden mobile-full-width">
       {/* One photo, one number. The picture melts into the white that carries the rest of the section. */}
       <div className="relative">
-        <img
+        <img loading="lazy"
           src="/media/scene/roof.webp"
           alt={t('แผงโซลาร์บนหลังคาใต้ท้องฟ้าใส ผลงานของ KB Solar', 'A KB Solar rooftop under a clear sky')}
-          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover object-[50%_100%]"
         />
         <div className="absolute inset-0 sky-shade" />
@@ -91,10 +90,9 @@ const KPISection = () => {
       {/* Why KB Solar: the photo runs off the right edge and fades into the text side */}
       <div className="relative mt-12 lg:mt-16">
         <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] h-80 sm:h-[28rem] lg:h-auto">
-          <img
+          <img loading="lazy"
             src="/media/scene/cabinet.webp"
             alt={t('ทีมช่าง KB Solar กำลังติดตั้งระบบ', 'KB Solar technicians at work on a system')}
-            loading="lazy"
             className="w-full h-full object-cover object-[50%_30%] fade-left"
           />
         </div>

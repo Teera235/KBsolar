@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { categories, projects, useProjectText } from '../data/projects';
 import { SectionHeading } from './ui';
+import { photo } from '../photo';
 
 // Tiles shown before "View all": two full bento groups (big tile + 4 small, alternating sides)
 const PAGE_SIZE = 10;
@@ -152,10 +153,9 @@ const Projects = () => {
                   }`}
                 >
                   <div className="card-kb-img absolute inset-0">
-                    <img
-                      src={project.images[0]}
+                    <img loading="lazy"
+                      {...photo(project.images[0], big ? '(max-width: 1023px) 100vw, 50vw' : '(max-width: 639px) 66vw, 380px')}
                       alt={tx(project.title)}
-                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -276,7 +276,7 @@ const Projects = () => {
                               {/* Thumbnail */}
                               <div className="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden relative">
                                 <img
-                                  src={project.images[0]}
+                                  {...photo(project.images[0], '160px')}
                                   alt={tx(project.title)}
                                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                 />
@@ -449,7 +449,7 @@ const Projects = () => {
                               return (
                                 <div className="flex items-center gap-3">
                                   <img
-                                    src={project.images[0]}
+                                    {...photo(project.images[0], '56px')}
                                     alt={tx(project.title)}
                                     className="w-14 h-14 rounded-lg object-cover"
                                   />
@@ -534,7 +534,7 @@ const Projects = () => {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
-                      src={selectedProject.images[currentImage]}
+                      {...photo(selectedProject.images[currentImage], '(max-width: 1023px) 100vw, 50vw')}
                       alt={tx(selectedProject.title)}
                       className="max-w-full max-h-[50vh] lg:max-h-[70vh] w-auto h-auto object-contain rounded-2xl shadow-lg"
                     />
@@ -569,7 +569,7 @@ const Projects = () => {
                               : 'border-gray-200 hover:border-gray-400 opacity-70 hover:opacity-100'
                           }`}
                         >
-                          <img src={img} alt="" className="w-full h-full object-cover" />
+                          <img {...photo(img, '64px')} alt="" className="w-full h-full object-cover" />
                         </button>
                       ))}
                     </div>

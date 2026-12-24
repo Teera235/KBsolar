@@ -482,7 +482,7 @@ const Calculator = () => {
               </motion.div>
             ) : !results ? (
               <div className="relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-start bg-white">
-                <img src="/media/scene/home.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                <img loading="lazy" src="/media/scene/home.webp" alt="" className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-white via-white/60 to-transparent to-45%" />
                 <div className="relative p-6 lg:p-10">
                   <h3 className="text-3xl lg:text-4xl font-bold text-kb-dark !leading-[1.3]">{t('พร้อมคำนวณ', 'Ready to calculate')}</h3>

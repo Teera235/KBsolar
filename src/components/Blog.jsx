@@ -4,6 +4,7 @@ import { useLang } from '../i18n';
 import { blogPosts } from '../data/posts';
 import { guides } from '../data/guides';
 import { SectionHeading } from './ui';
+import { photo } from '../photo';
 
 const Blog = () => {
   const { t } = useLang();
@@ -25,7 +26,7 @@ const Blog = () => {
               className="block group relative overflow-hidden bg-black h-full rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             >
               <div className="card-kb-img relative h-[300px] sm:h-[350px] md:h-[400px] lg:h-full">
-                <img 
+                <img loading="lazy" 
                   src={blogPosts[0].image} 
                   alt={t(blogPosts[0].title)}
                   className="w-full h-full object-cover"
@@ -55,7 +56,7 @@ const Blog = () => {
               className="block group relative overflow-hidden bg-black h-full rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             >
               <div className="card-kb-img relative h-[300px] sm:h-[350px] md:h-[400px] lg:h-full">
-                <img 
+                <img loading="lazy" 
                   src={blogPosts[1].image} 
                   alt={t(blogPosts[1].title)}
                   className="w-full h-full object-cover"
@@ -84,8 +85,8 @@ const Blog = () => {
                 className="block group relative overflow-hidden bg-black rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
               >
                 <div className="card-kb-img relative h-[180px] sm:h-[190px]">
-                  <img 
-                    src={post.image} 
+                  <img loading="lazy" 
+                    {...photo(post.image, '(max-width: 639px) 66vw, 380px')}
                     alt={t(post.title)}
                     className="w-full h-full object-cover"
                   />
@@ -120,8 +121,8 @@ const Blog = () => {
                 >
                   {/* Image Section */}
                   <div className="card-kb-img rounded-2xl relative h-56 flex-shrink-0">
-                    <img 
-                      src={post.image} 
+                    <img loading="lazy" 
+                      {...photo(post.image, '(max-width: 639px) 66vw, 380px')}
                       alt={t(post.title)}
                       className="w-full h-full object-cover"
                     />
