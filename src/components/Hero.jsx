@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Sun, Check, Zap, Users, Award, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useLang } from '../i18n';
 import { CountUp } from './ui';
 
@@ -16,9 +16,9 @@ const Hero = () => {
   ];
 
   const stats = [
-    { icon: Zap, value: '168+', label: t('โปรเจกต์', 'Projects') },
-    { icon: Users, value: '100%', label: t('พึงพอใจ', 'Satisfaction') },
-    { icon: Award, value: '5+', label: t('ปีประสบการณ์', 'Years of experience') },
+    { value: '168+', label: t('โปรเจกต์', 'Projects') },
+    { value: '100%', label: t('พึงพอใจ', 'Satisfaction') },
+    { value: '5+', label: t('ปีประสบการณ์', 'Years of experience') },
   ];
 
   const containerVariants = {
@@ -34,201 +34,91 @@ const Hero = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
   };
 
-  // Scroll to the section right after the hero (Partners on the home page)
-  const scrollToNext = (e) => {
-    const next = e.currentTarget.closest('section')?.nextElementSibling;
-    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
-    <section id="home" className="on-dark relative min-h-screen overflow-hidden mobile-full-width bg-section-mobile">
-      {/* Background Image with parallax effect */}
-      <motion.div 
-        className="absolute inset-0"
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: 'easeOut' }}
-      >
-        <img 
-          src="/media/hero-2000.webp"
-          srcSet="/media/hero-1200.webp 1200w, /media/hero-2000.webp 2000w"
-          sizes="100vw"
-          fetchpriority="high"
-          alt="" 
-          className="w-full h-full object-cover sm:object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/50" />
-      </motion.div>
+    <section id="home" className="on-dark relative min-h-screen flex flex-col overflow-hidden bg-kb-dark mobile-full-width bg-section-mobile">
+      {/* Photo + Kru Ball. */}
+      <div className="relative flex-1 flex">
+        <div className="absolute inset-0">
+          <img
+            src="/media/hero-2000.webp"
+            srcSet="/media/hero-1200.webp 1200w, /media/hero-2000.webp 2000w"
+            sizes="100vw"
+            fetchpriority="high"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 hero-shade" />
+        </div>
 
-      {/* Teacher Image with slide animation - Mobile Responsive */}
-      <motion.div 
-        className="absolute right-[2%] sm:right-[5%] bottom-0 hidden md:block z-10"
-        initial={{ opacity: 0, x: 100 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {/* Soft orange glow behind Kru Ball */}
-        <img
+        <motion.img
           src="/teacher.webp"
           alt={t('ผู้เชี่ยวชาญ KB Solar', 'KB Solar Expert')}
-          className="relative h-[80vh] sm:h-[90vh] lg:h-screen w-auto object-contain object-bottom"
+          className="absolute bottom-0 right-0 lg:right-[4%] hidden md:block z-10 h-[78%] lg:h-[92%] w-auto object-contain object-bottom"
+          initial={reduceMotion ? false : { opacity: 0, x: 48 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         />
-      </motion.div>
 
-      {/* Teacher Info Card - Mobile Responsive */}
-      <motion.div 
-        className="absolute bottom-[8%] sm:bottom-[12%] right-[8%] sm:right-[12%] hidden md:block z-20"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-      >
-        <motion.div 
-          className="bg-white/10 rounded-2xl px-4 py-3 sm:px-6 sm:py-5 border border-white/20 shadow-2xl"
-          whileHover={{ scale: 1.02, y: -5 }}
-          transition={{ type: 'spring', stiffness: 300 }}
-        >
-          <p className="text-kb-orange font-bold text-lg sm:text-xl">{t('ครูบอล โซล่าเซลล์', 'Kru Ball Solar Cell')}</p>
-          <p className="text-white/80 text-xs sm:text-sm font-medium leading-relaxed mt-2 max-w-[280px] sm:max-w-[320px]">
-            {t(
-              "ผู้เชี่ยวชาญตัวจริง เจ้าของเพจ 'i am teacher' ที่เน้นให้ความรู้ควบคู่การลงมือทำจริง",
-              "A hands-on expert and owner of the 'i am teacher' page, who teaches solar alongside real installation work"
-            )}
-          </p>
-        </motion.div>
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 mobile-container-fix">
-        <div className="min-h-screen flex items-center py-16 sm:py-20 pt-24 sm:pt-28">
-          <motion.div 
-            className="max-w-xl lg:max-w-2xl space-y-4 sm:space-y-5"
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-28 pb-12 lg:pt-32 lg:pb-16">
+          <motion.div
+            className="max-w-xl lg:max-w-[40rem]"
             variants={containerVariants}
-            initial="hidden"
+            initial={reduceMotion ? false : 'hidden'}
             animate="visible"
           >
-            {/* Badge */}
-            <motion.div variants={itemVariants}>
-              <div className="inline-flex items-center gap-2 bg-kb-orange/20 px-4 py-2 rounded-full border border-kb-orange/30">
-                <Sun className="w-4 h-4 text-kb-orange" />
-                <span className="text-kb-orange text-sm font-semibold">KB Solar Energy</span>
-              </div>
-            </motion.div>
-            
-            {/* Headline - Mobile Responsive */}
-            <motion.h1 
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight"
-              variants={itemVariants}
-            >
-              <motion.span 
-                className="bg-kb-orange bg-clip-text text-transparent inline-block pb-1 sm:pb-2"
-                animate={{ backgroundPosition: ['0%', '100%', '0%'] }}
-                transition={{ duration: 5, repeat: Infinity }}
-              >
-                KB Solar Energy
-              </motion.span>
-              <br />
-              <span className="mt-1 sm:mt-2 block">{t('Solar Solution ครบวงจร', 'Complete Solar Solutions')}</span>
+            <motion.h1 className="text-[2.5rem] sm:text-6xl lg:text-[4.75rem] font-bold text-white !leading-[1.14]" variants={itemVariants}>
+              <span className="block text-kb-orange">KB Solar Energy</span>
+              <span className="block">{t('Solar Solution', 'Complete Solar')} <span className="inline-block">{t('ครบวงจร', 'Solutions')}</span></span>
             </motion.h1>
-            
-            <motion.p 
-              className="text-gray-300 text-base sm:text-lg leading-relaxed px-1 sm:px-0"
-              variants={itemVariants}
-            >
+
+            <motion.p className="mt-6 text-white/85 text-lg lg:text-xl !leading-relaxed max-w-[34rem]" variants={itemVariants}>
               {t(
                 'ออกแบบ ติดตั้ง และให้คำปรึกษาระบบโซลาร์เซลล์แบบครบวงจร ด้วยทีมวิศวกรมืออาชีพ พร้อมบริการหลังการขายที่ใส่ใจ',
                 'End-to-end solar design, installation and consulting by a professional engineering team, with attentive after-sales service.'
               )}
             </motion.p>
 
-            {/* Stats */}
-            <motion.div className="flex flex-wrap gap-4 sm:gap-6 py-2" variants={itemVariants}>
-              {stats.map((stat, index) => (
-                <div key={index} className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-kb-orange/20 rounded-xl flex items-center justify-center">
-                    <stat.icon className="w-4 h-4 sm:w-5 sm:h-5 text-kb-orange" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-xl sm:text-2xl leading-none"><CountUp value={stat.value} /></p>
-                    <p className="text-gray-400 text-xs mt-1">{stat.label}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Feature Checklist - Mobile Responsive */}
-            <motion.div 
-              className="bg-white/5 rounded-2xl p-3 sm:p-4 lg:p-5 border border-white/10 mx-1 sm:mx-0"
-              variants={itemVariants}
-            >
-              <div className="grid grid-cols-1 gap-y-2 sm:gap-y-3">
-                {features.map((feature, index) => (
-                  <motion.div 
-                    key={index} 
-                    className="flex items-center gap-2 sm:gap-3"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.25 + index * 0.05 }}
-                  >
-                    <motion.div 
-                      className="flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 bg-green-500 rounded-full flex items-center justify-center"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.3 + index * 0.05, type: 'spring' }}
-                    >
-                      <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" strokeWidth={3} />
-                    </motion.div>
-                    <p className="text-white text-xs sm:text-sm leading-relaxed">{feature}</p>
-                  </motion.div>
-                ))}
-              </div>
-              
-              <motion.div 
-                className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-              >
-                <p className="text-base sm:text-lg font-bold text-white">
-                  {t('ลงทุนวันนี้', 'Invest today,')} <span className="text-kb-orange">{t('คืนทุนไว 4-6 ปี', 'pay back in 4-6 years')}</span>
-                </p>
-              </motion.div>
-            </motion.div>
-
-            {/* CTA Buttons - Mobile Responsive */}
-            <motion.div className="flex flex-col sm:flex-row gap-3 px-1 sm:px-0" variants={itemVariants}>
-              <a href="#contact" className="btn-kb group text-sm sm:text-base">
+            <motion.div className="mt-8 flex flex-col sm:flex-row gap-3" variants={itemVariants}>
+              <a href="#contact" className="btn-kb btn-kb-lg group">
                 {t('ประเมินยอดประหยัดฟรี', 'Get a free savings estimate')}
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
-              <a href="#projects" className="btn-kb-ghost text-sm sm:text-base">
+              <a href="#projects" className="btn-kb-ghost btn-kb-lg">
                 {t('ดูผลงานติดตั้ง', 'See our installations')}
               </a>
             </motion.div>
+
+            <motion.ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-2.5 max-w-[34rem]" variants={itemVariants}>
+              {features.map((feature) => (
+                <li key={feature} className="flex items-center gap-2.5 text-white/90 text-[15px]">
+                  <Check className="w-4 h-4 text-kb-orange flex-shrink-0" strokeWidth={3} />
+                  {feature}
+                </li>
+              ))}
+            </motion.ul>
+
+            <motion.p className="mt-9 text-white/80 text-base lg:text-lg flex flex-wrap items-baseline gap-x-7 gap-y-1 pr-16 sm:pr-0" variants={itemVariants}>
+              {stats.map((stat) => (
+                <span key={stat.label} className="whitespace-nowrap">
+                  <CountUp value={stat.value} className="font-heading font-bold text-white text-2xl lg:text-3xl mr-2" />{stat.label}
+                </span>
+              ))}
+            </motion.p>
           </motion.div>
+        </div>
+
+        {/* Who he is */}
+        <div className="absolute z-20 bottom-8 right-24 lg:right-28 hidden xl:block bg-white text-kb-dark rounded-xl px-5 py-4 max-w-[17.5rem]">
+          <p className="font-heading font-bold text-lg leading-tight">{t('ครูบอล โซล่าเซลล์', 'Kru Ball Solar Cell')}</p>
+          <p className="text-gray-600 text-sm leading-relaxed mt-1.5">
+            {t(
+              "ผู้เชี่ยวชาญตัวจริง เจ้าของเพจ 'i am teacher' ที่เน้นให้ความรู้ควบคู่การลงมือทำจริง",
+              "A hands-on expert and owner of the 'i am teacher' page, who teaches solar alongside real installation work"
+            )}
+          </p>
         </div>
       </div>
 
-      {/* Scroll cue: gentle bob, click goes to the next section */}
-      <motion.button
-        type="button"
-        onClick={scrollToNext}
-        aria-label={t('เลื่อนลงไปส่วนถัดไป', 'Scroll down to the next section')}
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1 text-white/60 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-kb-orange rounded-full p-1"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 0.6 }}
-      >
-        <span className="hidden sm:flex w-6 h-10 border-2 border-current rounded-full justify-center pt-2">
-          <span className="w-1 h-2 bg-current rounded-full" />
-        </span>
-        <motion.span
-          className="flex"
-          animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ChevronDown className="w-5 h-5" />
-        </motion.span>
-      </motion.button>
     </section>
   );
 };

@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Star, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { SectionHeading } from './ui';
 import { useLang } from '../i18n';
 
 const Testimonials = () => {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [isPausedRow1, setIsPausedRow1] = useState(false);
   const [isPausedRow2, setIsPausedRow2] = useState(false);
   const scrollRef1 = useRef(null);
@@ -234,43 +234,24 @@ const Testimonials = () => {
   }, [isPausedRow2]);
 
   const renderCard = (item, key) => (
-    <div
-      key={key}
-      className="card-kb flex-shrink-0 w-[300px] sm:w-[380px] p-6 sm:p-7 relative overflow-hidden"
-    >
-      {/* Big faint quote mark */}
-      <Quote className="w-20 h-20 text-kb-orange/10 absolute -top-2 -right-2 rotate-180 pointer-events-none" strokeWidth={1.5} />
-
-      {/* Rating */}
-      <div className="flex gap-1 mb-4 relative">
-        {[...Array(item.rating)].map((_, i) => (
-          <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 fill-amber-400" />
-        ))}
-      </div>
-
-      {/* Text */}
-      <p className="text-gray-600 mb-6 leading-relaxed text-sm line-clamp-4 relative">
-        "{item.text}"
-      </p>
-
-      {/* Author */}
-      <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-        <div className="w-12 h-12 bg-kb-orange rounded-full flex items-center justify-center flex-shrink-0 shadow-md ring-2 ring-white">
-          <span className="text-white font-bold text-lg">
-            {item.name.charAt(lang === 'en' ? 5 : 3)}
-          </span>
+    <figure key={key} className="flex-shrink-0 w-[300px] sm:w-[400px] rounded-2xl bg-kb-light p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <div className="flex gap-0.5 mb-4" role="img" aria-label={t(`${item.rating} ดาว`, `${item.rating} stars`)}>
+          {[...Array(item.rating)].map((_, i) => (
+            <Star key={i} className="w-5 h-5 text-kb-orange fill-kb-orange" />
+          ))}
         </div>
-        <div className="min-w-0">
-          <p className="font-bold text-kb-dark truncate">{item.name}</p>
-          <p className="text-xs text-gray-500 truncate">{item.location}</p>
-          <p className="text-xs text-kb-orange font-medium truncate">{item.system}</p>
-        </div>
+        <blockquote className="text-kb-dark text-base lg:text-lg leading-relaxed line-clamp-5">“{item.text}”</blockquote>
       </div>
-    </div>
+      <figcaption className="mt-6 text-kb-dark font-semibold">
+        {item.name}
+        <span className="block text-gray-600 text-sm font-normal mt-0.5">{item.location}, {item.system}</span>
+      </figcaption>
+    </figure>
   );
 
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+    <section id="testimonials" className="py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title={t('รีวิว', 'Customer')}
@@ -283,7 +264,7 @@ const Testimonials = () => {
           {/* Row 1 - Scroll Right (12 items) */}
           <div
             ref={scrollRef1}
-            className="flex gap-6 overflow-x-hidden pt-3 pb-6"
+            className="flex gap-5 overflow-x-hidden pb-1"
             onMouseEnter={() => setIsPausedRow1(true)}
             onMouseLeave={() => setIsPausedRow1(false)}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -294,7 +275,7 @@ const Testimonials = () => {
           {/* Row 2 - Scroll Left (8 items) */}
           <div
             ref={scrollRef2}
-            className="flex gap-6 overflow-x-hidden pt-3 pb-6"
+            className="flex gap-5 overflow-x-hidden pb-1"
             onMouseEnter={() => setIsPausedRow2(true)}
             onMouseLeave={() => setIsPausedRow2(false)}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}

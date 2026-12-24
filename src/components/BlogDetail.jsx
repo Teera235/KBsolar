@@ -626,7 +626,7 @@ const BlogDetail = () => {
           <h1 className="text-4xl font-bold text-kb-dark mb-4">{t('ไม่พบบทความ', 'Article not found')}</h1>
           <button
             onClick={() => navigate('/')}
-            className="bg-kb-orange text-white px-6 py-3 rounded-full font-semibold hover:bg-kb-orange-dark transition-all"
+            className="bg-kb-orange text-kb-dark px-6 py-3 rounded-full font-semibold hover:bg-orange-400 transition-all"
           >
             {t('กลับหน้าหลัก', 'Back to Home')}
           </button>
@@ -645,7 +645,7 @@ const BlogDetail = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Orange Header with Blog Title */}
-      <div className="bg-gradient-to-r from-kb-orange via-orange-500 to-kb-orange mt-20 border-b border-orange-200">
+      <div className="bg-kb-dark mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <h1 className="text-2xl sm:text-3xl font-bold text-white">{t('บทความ', 'Blog')}</h1>
@@ -922,7 +922,7 @@ const BlogDetail = () => {
                 </p>
                 <button
                   onClick={() => navigate('/', { state: { scrollTo: 'contact' } })}
-                  className="bg-kb-orange text-white px-10 py-4 rounded-lg font-bold hover:bg-orange-600 transition-all inline-flex items-center gap-2 text-lg"
+                  className="bg-kb-orange text-kb-dark px-10 py-4 rounded-lg font-bold hover:bg-orange-400 transition-all inline-flex items-center gap-2 text-lg"
                 >
                   <Phone className="w-5 h-5" />
                   {t('ติดต่อเราเลย', 'Contact Us Now')}
@@ -943,7 +943,7 @@ const BlogDetail = () => {
                 </p>
                 <button
                   onClick={() => navigate('/', { state: { scrollTo: 'contact' } })}
-                  className="w-full bg-kb-orange text-white px-6 py-3 rounded-lg font-bold hover:bg-orange-600 transition-all flex items-center justify-center gap-2 mb-3"
+                  className="w-full bg-kb-orange text-kb-dark px-6 py-3 rounded-lg font-bold hover:bg-orange-400 transition-all flex items-center justify-center gap-2 mb-3"
                 >
                   <Phone className="w-5 h-5" />
                   {t('ติดต่อเรา', 'Contact Us')}

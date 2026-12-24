@@ -13,50 +13,36 @@ const YouTubeVideos = () => {
       id: 'se8wBI5BoBA',
       title: t('ธุรกิจไม่สะดุด! รีวิว Solis 50kW + แบต High Volt', 'Keep your business running! Solis 50kW + High Volt battery review'),
       description: t('สำรองไฟโรงแรม อพาร์ทเม้นท์ ชั้น 1 ไฟดับก็ยังรอด', 'Backup power for a hotel and apartment ground floor that keeps going through outages'),
-      tag: t('เชิงพาณิชย์', 'Commercial'),
-      tagColor: 'bg-kb-orange'
     },
     {
       id: 'qjJBaqn_HtI',
       title: t('รีวิว Solis 8kW จับคู่แบต BYD และแผง Aiko', 'Review: Solis 8kW paired with a BYD battery and Aiko panels'),
       description: t('ชาร์จรถ EV ได้ คืนทุนไวใน 5 ปี', 'Charges an EV, pays back in 5 years'),
-      tag: t('บ้านพักอาศัย', 'Residential'),
-      tagColor: 'bg-kb-orange'
     },
     {
       id: 'BPPscTnZMig',
       title: t('Sigenergy 10kW 1P สลับไฟ 0 วินาที', 'Sigenergy 10kW 1P with 0-second switchover'),
       description: t('ทำงานร่วมกับ On-Grid เดิม ไฟดับ ไฟตก ช่วยได้ 100%', 'Works with an existing On-Grid system and fully covers outages and voltage drops'),
-      tag: 'Hybrid',
-      tagColor: 'bg-kb-orange'
     },
     {
       id: 'LDH-_5_Przw',
       title: t('Sigenergy เจาะลึก 3 โหมดชาร์จ V2X', 'Sigenergy deep dive: 3 V2X charging modes'),
       description: t('ดึงไฟรถมาใช้ในบ้าน ภัยธรรมชาติเข้า ไฟดับก็รอด!', 'Power your home from your car and get through outages and natural disasters!'),
-      tag: t('ชาร์จ EV', 'EV Charger'),
-      tagColor: 'bg-kb-orange'
     },
     {
       id: 'zzCjIS6j8WM',
       title: t('ATMOCE ติดตั้งกับอะไรก็ได้!', 'ATMOCE installs with almost anything!'),
       description: t('ทำ On-Grid เดิมๆ ให้เป็น Hybrid สำรองไฟเวลาไฟดับ', 'Turn an existing On-Grid system into a Hybrid with backup power during outages'),
-      tag: t('อัปเกรด', 'Upgrade'),
-      tagColor: 'bg-kb-orange'
     },
     {
       id: '__MG42V6lHc',
       title: 'Sigenergy 25kW + DC/AC EV Charger',
       description: t('Bi-directional V2X, V2H, AIKO PV สำรองไฟจัดเต็ม', 'Bi-directional V2X, V2H, AIKO PV with full backup power'),
-      tag: t('พรีเมียม', 'Premium'),
-      tagColor: 'bg-kb-orange'
     },
     {
       id: 'H-w_6PA0WbE',
       title: t('ATMOCE Micro Inverter @ 7-Eleven ลาว', 'ATMOCE Micro Inverter @ 7-Eleven Laos'),
       description: t('ที่แรกของ สปป.ลาว ลดค่าไฟกลางวัน คืนทุนเร็ว กำไรยาวๆ', 'The first in Laos (Lao PDR): lower daytime bills, fast payback, long-term returns'),
-      tag: t('กรณีศึกษา', 'Case Study'),
-      tagColor: 'bg-kb-orange'
     }
   ];
 
@@ -110,12 +96,9 @@ const YouTubeVideos = () => {
         {/* Featured Video */}
         <motion.div
           className="mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           <div 
-            className="card-kb-img relative aspect-video rounded-[1.25rem] cursor-pointer group ring-1 ring-white/10 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+            className="card-kb-img relative aspect-video rounded-2xl cursor-pointer group transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             onClick={() => setActiveVideo(videos[0].id)}
           >
             <img 
@@ -123,80 +106,55 @@ const YouTubeVideos = () => {
               alt={videos[0].title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
             
             {/* Play Button */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-20 h-20 lg:w-24 lg:h-24 bg-kb-orange rounded-full flex items-center justify-center ring-1 ring-white/20 transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100">
-                <Play className="w-8 h-8 lg:w-10 lg:h-10 text-white fill-white ml-1" />
+              <div className="w-20 h-20 lg:w-24 lg:h-24 bg-white rounded-full flex items-center justify-center transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100">
+                <Play className="w-8 h-8 lg:w-10 lg:h-10 text-kb-dark fill-kb-dark ml-1" />
               </div>
             </div>
 
-            {/* Tag - Only show on desktop */}
-            <span className={`absolute top-4 left-4 ${videos[0].tagColor} text-white text-xs font-bold px-3 py-1 rounded-full mb-3 hidden sm:inline-block`}>
-              {videos[0].tag}
-            </span>
 
-            {/* Info - Desktop only */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-10 hidden sm:block">
-              <h3 className="text-white text-xl lg:text-3xl font-bold mb-2">{videos[0].title}</h3>
-              <p className="text-gray-300 lg:text-lg">{videos[0].description}</p>
-            </div>
           </div>
 
-          {/* Mobile Info - Below video */}
-          <div className="block sm:hidden mt-4 px-2">
-            <span className={`inline-block ${videos[0].tagColor} text-white text-xs font-bold px-3 py-1 rounded-full mb-3`}>
-              {videos[0].tag}
-            </span>
-            <h3 className="text-white text-lg font-bold mb-2 leading-tight">{videos[0].title}</h3>
-            <p className="text-gray-400 text-sm leading-relaxed">{videos[0].description}</p>
+          {/* Title under the picture: the thumbnail already has its own words */}
+          <div className="mt-5">
+            <h3 className="text-white text-xl lg:text-3xl font-bold mb-2 !leading-snug">{videos[0].title}</h3>
+            <p className="text-white/65 text-base lg:text-lg leading-relaxed">{videos[0].description}</p>
           </div>
         </motion.div>
 
         {/* Video Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {videos.slice(1).map((video, index) => (
             <motion.div
               key={video.id}
-              className="group card-kb-dark overflow-hidden cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              className="group cursor-pointer"
               onClick={() => setActiveVideo(video.id)}
             >
-              <div className="card-kb-img relative aspect-video">
+              <div className="card-kb-img relative aspect-video rounded-xl">
                 <img 
                   src={getYouTubeThumbnail(video.id)}
                   alt={video.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-black/35 group-hover:bg-black/15 transition-colors duration-500" />
+                <div className="absolute inset-0 bg-transparent group-hover:bg-black/10 transition-colors duration-500" />
                 
                 {/* Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 bg-kb-orange rounded-full flex items-center justify-center ring-1 ring-white/20 opacity-90 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105 motion-reduce:group-hover:scale-100">
-                    <Play className="w-6 h-6 text-white fill-white ml-0.5" />
+                  <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center transition-all duration-500 group-hover:opacity-100 group-hover:scale-105 motion-reduce:group-hover:scale-100">
+                    <Play className="w-6 h-6 text-kb-dark fill-kb-dark ml-0.5" />
                   </div>
                 </div>
 
-                {/* Tag */}
-                <span className={`absolute top-3 left-3 ${video.tagColor} text-white text-xs font-bold px-2.5 py-1 rounded-full`}>
-                  {video.tag}
-                </span>
 
-                {/* Duration placeholder */}
-                <span className="absolute bottom-3 right-3 bg-black/80 text-white text-xs px-2 py-1 rounded">
-                  {t('รีวิว', 'Review')}
-                </span>
               </div>
 
-              <div className="p-5">
-                <h3 className="text-white font-bold group-hover:text-orange-300 transition-colors line-clamp-2">
+              <div className="pt-4">
+                <h3 className="text-white text-lg font-semibold leading-snug group-hover:text-orange-300 transition-colors line-clamp-2">
                   {video.title}
                 </h3>
-                <p className="text-gray-400 text-sm mt-1 line-clamp-1">{video.description}</p>
+                <p className="text-white/65 text-[15px] mt-1.5 line-clamp-2">{video.description}</p>
               </div>
             </motion.div>
           ))}
@@ -204,10 +162,7 @@ const YouTubeVideos = () => {
 
         {/* CTA */}
         <motion.div 
-          className="text-center mt-12"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          className="mt-12"
         >
           <a
             href="https://www.youtube.com/@iamteacher7803"

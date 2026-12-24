@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Phone, MessageCircle, Youtube, MapPin, Send, CheckCircle, Loader2, Package } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { SlideLeft, SlideRight, StaggerContainer, StaggerItem } from './AnimatedSection';
 import emailjs from '@emailjs/browser';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
@@ -123,30 +122,26 @@ const Contact = () => {
       icon: Phone,
       label: t('โทรศัพท์', 'Phone'),
       value: '087-250-0566',
-      href: 'tel:0872500566',
-      color: 'bg-blue-500'
+      href: 'tel:0872500566'
     },
     {
       icon: MessageCircle,
       label: 'LINE',
       value: '@KBSOLAR',
-      href: 'https://line.me/R/ti/p/@kbsolar',
-      color: 'bg-green-500'
+      href: 'https://line.me/R/ti/p/@kbsolar'
     },
     {
       icon: Youtube,
       label: 'YouTube',
       value: 'iamteacher7803',
-      href: 'https://www.youtube.com/@iamteacher7803',
-      color: 'bg-red-500'
+      href: 'https://www.youtube.com/@iamteacher7803'
     },
     {
       icon: MapPin,
       label: t('ที่อยู่', 'Address'),
       isAddress: true,
       value: t('555/270 หมู่ 3 ต.หนองจะบก อ.เมือง จ.นครราชสีมา\u00A030000', '555/270 Moo 3, Nong Chabok, Mueang, Nakhon Ratchasima\u00A030000'),
-      href: 'https://maps.google.com/?q=14.863002790983064,102.0466041207901',
-      color: 'bg-kb-orange'
+      href: 'https://maps.google.com/?q=14.863002790983064,102.0466041207901'
     }
   ];
 
@@ -154,31 +149,21 @@ const Contact = () => {
     <section id="contact" className="py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix">
         <SectionHeading
-          title={t('', 'Get in')}
-          highlight={t('ติดต่อเรา', 'Touch')}
+          title={t('ติดต่อเรา', 'Get in Touch')}
           subtitle={t('สนใจติดตั้งระบบโซลาร์เซลล์หรือต้องการคำปรึกษา ติดต่อเราได้เลย', 'Interested in a solar system or need advice? Get in touch with us.')}
         />
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12">
           {/* Contact Info & Map */}
-          <SlideLeft>
+          <div>
             <div>
-              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 lg:gap-4 mb-6 sm:mb-8" staggerDelay={0.1}>
-                {contactInfo.map((item, index) => (
-                  <StaggerItem key={index}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-kb p-4 sm:p-5 group block h-full"
-                    >
-                      <div
-                        className={`w-9 h-9 lg:w-10 lg:h-10 ${item.color} rounded-xl flex items-center justify-center mb-2 sm:mb-3 shadow-md`}
-                      >
-                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                      </div>
-                      <p className="text-xs sm:text-sm text-kb-gray">{item.label}</p>
-                      <p className="text-kb-dark font-semibold text-sm sm:text-base group-hover:text-kb-orange transition-colors break-words leading-snug">
+              <div className="mb-8 border-t border-gray-300">
+                {contactInfo.map((item) => (
+                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-5 py-5 border-b border-gray-300">
+                    <item.icon className="w-6 h-6 mt-0.5 text-kb-orange-dark flex-shrink-0" strokeWidth={1.75} />
+                    <span className="min-w-0">
+                      <span className="block text-gray-600 text-sm">{item.label}</span>
+                      <span className="block font-heading font-semibold text-lg lg:text-xl text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors break-words">
                         {item.isAddress ? (
                           <>
                             {t('555/270 หมู่ 3 ต.หนองจะบก อ.เมือง', '555/270 Moo 3, Nong Chabok, Mueang,')}<br className="sm:hidden" />
@@ -187,14 +172,14 @@ const Contact = () => {
                         ) : (
                           item.value
                         )}
-                      </p>
-                    </a>
-                  </StaggerItem>
+                      </span>
+                    </span>
+                  </a>
                 ))}
-              </StaggerContainer>
+              </div>
 
               {/* Impersonation warning, from Kru Ball's pinned Facebook post (8 April 2026) */}
-              <div className="rounded-2xl bg-orange-50 border border-orange-200 p-4 sm:p-5 mb-6 sm:mb-8">
+              <div className="rounded-2xl bg-orange-50 p-5 sm:p-6 mb-6 sm:mb-8">
                 <p className="font-bold text-kb-dark mb-1">{t('ระวังมิจฉาชีพแอบอ้างชื่อครูบอล', 'Beware of people impersonating Kru Ball')}</p>
                 <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
                   {t('คุยรายละเอียดกับครูบอลโดยตรงก่อนตกลงทุกครั้ง และโอนเงินเข้าบัญชีชื่อ บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด เท่านั้น', 'Always speak with Kru Ball directly before agreeing to anything, and only transfer money to the account named บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด (KB Solar Energy Co., Ltd.).')}
@@ -203,11 +188,7 @@ const Contact = () => {
 
               {/* Google Map - Mobile Responsive */}
               <motion.div 
-                className="rounded-[1.25rem] overflow-hidden h-48 sm:h-64 lg:h-80 border border-gray-900/[.06] shadow-[0_8px_24px_-12px_rgba(17,24,39,.18)]"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
+                className="rounded-2xl overflow-hidden h-56 sm:h-64 lg:h-72"
               >
                 <iframe
                   src={`https://maps.google.com/maps?q=14.863002790983064,102.0466041207901&hl=${lang}&z=18&t=k&output=embed&markers=14.863002790983064,102.0466041207901`}
@@ -221,13 +202,12 @@ const Contact = () => {
                 />
               </motion.div>
             </div>
-          </SlideLeft>
+          </div>
 
           {/* Contact Form */}
-          <SlideRight>
-            <div className="card-kb hover:translate-y-0 relative overflow-hidden p-6 sm:p-8 lg:p-10">
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-kb-orange" />
-              <h3 className="text-xl sm:text-2xl font-bold text-kb-dark mb-5 sm:mb-7">{t('ขอรับการประเมินระบบโซลาร์', 'Request Solar Assessment')}</h3>
+          <div>
+            <div className="rounded-2xl bg-kb-light p-6 sm:p-8 lg:p-10">
+              <h3 className="text-2xl sm:text-3xl font-bold text-kb-dark mb-6 sm:mb-8">{t('ขอรับการประเมินระบบโซลาร์', 'Request Solar Assessment')}</h3>
               
               {/* Selected Package Display */}
               {formData.selectedPackage && (
@@ -270,10 +250,6 @@ const Contact = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
                   >
                     <label className="block text-sm font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
                     <input
@@ -282,15 +258,11 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
                       placeholder={t('กรุณากรอกชื่อ', 'Enter your name')}
                     />
                   </motion.div>
                   <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.15 }}
                   >
                     <label className="block text-sm font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
                     <input
@@ -299,15 +271,11 @@ const Contact = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
                       placeholder="08X-XXX-XXXX"
                     />
                   </motion.div>
                   <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
                   >
                     <label className="block text-sm font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
                     <input
@@ -315,15 +283,11 @@ const Contact = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
                       placeholder="email@example.com"
                     />
                   </motion.div>
                   <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.25 }}
                   >
                     <label className="block text-sm font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
                     <textarea
@@ -331,7 +295,7 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleChange}
                       rows={4}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition resize-none"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition resize-none"
                       placeholder={t('สนใจติดตั้งระบบโซลาร์เซลล์ / ต้องการคำปรึกษา...', 'Interested in a solar system / need advice...')}
                     />
                   </motion.div>
@@ -358,7 +322,7 @@ const Contact = () => {
                 </form>
               )}
             </div>
-          </SlideRight>
+          </div>
         </div>
       </div>
     </section>

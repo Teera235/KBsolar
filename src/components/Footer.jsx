@@ -39,7 +39,7 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-kb-dark text-white">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-kb-orange to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/15" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Brand */}
@@ -57,7 +57,7 @@ const Footer = () => {
               <span className="block sm:hidden">{t('โซลูชันพลังงานแสงอาทิตย์ที่ออกแบบจากข้อมูลจริง ไม่ใช่การคาดเดา', 'Solar Energy Solutions Designed by Data, Not Assumptions.')} </span>
               {t('ออกแบบ ติดตั้ง และให้คำปรึกษาระบบโซลาร์เซลล์แบบครบวงจร โดยทีมวิศวกรมืออาชีพ', 'End-to-end solar design, installation and consulting by a professional engineering team.')}
             </p>
-            <p className="text-gray-500 text-sm italic mb-6">
+            <p className="text-gray-400 text-sm mb-6">
               "{t('ลงทุนอย่างมั่นใจ ประหยัดอย่างยั่งยืน', 'Invest with confidence, save for the long term')}"
             </p>
             
@@ -140,12 +140,12 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-gray-800 mt-10 pt-8">
+        <div className="border-t border-white/15 mt-10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
-            <p className="text-gray-500 text-sm">
+            <p className="text-gray-400 text-sm">
               {t(`© ${currentYear} KB Solar Energy สงวนลิขสิทธิ์`, `© ${currentYear} KB Solar Energy. All rights reserved.`)}
             </p>
-            <div className="flex items-center gap-4 text-gray-500 text-sm">
+            <div className="flex items-center gap-4 text-gray-400 text-sm">
               <span>#KBSOLAR</span>
               <span>#โซลาร์เซลล์</span>
               <span>#ติดตั้งโซล่าร์เซลล์</span>
@@ -153,8 +153,8 @@ const Footer = () => {
           </div>
           
           {/* Designed by Credit */}
-          <div className="flex justify-center items-center gap-3 pt-4 border-t border-gray-800/50">
-            <span className="text-gray-600 text-sm">{t('ออกแบบและพัฒนาโดย', 'Designed & Developed by')}</span>
+          <div className="flex justify-center items-center gap-3 pt-4 border-t border-white/10">
+            <span className="text-gray-400 text-sm">{t('ออกแบบและพัฒนาโดย', 'Designed & Developed by')}</span>
             <a 
               href="https://nabha-solar-dashboard.vercel.app" 
               target="_blank" 

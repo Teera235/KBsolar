@@ -5,6 +5,8 @@
  *     posts carry along their bottom cut off (the lowest 12.8%), 1200px wide
  *   - media/hero-1200.webp, media/hero-2000.webp: the hero background at two widths
  *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
+ *   - media/services/<name>.webp: the service cards
+ *   - media/scene/<name>.webp: large photos for full-width areas, at full size, strip cut off, one tone
  * Run after adding a project:  npm run media
  */
 const fs = require('fs');
@@ -56,6 +58,33 @@ async function main() {
       .extract({ left, top, width, height })
       .webp({ quality: 82, effort: 6 })
       .toFile(path.join(out, 'steps', `${name}.webp`));
+  }
+  fs.mkdirSync(path.join(out, 'scene'), { recursive: true });
+  const scenes = {
+    dusk: '6-08-2025/5', cabinet: '5-05-2025/4', roofers: '9-05-2025/3', team: '12-12-2025/3', kruball: '25-07-2025/4',
+    garage: '30-12-2025/4', survey: '7-05-2025/5', load: '12-05-2025/5', layout: '27-10-2025/5', install: '24-11-2025/5', monitor: '2-09-2025/4',
+  };
+  for (const [name, file] of Object.entries(scenes)) {
+    const input = source(`/projects/${file}.webp`);
+    const { width, height } = await sharp(input).metadata();
+    await sharp(input)
+      .extract({ left: 0, top: 0, width, height: Math.round(height * 0.865) })
+      .modulate({ saturation: 0.86 }) // the phone photos are over-saturated in different ways; this evens them out
+      .resize({ width: 1800, withoutEnlargement: true })
+      .webp({ quality: 78, effort: 6 })
+      .toFile(path.join(out, 'scene', `${name}.webp`));
+  }
+  fs.mkdirSync(path.join(out, 'services'), { recursive: true });
+  const services = {
+    residential: 'Solar Rooftop - Residential',
+    commercial: 'Solar Rooftop - Commercial',
+    industrial: 'Solar Rooftop - Industrial',
+    design: 'Energy Analysis & System Design',
+    installation: 'Installation & Commissioning',
+    monitoring: 'Monitoring & Maintenance',
+  };
+  for (const [name, file] of Object.entries(services)) {
+    await save(path.join(pub, 'services', `${file}.jpg`), path.join(out, 'services', `${name}.webp`), 900);
   }
   console.log(`media: ${photos.length} project photos`);
 }

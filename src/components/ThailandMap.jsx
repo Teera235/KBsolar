@@ -255,12 +255,12 @@ const ThailandMap = ({ projects, onProvinceClick }) => {
   return (
     <div 
       ref={containerRef}
-      className="relative w-full min-h-[450px] sm:min-h-[550px] lg:min-h-[950px] flex items-center justify-center p-2 lg:p-4"
+      className="relative w-full min-h-[440px] lg:min-h-[760px] flex items-center justify-center"
     >
       {/* SVG Map */}
       <div 
         ref={svgContainerRef}
-        className="w-full h-auto flex items-center justify-center [&>svg]:w-[110%] sm:[&>svg]:w-[115%] lg:[&>svg]:w-[120%] [&>svg]:h-auto [&>svg]:max-h-[400px] sm:[&>svg]:max-h-[500px] lg:[&>svg]:max-h-[1000px] [&>svg]:scale-105 lg:[&>svg]:scale-110"
+        className="w-full h-auto flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[520px] lg:[&>svg]:max-h-[760px]"
         dangerouslySetInnerHTML={{ __html: svgContent || '' }}
       />
 
@@ -286,31 +286,27 @@ const ThailandMap = ({ projects, onProvinceClick }) => {
         </div>
       )}
 
-      {/* Legend - Compact on mobile */}
-      <div className="absolute bottom-2 left-2 lg:bottom-4 lg:left-4 bg-white/95 rounded-xl lg:rounded-[1.25rem] p-2 lg:p-4 shadow-lg ring-1 ring-black/5">
-        <p className="text-xs lg:text-sm font-bold text-kb-dark mb-1.5 lg:mb-3">{t('พื้นที่ให้บริการ', 'Service area')}</p>
-        <div className="flex items-center gap-1.5 lg:gap-2 text-[10px] lg:text-sm text-kb-gray mb-1 lg:mb-2">
-          <span className="w-3 h-3 lg:w-4 lg:h-4 rounded-full bg-kb-orange ring-2 ring-white shadow"></span>
-          <span>{t('มีโปรเจกต์', 'Has projects')}</span>
-        </div>
-        <div className="flex items-center gap-1.5 lg:gap-2 text-[10px] lg:text-sm text-kb-gray">
-          <span className="w-3 h-3 lg:w-4 lg:h-4 rounded bg-orange-100 border border-orange-200"></span>
-          <span>{t('พื้นที่อื่นๆ', 'Other areas')}</span>
-        </div>
-      </div>
-
-      {/* Stats - Compact on mobile */}
-      <div className="absolute top-2 right-2 lg:top-4 lg:right-4 bg-white/95 rounded-xl lg:rounded-[1.25rem] p-2 lg:p-4 shadow-lg ring-1 ring-black/5">
-        <div className="text-center">
-          <p className="text-xl lg:text-3xl font-bold"><CountUp value={`${projects.length}+`} className="text-kb-accent" /></p>
-          <p className="text-[10px] lg:text-sm text-kb-gray">{t('โปรเจกต์', 'Projects')}</p>
-        </div>
-        <div className="border-t border-gray-200 mt-1.5 lg:mt-3 pt-1.5 lg:pt-3 text-center">
-          <p className="text-lg lg:text-2xl font-bold"><CountUp value={provincesWithProjects.filter((name) => provinceIdMap[name]).length} className="text-kb-accent" /></p>
-          <p className="text-[10px] lg:text-sm text-kb-gray">{t('จังหวัด', 'Provinces')}</p>
-        </div>
-      </div>
     </div>
+  );
+};
+
+/** Totals shown beside the map: projects listed, and Thai provinces covered (Laos is not one). */
+export const MapTotals = ({ projects }) => {
+  const { t } = useLang();
+  const provinceCount = new Set(projects.map((p) => p.location).filter((name) => provinceIdMap[name])).size;
+  const totals = [
+    { value: `${projects.length}+`, label: t('โปรเจกต์', 'Projects') },
+    { value: provinceCount, label: t('จังหวัด', 'Provinces') },
+  ];
+  return (
+    <dl className="mt-10 flex gap-12 lg:gap-16">
+      {totals.map((item) => (
+        <div key={item.label} className="flex flex-col-reverse">
+          <dt className="mt-2 text-gray-600 text-lg">{item.label}</dt>
+          <dd><CountUp value={item.value} className="font-heading font-bold text-kb-dark text-6xl lg:text-8xl leading-none tracking-tight" /></dd>
+        </div>
+      ))}
+    </dl>
   );
 };
 
