@@ -42,7 +42,7 @@ body {
 }
 
 #calculator,
-#calculator * {
+#calculator *:not(.recharts-wrapper *) {
   transform: none !important;
   writing-mode: horizontal-tb !important;
   direction: ltr !important;
@@ -715,4 +715,9 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .card-kb, .card-kb-img img { transition: none; }
   .card-kb:hover { transform: none; }
+}
+
+/* Charts size themselves inside a 0-wide box, so the phone rule "never wider than your parent" would empty them */
+#calculator .recharts-responsive-container * {
+  max-width: none !important;
 }

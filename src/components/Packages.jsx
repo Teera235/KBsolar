@@ -3,6 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
+import { baht, prices } from '../data/prices';
 
 const Packages = () => {
   const { t } = useLang();
@@ -23,7 +24,7 @@ const Packages = () => {
           name: 'Starter',
           size: '3 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '89,000',
+          price: baht(prices.ongrid[3]),
           popular: false,
           specs: {
             saving: '1,200 - 1,800',
@@ -45,7 +46,7 @@ const Packages = () => {
           name: 'Home',
           size: '5 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '125,000',
+          price: baht(prices.ongrid[5]),
           popular: true,
           popularLabel: t('ขายดีที่สุด', 'Best seller'),
           specs: {
@@ -68,7 +69,7 @@ const Packages = () => {
           name: 'Plus',
           size: '8 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '175,000',
+          price: baht(prices.ongrid[8]),
           popular: false,
           specs: {
             saving: '3,500 - 5,500',
@@ -96,7 +97,7 @@ const Packages = () => {
           name: 'Essential',
           size: '5 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '185,000',
+          price: baht(prices.hybrid[5]),
           battery: '5 kWh',
           popular: false,
           specs: {
@@ -120,7 +121,7 @@ const Packages = () => {
           name: 'Family',
           size: '6 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '245,000',
+          price: baht(prices.hybrid[6]),
           battery: '10 kWh',
           popular: true,
           popularLabel: t('คุ้มค่าที่สุด', 'Best value'),
@@ -145,7 +146,7 @@ const Packages = () => {
           name: 'Premium',
           size: '8 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '320,000',
+          price: baht(prices.hybrid[8]),
           battery: '16 kWh',
           popular: false,
           specs: {
@@ -175,7 +176,7 @@ const Packages = () => {
           name: 'Cabin',
           size: '3 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '145,000',
+          price: baht(prices.offgrid[3]),
           battery: '10 kWh',
           popular: false,
           specs: {
@@ -199,7 +200,7 @@ const Packages = () => {
           name: 'Farm',
           size: '5 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '220,000',
+          price: baht(prices.offgrid[5]),
           battery: '16 kWh',
           popular: true,
           popularLabel: t('นิยมที่สุด', 'Most popular'),
@@ -224,7 +225,7 @@ const Packages = () => {
           name: 'Estate',
           size: '8 kW',
           phase: t('1 เฟส', '1-phase'),
-          price: '350,000',
+          price: baht(prices.offgrid[8]),
           battery: '32 kWh',
           popular: false,
           specs: {

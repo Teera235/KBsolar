@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
+import { baht, prices } from '../data/prices';
 
-// Bill ranges and sizes follow the FAQ; prices are the On-Grid starting prices in Packages.jsx.
+// Bill ranges and sizes follow the FAQ; prices are the On-Grid starting prices.
 const BILLS = [
-  { bill: { th: 'ไม่ถึง 2,500', en: 'Under 2,500' }, size: '3kW', price: '89,000' },
-  { bill: { th: '2,500-4,000', en: '2,500-4,000' }, size: '5kW', price: '125,000' },
-  { bill: { th: '4,000-6,000', en: '4,000-6,000' }, size: '8kW', price: '175,000' },
+  { bill: { th: 'ไม่ถึง 2,500', en: 'Under 2,500' }, size: '3kW', price: baht(prices.ongrid[3]) },
+  { bill: { th: '2,500-4,000', en: '2,500-4,000' }, size: '5kW', price: baht(prices.ongrid[5]) },
+  { bill: { th: '4,000-6,000', en: '4,000-6,000' }, size: '8kW', price: baht(prices.ongrid[8]) },
   { bill: { th: 'มากกว่า 6,000', en: 'Over 6,000' } },
 ];
 

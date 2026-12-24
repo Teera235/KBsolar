@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, 
-  Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend
+  Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 import { 
   Calculator as CalcIcon, 
@@ -12,7 +12,6 @@ import {
   Zap,
   DollarSign,
   TrendingUp,
-  BarChart3,
   Target,
   Leaf,
   CheckCircle,
@@ -20,13 +19,18 @@ import {
 } from 'lucide-react';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
+import { baht, prices } from '../data/prices';
+import { estimate } from '../data/solarMath';
+
+// Usual share of power used by day; the visitor can move the slider afterwards
+const DAY_SHARE = { residential: 50, commercial: 80, industrial: 80, agricultural: 70 };
 
 const Calculator = () => {
   const { t } = useLang();
   const [formData, setFormData] = useState({
     monthlyBill: '',
     buildingType: '',
-    phase: '3',
+    phase: 'unknown',
     usageRatio: 50,
   });
 
@@ -38,8 +42,6 @@ const Calculator = () => {
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [showToast, setShowToast] = useState({ show: false, message: '', type: 'success' });
 
-  const COLORS = ['#F97316', '#3B82F6', '#10B981', '#8B5CF6', '#EC4899'];
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     
@@ -48,6 +50,8 @@ const Calculator = () => {
       // Only allow numbers and decimal point
       const numericValue = value.replace(/[^\d.]/g, '');
       setFormData({ ...formData, [name]: numericValue });
+    } else if (name === 'buildingType') {
+      setFormData({ ...formData, buildingType: value, usageRatio: DAY_SHARE[value] ?? formData.usageRatio });
     } else {
       setFormData({ ...formData, [name]: value });
     }
@@ -111,95 +115,7 @@ const Calculator = () => {
     setTimeout(() => {
       clearInterval(progressInterval);
       setCalculationProgress(100);
-      const monthlyBill = parseFloat(formData.monthlyBill);
-      const electricityRate = 4.5;
-      const monthlyConsumption = monthlyBill / electricityRate;
-      const annualConsumption = monthlyConsumption * 12;
-      const peakSunHours = 4.5;
-      const systemEfficiency = 0.82;
-      
-      // Adjust target coverage based on building type
-      let targetCoverage = 0.85;
-      if (formData.buildingType === 'industrial') targetCoverage = 0.9;
-      if (formData.buildingType === 'residential') targetCoverage = 0.8;
-      
-      let recommendedSize = (monthlyConsumption * targetCoverage) / (peakSunHours * 30 * systemEfficiency);
-      recommendedSize = Math.ceil(recommendedSize * 2) / 2;
-      recommendedSize = Math.max(3, Math.min(recommendedSize, 20));
-
-      // Cost calculation
-      let costPerKW = recommendedSize <= 5 ? 18000 : 16000;
-      const systemCost = recommendedSize * costPerKW;
-      
-      const annualProduction = recommendedSize * peakSunHours * 365 * systemEfficiency;
-      const selfConsumptionRate = 0.75;
-      const electricityRateAdjusted = 4.8;
-      const annualSavings = Math.min(annualProduction * selfConsumptionRate, annualConsumption) * electricityRateAdjusted;
-      const monthlySavings = annualSavings / 12;
-      const paybackYears = systemCost / annualSavings;
-      
-      const degradationRate = 0.005;
-      let totalSavings25Years = 0;
-      const yearlyData = [];
-      let cumulativeSavings = -systemCost;
-      
-      for (let year = 0; year <= 25; year++) {
-        const yearProduction = year === 0 ? 0 : annualProduction * Math.pow(1 - degradationRate, year - 1);
-        const yearSavings = year === 0 ? -systemCost : Math.min(yearProduction * selfConsumptionRate, annualConsumption) * electricityRateAdjusted * Math.pow(1.03, year);
-        cumulativeSavings += year === 0 ? 0 : yearSavings;
-        totalSavings25Years += year === 0 ? 0 : yearSavings;
-        
-        yearlyData.push({
-          year: { th: `ปี ${year}`, en: `Year ${year}` },
-          yearNum: year,
-          production: Math.round(yearProduction),
-          savings: Math.round(yearSavings),
-          cumulative: Math.round(cumulativeSavings)
-        });
-      }
-      
-      const roi = ((totalSavings25Years - systemCost) / systemCost) * 100;
-      const co2Reduction = annualProduction * 0.5;
-      const panelWattage = 550;
-      const panelCount = Math.ceil((recommendedSize * 1000) / panelWattage);
-      const roofArea = panelCount * 2.2 * 1.2;
-
-      // Monthly production data
-      const monthlyData = [
-        { month: { th: 'ม.ค.', en: 'Jan' }, production: Math.round(annualProduction / 12 * 0.85), consumption: Math.round(monthlyConsumption * 0.9) },
-        { month: { th: 'ก.พ.', en: 'Feb' }, production: Math.round(annualProduction / 12 * 0.9), consumption: Math.round(monthlyConsumption * 0.85) },
-        { month: { th: 'มี.ค.', en: 'Mar' }, production: Math.round(annualProduction / 12 * 1.0), consumption: Math.round(monthlyConsumption * 0.95) },
-        { month: { th: 'เม.ย.', en: 'Apr' }, production: Math.round(annualProduction / 12 * 1.1), consumption: Math.round(monthlyConsumption * 1.1) },
-        { month: { th: 'พ.ค.', en: 'May' }, production: Math.round(annualProduction / 12 * 1.05), consumption: Math.round(monthlyConsumption * 1.05) },
-        { month: { th: 'มิ.ย.', en: 'Jun' }, production: Math.round(annualProduction / 12 * 0.95), consumption: Math.round(monthlyConsumption * 1.0) },
-        { month: { th: 'ก.ค.', en: 'Jul' }, production: Math.round(annualProduction / 12 * 0.9), consumption: Math.round(monthlyConsumption * 1.0) },
-        { month: { th: 'ส.ค.', en: 'Aug' }, production: Math.round(annualProduction / 12 * 0.9), consumption: Math.round(monthlyConsumption * 1.0) },
-        { month: { th: 'ก.ย.', en: 'Sep' }, production: Math.round(annualProduction / 12 * 0.95), consumption: Math.round(monthlyConsumption * 0.95) },
-        { month: { th: 'ต.ค.', en: 'Oct' }, production: Math.round(annualProduction / 12 * 1.0), consumption: Math.round(monthlyConsumption * 0.9) },
-        { month: { th: 'พ.ย.', en: 'Nov' }, production: Math.round(annualProduction / 12 * 0.95), consumption: Math.round(monthlyConsumption * 0.85) },
-        { month: { th: 'ธ.ค.', en: 'Dec' }, production: Math.round(annualProduction / 12 * 0.85), consumption: Math.round(monthlyConsumption * 0.85) },
-      ];
-
-      // Cost breakdown for pie chart
-      const costBreakdown = [
-        { name: { th: 'แผงโซลาร์', en: 'Solar panels' }, value: Math.round(systemCost * 0.4) },
-        { name: { th: 'Inverter', en: 'Inverter' }, value: Math.round(systemCost * 0.15) },
-        { name: { th: 'ติดตั้ง', en: 'Installation' }, value: Math.round(systemCost * 0.2) },
-        { name: { th: 'อุปกรณ์ไฟฟ้า', en: 'Electrical equipment' }, value: Math.round(systemCost * 0.1) },
-        { name: { th: 'อื่นๆ', en: 'Other' }, value: Math.round(systemCost * 0.15) },
-      ];
-
-      setResults({
-        system: { size: recommendedSize, panelCount, panelWattage, roofArea: Math.round(roofArea) },
-        cost: { total: Math.round(systemCost), perKW: Math.round(systemCost / recommendedSize), breakdown: costBreakdown },
-        production: { annual: Math.round(annualProduction), monthly: Math.round(annualProduction / 12), daily: Math.round(annualProduction / 365) },
-        savings: { monthly: Math.round(monthlySavings), annual: Math.round(annualSavings), total25Years: Math.round(totalSavings25Years), billReduction: Math.round((monthlySavings / monthlyBill) * 100) },
-        financial: { paybackYears: Math.round(paybackYears * 10) / 10, roi: Math.round(roi), netProfit: Math.round(totalSavings25Years - systemCost) },
-        environmental: { co2Reduction: Math.round(co2Reduction), treesEquivalent: Math.round(co2Reduction / 22) },
-        consumption: { monthly: Math.round(monthlyConsumption), annual: Math.round(annualConsumption), monthlyBill },
-        yearlyData,
-        monthlyData
-      });
+      setResults({ ...estimate(parseFloat(formData.monthlyBill), formData.usageRatio), phase: formData.phase });
       
       setIsCalculating(false);
       setCalculationProgress(0);
@@ -217,6 +133,13 @@ const Calculator = () => {
       }, 100);
     }, 1000);
   };
+
+  const paybackText = results?.payback && results.payback <= 25
+    ? t(`${results.payback} ปี`, `${results.payback} years`)
+    : t('เกิน 25 ปี', 'Over 25 years');
+  const row = (label, value) => (
+    <div className="flex justify-between gap-4 py-2"><dt className="text-gray-600">{label}</dt><dd className="font-semibold text-kb-dark text-right">{value}</dd></div>
+  );
 
   return (
     <section id="calculator" className="py-20 lg:py-28 bg-kb-light relative overflow-hidden no-transform" style={{ transform: 'none !important', writingMode: 'horizontal-tb', direction: 'ltr' }}>
@@ -524,7 +447,7 @@ const Calculator = () => {
                     { id: 'summary', label: t('สรุป', 'Summary') },
                     { id: 'charts', label: t('กราฟ', 'Charts') },
                     { id: 'projection', label: t('25 ปี', '25 years') },
-                  ].map((tab) => (
+                  ].filter((tab) => results.price || tab.id !== 'projection').map((tab) => (
                     <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                       className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-kb-orange text-kb-dark' : 'text-gray-600 hover:bg-gray-50'}`}>
                       {tab.label}
@@ -538,124 +461,85 @@ const Calculator = () => {
                     {/* System */}
                     <div className="bg-white rounded-2xl p-5">
                       <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Target className="w-5 h-5 text-kb-orange-dark" />{t('ระบบที่แนะนำ', 'Recommended system')}</h4>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('ขนาดระบบ', 'System size')}</p><p className="text-xl font-bold text-kb-accent">{results.system.size} kW</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('จำนวนแผง', 'Number of panels')}</p><p className="text-xl font-bold text-gray-900">{results.system.panelCount} {t('แผง', 'panels')}</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('พื้นที่หลังคา', 'Roof area')}</p><p className="text-xl font-bold text-gray-900">{results.system.roofArea} {t('ตร.ม.', 'm²')}</p></div>
-                        <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('กำลังแผง', 'Panel wattage')}</p><p className="text-xl font-bold text-gray-900">{results.system.panelWattage}W</p></div>
-                      </div>
+                      <p className="font-heading text-3xl font-bold text-kb-dark">On-Grid {results.size} kW{!results.price && t(' ขึ้นไป', ' or more')}</p>
+                      <dl className="mt-3 divide-y divide-gray-100">
+                        {results.roof && row(t('จำนวนแผง', 'Panels'), t(`${results.roof.panels} แผง`, `${results.roof.panels} panels`))}
+                        {results.roof && row(t('พื้นที่หลังคา', 'Roof area'), t(`${results.roof.area} ตร.ม.`, `${results.roof.area} m²`))}
+                        {row(t('ผลิตไฟได้ประมาณ', 'Produces about'), t(`${baht(results.produced)} หน่วย/เดือน`, `${baht(results.produced)} kWh/month`))}
+                      </dl>
+                    </div>
+
+                    {/* Price */}
+                    <div className="bg-white rounded-2xl p-5">
+                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><DollarSign className="w-5 h-5 text-kb-orange-dark" />{t('ราคาเริ่มต้น', 'Starting price')}</h4>
+                      {results.price ? (
+                        <>
+                          <p className="font-heading text-3xl font-bold text-kb-dark">{baht(results.price)} <span className="text-lg">{t('บาท', 'THB')}</span></p>
+                          <p className="mt-3 text-gray-700 leading-relaxed">
+                            {t('ราคาเดียวกับแพ็กเกจ On-Grid รวมติดตั้งและรับประกัน', 'The same price as our on-grid package, installation and warranty included.')}
+                            {results.phase !== '1' && t(' ราคานี้สำหรับไฟ 1 เฟส บ้านไฟ 3 เฟสให้ครูบอลเสนอราคา', ' This is for single-phase homes. For three-phase, ask Kru Ball for a quote.')}
+                          </p>
+                          <a href="#packages" className="inline-block mt-2 py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4">{t('ดูแพ็กเกจทั้งหมด', 'See all packages')}</a>
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-heading text-2xl font-bold text-kb-dark">{t('เสนอราคาตามหน้างาน', 'Quoted for your site')}</p>
+                          <p className="mt-3 text-gray-700 leading-relaxed">{t('ค่าไฟเกิน 6,000 บาท ต้องออกแบบตามการใช้ไฟจริง ส่งบิลค่าไฟให้ครูบอลประเมินได้ฟรี', 'Bills over 6,000 THB need a design based on your real usage. Send your bill to Kru Ball for a free estimate.')}</p>
+                        </>
+                      )}
                     </div>
 
                     {/* Savings */}
-                    <div className="bg-kb-orange rounded-2xl p-5 text-kb-dark">
-                      <h4 className="font-bold mb-3 flex items-center gap-2"><TrendingUp className="w-5 h-5" />{t('ผลประหยัด', 'Savings')}</h4>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div><p className="text-kb-dark/80 text-sm">{t('ประหยัด/เดือน', 'Savings/month')}</p><p className="text-2xl font-bold">฿{results.savings.monthly.toLocaleString()}</p></div>
-                        <div><p className="text-kb-dark/80 text-sm">{t('ประหยัด/ปี', 'Savings/year')}</p><p className="text-2xl font-bold">฿{results.savings.annual.toLocaleString()}</p></div>
-                        <div><p className="text-kb-dark/80 text-sm">{t('ลดค่าไฟได้', 'Bill reduction')}</p><p className="text-xl font-bold">{results.savings.billReduction}%</p></div>
-                        <div><p className="text-kb-dark/80 text-sm">{t('คืนทุน', 'Payback')}</p><p className="text-xl font-bold">{results.financial.paybackYears} {t('ปี', 'years')}</p></div>
+                    <div className="md:col-span-2 bg-kb-orange rounded-2xl p-5 text-kb-dark">
+                      <h4 className="font-bold mb-3 flex items-center gap-2"><TrendingUp className="w-5 h-5" />{t('ประหยัดได้ประมาณ', 'Estimated savings')}</h4>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div><p>{t('ต่อเดือน', 'Per month')}</p><p className="font-heading text-2xl font-bold">฿{baht(results.monthly)}</p></div>
+                        <div><p>{t('ต่อปี', 'Per year')}</p><p className="font-heading text-2xl font-bold">฿{baht(results.annual)}</p></div>
+                        <div><p>{t('ลดค่าไฟ', 'Bill reduction')}</p><p className="font-heading text-2xl font-bold">{results.billReduction}%</p></div>
+                        {results.price && <div><p>{t('คืนทุน', 'Payback')}</p><p className="font-heading text-2xl font-bold">{paybackText}</p></div>}
                       </div>
+                      <p className="mt-4 leading-relaxed">{t(`คิดเฉพาะไฟที่ใช้ตอนกลางวัน คุณใช้ไฟที่ผลิตได้ราว ${results.selfUsedPercent}% ยิ่งใช้กลางวันมาก ยิ่งคืนทุนเร็ว`, `Counts only power used by day. You would use about ${results.selfUsedPercent}% of what the panels make. The more you use by day, the faster it pays back.`)}</p>
                     </div>
 
-                    {/* Investment */}
-                    <div className="bg-white rounded-2xl p-5">
-                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><DollarSign className="w-5 h-5 text-kb-orange-dark" />{t('การลงทุน', 'Investment')}</h4>
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                          <span className="text-gray-600 text-sm">{t('ราคาระบบ', 'System price')}</span>
-                          <span className="text-lg font-bold text-kb-accent">฿{results.cost.total.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between items-center py-2">
-                          <span className="text-gray-600 text-sm">{t('ราคาต่อ kW', 'Price per kW')}</span>
-                          <span className="font-semibold text-gray-700">฿{results.cost.perKW.toLocaleString()}</span>
-                        </div>
+                    {/* Mostly night use: a battery may fit better */}
+                    {results.selfUsedPercent < 60 && (
+                      <div className="md:col-span-2 bg-kb-peach rounded-2xl p-5 text-kb-dark">
+                        <h4 className="font-bold mb-1">{t('ใช้ไฟกลางคืนเยอะ ลองดูระบบ Hybrid', 'Mostly night use? Consider a hybrid system')}</h4>
+                        <p className="leading-relaxed">{t(`มีแบตเตอรี่เก็บไฟไว้ใช้ตอนค่ำและตอนไฟดับ เริ่มต้น ${baht(prices.hybrid[5])} บาท`, `A battery stores power for the evening and for outages, from ${baht(prices.hybrid[5])} THB.`)}</p>
                       </div>
-                    </div>
-
-                    {/* 25 Year */}
-                    <div className="bg-white rounded-2xl p-5">
-                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><BarChart3 className="w-5 h-5 text-kb-orange-dark" />{t('สรุป 25 ปี', '25-year summary')}</h4>
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                          <span className="text-gray-600 text-sm">{t('ประหยัดรวม', 'Total savings')}</span>
-                          <span className="text-lg font-bold text-green-600">฿{results.savings.total25Years.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                          <span className="text-gray-600 text-sm">{t('กำไรสุทธิ', 'Net profit')}</span>
-                          <span className="text-lg font-bold text-green-600">฿{results.financial.netProfit.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between items-center py-2">
-                          <span className="text-gray-600 text-sm">ROI</span>
-                          <span className="text-lg font-bold text-kb-accent">{results.financial.roi}%</span>
-                        </div>
-                      </div>
-                    </div>
+                    )}
 
                     {/* Environmental */}
-                    <div className="md:col-span-2 bg-green-50 rounded-2xl p-5">
-                      <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2"><Leaf className="w-5 h-5" />{t('ผลกระทบสิ่งแวดล้อม (ต่อปี)', 'Environmental impact (per year)')}</h4>
-                      <div className="grid grid-cols-2 gap-4">
-                        <div><p className="text-green-600 text-sm">{t('ลด CO₂', 'CO₂ reduction')}</p><p className="text-xl font-bold text-green-800">{results.environmental.co2Reduction.toLocaleString()} kg</p></div>
-                        <div><p className="text-green-600 text-sm">{t('เทียบเท่าปลูกต้นไม้', 'Equivalent trees planted')}</p><p className="text-xl font-bold text-green-800">{results.environmental.treesEquivalent} {t('ต้น', 'trees')}</p></div>
-                      </div>
+                    <div className="md:col-span-2 bg-green-50 rounded-2xl p-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h4 className="font-bold text-green-800 flex items-center gap-2 self-center"><Leaf className="w-5 h-5" />{t('ลด CO₂ ได้ปีละประมาณ', 'CO₂ avoided per year, about')}</h4>
+                      <p className="text-xl font-bold text-green-800">{baht(results.co2)} {t('กก.', 'kg')}</p>
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'charts' && (
-                  <div className="space-y-6">
-                    {/* Monthly Production vs Consumption */}
-                    <div className="bg-white rounded-2xl p-6">
-                      <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <Zap className="w-5 h-5 text-kb-orange-dark" />
-                        {t('การผลิตไฟฟ้า vs การใช้ไฟฟ้า (รายเดือน)', 'Generation vs. consumption (monthly)')}
-                      </h4>
-                      <div className="h-72">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <BarChart data={results.monthlyData.map(d => ({ ...d, month: t(d.month) }))} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                            <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                            <YAxis tick={{ fontSize: 11 }} />
-                            <Tooltip formatter={(value) => [`${value.toLocaleString()} kWh`]} />
-                            <Legend />
-                            <Bar dataKey="production" name={t('ผลิตได้', 'Generated')} fill="#F97316" radius={[4, 4, 0, 0]} />
-                            <Bar dataKey="consumption" name={t('ใช้ไป', 'Consumed')} fill="#3B82F6" radius={[4, 4, 0, 0]} />
-                          </BarChart>
-                        </ResponsiveContainer>
-                      </div>
-                    </div>
-
-                    {/* Cost Breakdown Pie Chart */}
-                    <div className="bg-white rounded-2xl p-6">
-                      <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <DollarSign className="w-5 h-5 text-kb-orange-dark" />
-                        {t('สัดส่วนต้นทุนระบบ', 'System cost breakdown')}
-                      </h4>
-                      <div className="h-72">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <PieChart>
-                            <Pie data={results.cost.breakdown.map(d => ({ ...d, name: t(d.name) }))} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={2} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>
-                              {results.cost.breakdown.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                              ))}
-                            </Pie>
-                            <Tooltip formatter={(value) => [`฿${value.toLocaleString()}`]} />
-                          </PieChart>
-                        </ResponsiveContainer>
-                      </div>
-                      <div className="flex flex-wrap justify-center gap-4 mt-4">
-                        {results.cost.breakdown.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }}></div>
-                            <span className="text-sm text-gray-600">{t(item.name)}</span>
-                          </div>
-                        ))}
-                      </div>
+                  <div className="bg-white rounded-2xl p-6">
+                    <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                      <Zap className="w-5 h-5 text-kb-orange-dark" />
+                      {t('ค่าไฟต่อเดือน ก่อนและหลังติดตั้ง (บาท)', 'Monthly bill before and after (THB)')}
+                    </h4>
+                    <div className="h-72">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={[{ name: t('ตอนนี้', 'Now'), bill: results.bill }, { name: t('หลังติดตั้ง', 'With solar'), bill: results.bill - results.monthly, saved: results.monthly }]} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                          <CartesianGrid vertical={false} stroke="#E5E7EB" />
+                          <XAxis dataKey="name" tick={{ fontSize: 14 }} />
+                          <YAxis tick={{ fontSize: 12 }} tickFormatter={baht} />
+                          <Tooltip formatter={(value) => [`฿${baht(value)}`]} />
+                          <Legend />
+                          <Bar dataKey="bill" stackId="a" name={t('ค่าไฟที่จ่าย', 'You pay')} fill="#0F1B2D" maxBarSize={96} />
+                          <Bar dataKey="saved" stackId="a" name={t('ประหยัดได้', 'You save')} fill="#F97316" maxBarSize={96} />
+                        </BarChart>
+                      </ResponsiveContainer>
                     </div>
                   </div>
                 )}
 
-                {activeTab === 'projection' && (
+                {activeTab === 'projection' && results.price && (
                   <div className="space-y-6">
                     {/* 25 Year Cash Flow */}
                     <div className="bg-white rounded-2xl p-6">
@@ -665,7 +549,7 @@ const Calculator = () => {
                       </h4>
                       <div className="h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                          <AreaChart data={results.yearlyData.map(d => ({ ...d, year: t(d.year) }))} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                          <AreaChart data={results.yearly.map((d) => ({ ...d, year: t(`ปี ${d.year}`, `Year ${d.year}`) }))} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                               <linearGradient id="colorCumulative" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="5%" stopColor="#F97316" stopOpacity={0.3}/>
@@ -674,24 +558,24 @@ const Calculator = () => {
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                             <XAxis dataKey="year" tick={{ fontSize: 10 }} interval={4} />
-                            <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `${(v / 1000000).toFixed(1)}M`} />
+                            <YAxis tick={{ fontSize: 10 }} tickFormatter={baht} width={70} />
                             <Tooltip formatter={(value) => [`฿${value.toLocaleString()}`]} labelFormatter={(label) => label} />
                             <Area type="monotone" dataKey="cumulative" name={t('เงินสดสะสม', 'Cumulative cash')} stroke="#F97316" strokeWidth={2} fillOpacity={1} fill="url(#colorCumulative)" />
                           </AreaChart>
                         </ResponsiveContainer>
                       </div>
-                      <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                      <div className="mt-4 grid sm:grid-cols-3 gap-3 text-center">
                         <div className="bg-gray-50 rounded-xl p-3">
-                          <p className="text-xs text-gray-500">{t('จุดคุ้มทุน', 'Break-even')}</p>
-                          <p className="text-lg font-bold text-kb-accent">{t('ปีที่', 'Year')} {results.financial.paybackYears}</p>
+                          <p className="text-sm text-gray-600">{t('จุดคุ้มทุน', 'Break-even')}</p>
+                          <p className="text-lg font-bold text-kb-accent">{paybackText}</p>
                         </div>
                         <div className="bg-gray-50 rounded-xl p-3">
-                          <p className="text-xs text-gray-500">{t('กำไรปีที่ 25', 'Profit by year 25')}</p>
-                          <p className="text-lg font-bold text-green-600">฿{results.financial.netProfit.toLocaleString()}</p>
+                          <p className="text-sm text-gray-600">{t('กำไรครบ 25 ปี', 'Profit after 25 years')}</p>
+                          <p className={`text-lg font-bold ${results.net >= 0 ? 'text-green-600' : 'text-red-500'}`}>฿{baht(results.net)}</p>
                         </div>
                         <div className="bg-gray-50 rounded-xl p-3">
-                          <p className="text-xs text-gray-500">ROI</p>
-                          <p className="text-lg font-bold text-kb-accent">{results.financial.roi}%</p>
+                          <p className="text-sm text-gray-600">{t('ประหยัดรวม', 'Total savings')}</p>
+                          <p className="text-lg font-bold text-kb-accent">฿{baht(results.total)}</p>
                         </div>
                       </div>
                     </div>
@@ -710,9 +594,9 @@ const Calculator = () => {
                             </tr>
                           </thead>
                           <tbody>
-                            {results.yearlyData.filter(d => d.yearNum > 0 && d.yearNum <= 10).map((row) => (
-                              <tr key={row.yearNum} className="border-b border-gray-100">
-                                <td className="py-2 px-3 font-medium">{row.yearNum}</td>
+                            {results.yearly.slice(1, 11).map((row) => (
+                              <tr key={row.year} className="border-b border-gray-100">
+                                <td className="py-2 px-3 font-medium">{row.year}</td>
                                 <td className="py-2 px-3 text-right">{row.production.toLocaleString()}</td>
                                 <td className="py-2 px-3 text-right text-green-600">+{row.savings.toLocaleString()}</td>
                                 <td className={`py-2 px-3 text-right font-medium ${row.cumulative >= 0 ? 'text-green-600' : 'text-red-500'}`}>
@@ -734,9 +618,9 @@ const Calculator = () => {
                   <ArrowRight className="w-5 h-5" />
                 </a>
 
-                <div className="flex items-start gap-2 text-gray-500 text-xs bg-white/50 p-3 rounded-lg">
+                <div className="flex items-start gap-2 text-gray-600 text-sm bg-white/50 p-3 rounded-lg">
                   <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  <p>{t('* ผลการคำนวณเป็นการประมาณการเบื้องต้น ราคาและผลประหยัดจริงอาจแตกต่างตามสภาพหน้างาน', '* These results are preliminary estimates. Actual prices and savings may vary depending on site conditions.')}</p>
+                  <p>{t('* ประมาณเบื้องต้น คิดค่าไฟหน่วยละ 3.88 บาทคงที่ แผงผลิตเดือนละ 120 หน่วยต่อ 1 kW และลดลงปีละ 0.5% ยังไม่รวมค่าดูแลหรือเปลี่ยนอุปกรณ์ ราคาจริงขึ้นกับหน้างาน', '* An early estimate: 3.88 THB per kWh held flat, 120 kWh a month per kW, output falling 0.5% a year. Upkeep and replacement parts are not included. The final price depends on the site.')}</p>
                 </div>
               </motion.div>
             )}
