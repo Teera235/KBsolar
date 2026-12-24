@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import BlogDetail from './components/BlogDetail';
+import { ProjectPage, ProjectsIndex, ProvincePage } from './components/ProjectPages';
 
 // scripts/prerender.js passes its own Router to draw a page on the server
 function App({ Router = BrowserRouter, routerProps }) {
@@ -14,6 +15,9 @@ function App({ Router = BrowserRouter, routerProps }) {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/blog/:slug" element={<BlogDetail />} />
+          <Route path="/projects" element={<ProjectsIndex />} />
+          <Route path="/projects/province/:slug" element={<ProvincePage />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="*" element={<BlogDetail />} />
         </Routes>
         <Analytics />

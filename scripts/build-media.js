@@ -1,6 +1,6 @@
 /**
  * Builds web-sized photographs into public/media:
- *   - media/work/<date>-<n>.webp: every project photo listed in src/components/Projects.jsx except
+ *   - media/work/<date>-<n>.webp: every project photo listed in src/data/projects.js except
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
  *     posts carry along their bottom cut off (the lowest 12.8%), 1200px wide
  *   - media/hero-1200.webp, media/hero-2000.webp: the hero background at two widths
@@ -35,7 +35,7 @@ async function save(input, dest, width, { crop = false, quality = 78 } = {}) {
 
 async function main() {
   fs.mkdirSync(path.join(out, 'work'), { recursive: true });
-  const code = fs.readFileSync(path.join(root, 'src/components/Projects.jsx'), 'utf8');
+  const code = fs.readFileSync(path.join(root, 'src/data/projects.js'), 'utf8');
   const photos = [...new Set(code.match(/\/projects\/[^'"/]+\/\d+\.webp/g))]
     .map((p) => ({ p, date: p.split('/')[2], n: Number(p.split('/')[3].split('.')[0]) }))
     .filter((x) => x.n >= 2);
@@ -91,6 +91,12 @@ async function main() {
     let img = sharp(path.join(pub, src));
     if (top) img = img.extract({ left: 0, top, width: 443, height: 233 });
     await img.resize(1200, 630, { fit: 'cover' }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(out, 'share', `${name}.jpg`));
+  }
+  // The same for every project page: its first job photo
+  const jobs = [...code.matchAll(/slug: '([^']+)'[^\n]*date: '([^']+)',(?: lead: (\d))?/g)];
+  for (const [, slug, date, lead = 2] of jobs) {
+    const dest = path.join(out, 'share', `${slug}.jpg`);
+    if (!fs.existsSync(dest)) await sharp(path.join(out, 'work', `${date}-${lead}.webp`)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78, mozjpeg: true }).toFile(dest);
   }
   fs.mkdirSync(path.join(out, 'services'), { recursive: true });
   const services = {

@@ -26,6 +26,15 @@
       "check": true
     },
     {
+      "src": "/projects/?",
+      "dest": "/projects/index.html"
+    },
+    {
+      "src": "/projects/((?:province/)?[a-z0-9-]+)/?",
+      "dest": "/projects/$1/index.html",
+      "check": true
+    },
+    {
       "handle": "filesystem"
     },
     {

@@ -85,7 +85,7 @@ const Footer = () => {
               <li><a href="/#home" className="text-gray-400 hover:text-kb-orange transition-colors">{t('หน้าแรก', 'Home')}</a></li>
               <li><a href="/#services" className="text-gray-400 hover:text-kb-orange transition-colors">{t('บริการ', 'Services')}</a></li>
               <li><a href="/#packages" className="text-gray-400 hover:text-kb-orange transition-colors">{t('แพ็คเกจ', 'Packages')}</a></li>
-              <li><a href="/#projects" className="text-gray-400 hover:text-kb-orange transition-colors">{t('ผลงาน', 'Projects')}</a></li>
+              <li><a href="/projects" className="text-gray-400 hover:text-kb-orange transition-colors">{t('ผลงาน', 'Projects')}</a></li>
               <li><a href="/#faq" className="text-gray-400 hover:text-kb-orange transition-colors">{t('คำถามที่พบบ่อย', 'FAQ')}</a></li>
               <li><a href="/#contact" className="text-gray-400 hover:text-kb-orange transition-colors">{t('ติดต่อเรา', 'Contact Us')}</a></li>
             </ul>
@@ -131,7 +131,7 @@ const Footer = () => {
             
             {/* CTA */}
             <a
-              href="#contact"
+              href="/#contact"
               className="btn-kb mt-6 text-sm px-5 py-2.5"
             >
               {t('ขอใบเสนอราคา', 'Request a Quote')}

@@ -3,7 +3,8 @@
  * address, share picture and structured data, so search engines, AI assistants and link previews
  * can read it without running JavaScript. In a browser the app then draws over it as usual.
  *
- * Also writes 404.html and sitemap.xml. A new post in src/data/posts.js is picked up by itself.
+ * Also writes 404.html and sitemap.xml. A new post in src/data/posts.js or job in
+ * src/data/projects.js is picked up by itself.
  */
 process.env.NODE_ENV = 'production';
 const fs = require('fs');
@@ -34,6 +35,7 @@ const App = require('../src/App').default;
 const { LangProvider } = require('../src/i18n');
 const { SITE, HOME_TITLE } = require('../src/seo');
 const { blogPosts } = require('../src/data/posts');
+const { projects, provincePages, provincePage, projectHeading, sizeRange, postedOn } = require('../src/data/projects');
 const { blogContent } = require('../src/components/BlogDetail');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -54,12 +56,20 @@ const pages = [{
   url: '/', file: 'index.html', title: HOME_TITLE, description: homeDescription, image: '/media/share/home.jpg', type: 'website',
   schema: [business, { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'KB Solar Energy', url: `${SITE}/`, inLanguage: 'th', publisher: { '@id': business['@id'] } }],
 }];
+const sharePicture = (slug, url) => {
+  const image = `/media/share/${slug}.jpg`;
+  if (!fs.existsSync(path.join(build, image))) throw new Error(`No share picture for ${url}: add it to scripts/build-media.js if it is a post, then run npm run media`);
+  return image;
+};
+const trail = (...steps) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['หน้าหลัก', '/'], ...steps].map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })),
+});
 for (const post of blogPosts) {
   const article = blogContent[post.slug]?.th;
   const title = article?.title || post.title.th;
   const url = `/blog/${post.slug}`;
-  const image = `/media/share/${post.slug}.jpg`;
-  if (!fs.existsSync(path.join(build, image))) throw new Error(`No share picture for ${url}: add it to scripts/build-media.js and run npm run media`);
+  const image = sharePicture(post.slug, url);
   pages.push({
     url, file: `blog/${post.slug}/index.html`, title: `${title} | KB Solar Energy`, description: post.description.th, image, type: 'article',
     schema: [{
@@ -68,13 +78,49 @@ for (const post of blogPosts) {
       ...(article && { datePublished: '2025-03-12', author: { '@type': 'Person', name: 'Anuson Patthaisong', jobTitle: 'ผู้เชี่ยวชาญด้านพลังงานแสงอาทิตย์', worksFor: { '@id': business['@id'] } } }),
       ...(post.news && { author: { '@id': business['@id'] } }),
       publisher: { '@type': 'Organization', '@id': business['@id'], name: business.name, logo: { '@type': 'ImageObject', url: business.logo } },
-    }, {
-      '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'หน้าหลัก', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: title, item: `${SITE}${url}` },
-      ],
-    }],
+    }, trail([title, url])],
   });
+}
+
+const jobList = (name, url, list) => ({
+  '@type': 'CollectionPage', name, url: SITE + url, inLanguage: 'th', about: { '@id': business['@id'] },
+  mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: projectHeading(p).th, url: `${SITE}/projects/${p.slug}` })) },
+});
+const allJobs = 'ผลงานติดตั้งโซลาร์เซลล์';
+pages.push({
+  url: '/projects', file: 'projects/index.html', title: `${allJobs} ${projects.length} งาน บ้าน โรงงาน โรงแรม | KB Solar Energy`, type: 'website', image: '/media/share/home.jpg',
+  description: `ดูผลงานติดตั้งโซลาร์เซลล์จริง ${projects.length} งานของ KB Solar Energy ขนาด ${sizeRange(projects)} kWp พร้อมรูปหน้างาน อุปกรณ์ที่ใช้ และค่าไฟที่ลดได้ แยกตามจังหวัด`,
+  schema: [jobList(allJobs, '/projects', projects), trail([allJobs, '/projects'])],
+});
+for (const area of provincePages) {
+  const url = `/projects/province/${area.slug}`;
+  const name = `ติดตั้งโซลาร์เซลล์ ${area.name}`;
+  pages.push({
+    url, file: `${url.slice(1)}/index.html`, title: `${name} ผลงานจริง ${area.projects.length} งาน | KB Solar Energy`, type: 'website',
+    image: sharePicture(area.projects[0].slug, url),
+    description: `รับติดตั้งโซลาร์เซลล์ใน${area.name} ดูผลงานจริง ${area.projects.length} งาน ขนาด ${sizeRange(area.projects)} kWp พร้อมรูปหน้างาน อุปกรณ์ที่ใช้ และค่าไฟที่ลดได้ โทร 087-250-0566`,
+    schema: [jobList(name, url, area.projects), trail([allJobs, '/projects'], [name, url])],
+  });
+}
+for (const job of projects) {
+  const url = `/projects/${job.slug}`;
+  const name = projectHeading(job).th;
+  const area = provincePage(job.location);
+  pages.push({
+    url, file: `projects/${job.slug}/index.html`, title: `${name} ${job.systemSize} kWp | KB Solar Energy`, type: 'article',
+    image: sharePicture(job.slug, url),
+    description: `${job.description.th} ติดตั้งจริงที่${job.location.replace('ประเทศ', '')} ดูรูปหน้างาน อุปกรณ์ และการรับประกัน`,
+    schema: [{
+      '@type': 'Article', headline: name, description: job.description.th, image: job.images.map((src) => SITE + src),
+      datePublished: postedOn(job), mainEntityOfPage: SITE + url, inLanguage: 'th', author: { '@id': business['@id'] },
+      contentLocation: { '@type': 'Place', name: job.location },
+      publisher: { '@type': 'Organization', '@id': business['@id'], name: business.name, logo: { '@type': 'ImageObject', url: business.logo } },
+    }, trail([allJobs, '/projects'], ...(area ? [[area.name, `/projects/province/${area.slug}`]] : []), [name, url])],
+  });
+}
+for (const key of ['url', 'title', 'description']) {
+  const seen = new Set();
+  for (const p of pages) { if (seen.has(p[key])) throw new Error(`Two pages share the ${key} "${p[key]}"`); seen.add(p[key]); }
 }
 pages.push({ url: '/404', file: '404.html', title: 'ไม่พบหน้านี้ | KB Solar Energy', description: homeDescription, image: '/media/share/home.jpg', type: 'website', noindex: true });
 

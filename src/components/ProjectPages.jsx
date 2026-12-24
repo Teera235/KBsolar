@@ -1,0 +1,240 @@
+import React, { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Check, MessageCircle, Phone } from 'lucide-react';
+import { useLang } from '../i18n';
+import { usePageTitle } from '../seo';
+import { projects, provincePages, provincePage, projectHeading, sizeRange, systemArticle, useProjectText } from '../data/projects';
+import { blogPosts } from '../data/posts';
+import { placeName } from './ThailandMap';
+import BlogDetail from './BlogDetail';
+import Footer from './Footer';
+import FloatingContact from './FloatingContact';
+
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+
+const useTop = (key) => useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
+
+const Crumbs = ({ items }) => (
+  <nav className="text-white/70">
+    {items.map(([name, to], i) => (
+      <React.Fragment key={to}>
+        {i > 0 && <span className="mx-2">/</span>}
+        <Link to={to} className="hover:text-white">{name}</Link>
+      </React.Fragment>
+    ))}
+  </nav>
+);
+
+const ContactButtons = () => {
+  const { t } = useLang();
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ถามครูบอลทาง LINE', 'Ask Kru Ball on LINE')}</a>
+      <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />087-250-0566</a>
+    </div>
+  );
+};
+
+/** Navy opening with the photo melting into it. */
+const Opening = ({ image, alt, children }) => (
+  <header className="section-dark on-dark relative overflow-hidden pt-20">
+    <img src={image} alt={alt} className="fade-left w-full h-72 sm:h-96 object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:h-full" />
+    <div className={`${wrap} relative pt-5 pb-14 lg:py-24 lg:min-h-[38rem] lg:flex lg:items-center`}>
+      <div className="lg:w-[52%]">{children}</div>
+    </div>
+  </header>
+);
+
+const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
+  const { t } = useLang();
+  const { tx } = useProjectText(t);
+  return (
+    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-8 lg:gap-y-12">
+      {jobs.map((p) => (
+        <Link key={p.id} to={`/projects/${p.slug}`} className="group">
+          <div className="card-kb-img rounded-2xl aspect-[4/3]"><img src={p.images[0]} alt="" loading="lazy" className="w-full h-full object-cover" /></div>
+          <Heading className="mt-4 text-base lg:text-xl font-bold text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors">{tx(p.title)}</Heading>
+          <p className="mt-1 text-gray-600">{t(placeName(p.location))} <span className="ml-2 font-semibold text-kb-dark whitespace-nowrap">{p.systemSize} kWp</span></p>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+const ProvinceLinks = ({ except }) => {
+  const { t } = useLang();
+  return (
+    <ul className="flex flex-wrap gap-x-8 gap-y-3 text-lg lg:text-2xl font-bold">
+      {provincePages.filter((p) => p.slug !== except).map((p) => (
+        <li key={p.slug}>
+          <Link to={`/projects/province/${p.slug}`} className="text-kb-dark hover:text-kb-orange-dark transition-colors">
+            {t(placeName(p.name))} <span className="font-semibold text-kb-orange-dark">{p.projects.length}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+/** /projects/<slug>: one installation. */
+export const ProjectPage = () => {
+  const { slug } = useParams();
+  const job = projects.find((p) => p.slug === slug);
+  return job ? <Job job={job} /> : <BlogDetail />;
+};
+
+const Job = ({ job }) => {
+  const { t } = useLang();
+  const { tx, equipmentName } = useProjectText(t);
+  const heading = t(projectHeading(job));
+  usePageTitle(heading);
+  useTop(job.slug);
+
+  const place = t(placeName(job.location));
+  const area = provincePage(job.location);
+  const article = blogPosts.find((p) => p.slug === systemArticle(job));
+  const size = parseFloat(job.systemSize);
+  const near = projects.filter((p) => p.id !== job.id && p.location === job.location);
+  const alike = projects
+    .filter((p) => p.id !== job.id && p.location !== job.location)
+    .sort((a, b) => Math.abs(parseFloat(a.systemSize) - size) - Math.abs(parseFloat(b.systemSize) - size));
+  const more = [...near, ...alike].slice(0, 6);
+
+  const facts = [
+    [t('กำลังแผง', 'Panel capacity'), job.systemSize, 'kWp'],
+    [t('ลดค่าไฟต่อเดือน (ประมาณ)', 'Monthly saving (estimate)'), job.costSaving, t('บาท', 'THB')],
+    [t('ผลิตไฟต่อปี (ประมาณ)', 'Yearly output (estimate)'), job.annualEnergy, t('หน่วย', 'kWh')],
+    job.payback && [t('คืนทุน (ประมาณ)', 'Payback (estimate)'), job.payback, t('ปี', 'years')],
+  ].filter(Boolean);
+
+  return (
+    <div className="bg-white">
+      <Opening image={job.images[0]} alt={heading}>
+        <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects'], ...(area ? [[place, `/projects/province/${area.slug}`]] : [])]} />
+        <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.3]">{tx(job.title)} <span className="block">{t(`ที่${place}`, `in ${place}`)}</span></h1>
+        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">{t(job.description)}</p>
+        <div className="mt-8"><ContactButtons /></div>
+      </Opening>
+
+      <main>
+        <section className={`${wrap} py-14 lg:py-24 grid lg:grid-cols-12 gap-12 lg:gap-16`}>
+          <dl className="lg:col-span-5 space-y-8">
+            {facts.map(([label, value, unit]) => (
+              <div key={label}>
+                <dt className="text-gray-600 text-lg">{label}</dt>
+                <dd className="font-heading font-bold text-kb-dark text-4xl lg:text-5xl leading-tight mt-1">{value} <span className="text-lg font-semibold text-gray-600">{unit}</span></dd>
+              </div>
+            ))}
+          </dl>
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl lg:text-4xl font-bold text-kb-dark">{t('อุปกรณ์ที่ติดตั้ง', 'Installed equipment')}</h2>
+            <dl className="mt-6">
+              {job.equipment.map((item, i) => (
+                <div key={i} className="flex justify-between gap-6 border-b border-gray-200 py-4 text-lg">
+                  <dt className="text-gray-600 flex-shrink-0">{equipmentName(item.name)}</dt>
+                  <dd className="text-kb-dark font-semibold text-right">{tx(item.detail)}</dd>
+                </div>
+              ))}
+            </dl>
+            <h2 className="mt-12 text-2xl lg:text-4xl font-bold text-kb-dark">{t('การรับประกัน', 'Warranty')}</h2>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-lg text-kb-dark">
+              {job.warranty.map((item, i) => (
+                <li key={i} className="flex items-start gap-3"><Check className="w-5 h-5 mt-1 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />{t(item)}</li>
+              ))}
+            </ul>
+            {article && (
+              <p className="mt-10 text-lg text-gray-700">
+                {t('อยากรู้ว่าระบบแบบนี้ทำงานอย่างไร อ่าน ', 'To see how this kind of system works, read ')}
+                <Link to={`/blog/${article.slug}`} className="font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark">{t(article.title)}</Link>
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section aria-label={t('ภาพหน้างาน', 'Photos from the job')} className="grid grid-cols-2 lg:flex">
+          {job.images.slice(1).map((src, i) => (
+            <img key={src} src={src} alt={`${heading} ${i + 2}`} loading="lazy" className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto lg:h-[30rem] object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
+          ))}
+        </section>
+
+        <section className="bg-kb-light py-14 lg:py-24">
+          <div className={wrap}>
+            <h2 className="mb-8 lg:mb-12 text-2xl lg:text-4xl font-bold text-kb-dark">{near.length ? t(`งานอื่นใน${place}และงานขนาดใกล้เคียง`, `More in ${place} and similar sizes`) : t('งานขนาดใกล้เคียง', 'Similar systems')}</h2>
+            <JobGrid jobs={more} heading="h3" />
+            <Link to="/projects" className="btn-kb-ghost mt-10">{t(`ดูผลงานทั้งหมด ${projects.length} งาน`, `See all ${projects.length} projects`)}</Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <FloatingContact />
+    </div>
+  );
+};
+
+/** /projects: every installation, with the provinces first. */
+export const ProjectsIndex = () => {
+  const { t } = useLang();
+  const title = t('ผลงานติดตั้งโซลาร์เซลล์', 'Solar installations');
+  usePageTitle(title);
+  useTop('all');
+  return (
+    <div className="bg-white">
+      <Opening image="/media/scene/dusk.webp" alt="">
+        <Crumbs items={[[t('หน้าหลัก', 'Home'), '/']]} />
+        <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{title}</h1>
+        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">
+          {t(`${projects.length} งานที่เราติดตั้งจริง ตั้งแต่บ้านไปจนถึงโรงงาน ขนาด ${sizeRange(projects)} kWp กดดูอุปกรณ์ รูปหน้างาน และค่าไฟที่ลดได้ของแต่ละงาน`, `${projects.length} real installations, from homes to factories, ${sizeRange(projects)} kWp. Open one to see its equipment, photos and savings.`)}
+        </p>
+      </Opening>
+      <main className={`${wrap} py-14 lg:py-24`}>
+        <h2 className="mb-6 text-2xl lg:text-4xl font-bold text-kb-dark">{t('เลือกตามจังหวัด', 'By province')}</h2>
+        <ProvinceLinks />
+        <h2 className="mt-16 lg:mt-24 mb-8 lg:mb-12 text-2xl lg:text-4xl font-bold text-kb-dark">{t('ผลงานทั้งหมด', 'All projects')}</h2>
+        <JobGrid jobs={projects} heading="h3" />
+      </main>
+      <Footer />
+      <FloatingContact />
+    </div>
+  );
+};
+
+/** /projects/province/<slug>: the installations in one province. */
+export const ProvincePage = () => {
+  const { slug } = useParams();
+  const area = provincePages.find((p) => p.slug === slug);
+  return area ? <Province area={area} /> : <BlogDetail />;
+};
+
+const Province = ({ area }) => {
+  const { t } = useLang();
+  const place = t(placeName(area.name));
+  const title = t(`ติดตั้งโซลาร์เซลล์ ${place}`, `Solar installation in ${place}`);
+  usePageTitle(title);
+  useTop(area.slug);
+  return (
+    <div className="bg-white">
+      <Opening image={area.projects[0].images[0]} alt={title}>
+        <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects']]} />
+        <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{t('ติดตั้งโซลาร์เซลล์', 'Solar installation')} <span className="block">{t(place, `in ${place}`)}</span></h1>
+        <p className="mt-6 text-lg lg:text-xl text-white/80 leading-relaxed max-w-xl">
+          {t(`ดู ${area.projects.length} งานที่เราติดตั้งจริงใน${place} ขนาด ${sizeRange(area.projects)} kWp พร้อมอุปกรณ์ที่ใช้และค่าไฟที่ลดได้`, `See ${area.projects.length} systems we installed in ${place}, ${sizeRange(area.projects)} kWp, with their equipment and savings.`)}
+        </p>
+        <div className="mt-8"><ContactButtons /></div>
+      </Opening>
+      <main>
+        <section className={`${wrap} py-14 lg:py-24`}>
+          <JobGrid jobs={area.projects} />
+        </section>
+        <section className="bg-kb-light py-14 lg:py-20">
+          <div className={wrap}>
+            <h2 className="mb-6 text-2xl lg:text-4xl font-bold text-kb-dark">{t('จังหวัดอื่น', 'Other provinces')}</h2>
+            <ProvinceLinks except={area.slug} />
+            <Link to="/projects" className="btn-kb-ghost mt-10">{t(`ดูผลงานทั้งหมด ${projects.length} งาน`, `See all ${projects.length} projects`)}</Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <FloatingContact />
+    </div>
+  );
+};
