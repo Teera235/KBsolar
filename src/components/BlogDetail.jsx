@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useLang } from '../i18n';
 import { blogPosts } from '../data/posts';
 import NewsDetail from './NewsDetail';
+import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { usePageTitle } from '../seo';
@@ -924,22 +925,7 @@ const BlogDetail = () => {
                 </div>
               </section>
 
-              {/* Bottom CTA */}
-              <div className="mt-16 pt-16 border-t border-gray-200 text-center">
-                <h3 className="text-2xl font-bold text-kb-dark mb-4">
-                  {t('พร้อมเริ่มต้นแล้วหรือยัง?', 'Ready to get started?')}
-                </h3>
-                <p className="text-gray-600 mb-8 text-lg">
-                  {t('ปรึกษาฟรีกับทีมผู้เชี่ยวชาญของเรา เราพร้อมช่วยคุณออกแบบระบบที่เหมาะสมที่สุด', 'Get a free consultation with our specialists. We will help you design the system that suits you best.')}
-                </p>
-                <button
-                  onClick={() => navigate('/', { state: { scrollTo: 'contact' } })}
-                  className="bg-kb-orange text-kb-dark px-10 py-4 rounded-lg font-bold hover:bg-orange-400 transition-all inline-flex items-center gap-2 text-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  {t('ติดต่อเราเลย', 'Contact Us Now')}
-                </button>
-              </div>
+              <AskBox about={blog.title} className="mt-16" />
             </article>
           </div>
 

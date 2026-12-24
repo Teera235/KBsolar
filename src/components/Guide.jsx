@@ -5,7 +5,8 @@ import { usePageTitle } from '../seo';
 import { guides } from '../data/guides';
 import { blogPosts } from '../data/posts';
 import { projects } from '../data/projects';
-import { ContactButtons, Crumbs, JobGrid, Opening, useTop, wrap } from './ProjectPages';
+import { Crumbs, JobGrid, Opening, useTop, wrap } from './ProjectPages';
+import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 
@@ -81,11 +82,7 @@ const Guide = ({ guide }) => {
               {s.link && <p className="mt-6 text-lg"><Link to={s.link.to} className={linkStyle}>{t(s.link)}</Link></p>}
             </section>
           ))}
-          <section className="mt-14 lg:mt-20">
-            <h2 className="text-2xl lg:text-3xl font-bold text-kb-dark">{t('ส่งบิลค่าไฟมา เราคำนวณให้', 'Send us your bill and we will work it out')}</h2>
-            <p className="mt-3 mb-6 text-lg text-gray-700">{t('บอกขนาดที่เหมาะและราคาประมาณให้ก่อน แล้วค่อยนัดดูหน้างาน', 'We suggest a size and a rough price first, then arrange a site visit.')}</p>
-            <ContactButtons />
-          </section>
+          <AskBox about={t(guide.title)} className="mt-14 lg:mt-20" />
           <section className="mt-14 text-gray-600">
             <h2 className="font-bold text-kb-dark">{t('แหล่งข้อมูล', 'Sources')}</h2>
             <ul className="mt-3 space-y-2">

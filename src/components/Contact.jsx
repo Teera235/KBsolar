@@ -66,6 +66,13 @@ const Contact = () => {
       }
     }
 
+    // A message carried over from the box at the end of an article
+    const carried = sessionStorage.getItem('contactMessage');
+    if (carried) {
+      setFormData(prev => ({ ...prev, message: carried }));
+      sessionStorage.removeItem('contactMessage');
+    }
+
     // Listen for custom event
     const handlePackageSelected = (event) => {
       const packageData = event.detail;

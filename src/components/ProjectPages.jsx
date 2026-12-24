@@ -7,6 +7,7 @@ import { projects, provincePages, provincePage, projectHeading, sizeRange, syste
 import { blogPosts } from '../data/posts';
 import { placeName } from './ThailandMap';
 import BlogDetail from './BlogDetail';
+import AskBox from './AskBox';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 
@@ -156,6 +157,8 @@ const Job = ({ job }) => {
             <img key={src} src={src} alt={`${heading} ${i + 2}`} loading="lazy" className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto lg:h-[30rem] object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
           ))}
         </section>
+
+        <div className={`${wrap} py-14 lg:py-24`}><AskBox about={heading} /></div>
 
         <section className="bg-kb-light py-14 lg:py-24">
           <div className={wrap}>
