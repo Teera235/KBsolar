@@ -19,7 +19,7 @@ const NewsDetail = ({ post }) => {
           <nav className="text-gray-600">
             <Link to="/" className="hover:text-kb-orange-dark">{t('หน้าหลัก', 'Home')}</Link>
             <span className="mx-2">/</span>
-            <Link to="/#blog" className="hover:text-kb-orange-dark">{t('ข่าวและบทความ', 'News and articles')}</Link>
+            <Link to="/blog" className="hover:text-kb-orange-dark">{t('ข่าวและบทความ', 'News and articles')}</Link>
           </nav>
           <h1 className="mt-5 text-3xl lg:text-[2.75rem] font-bold text-kb-dark !leading-[1.35]">{t(post.title)}</h1>
           <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed">{t(post.description)}</p>

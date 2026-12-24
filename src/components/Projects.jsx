@@ -162,9 +162,9 @@ const Projects = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/95 via-kb-dark/25 to-transparent"></div>
 
                   <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
-                    <h4 className={`font-bold text-white leading-snug line-clamp-2 mb-1.5 ${big ? 'text-xl lg:text-3xl' : 'text-base lg:text-lg'}`}>
+                    <h3 className={`font-bold text-white leading-snug line-clamp-2 mb-1.5 ${big ? 'text-xl lg:text-3xl' : 'text-base lg:text-lg'}`}>
                       {tx(project.title)}
-                    </h4>
+                    </h3>
                     <p className={`text-white/80 ${big ? 'text-base lg:text-lg' : 'text-sm lg:text-[15px]'}`}>
                       <span className="text-white font-semibold">{project.systemSize} kW</span>
                       <span className="ml-3">{t(placeName(project.location))}</span>

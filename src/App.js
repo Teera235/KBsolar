@@ -4,6 +4,8 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import BlogDetail from './components/BlogDetail';
+import Guide, { BlogIndex } from './components/Guide';
+import { guides } from './data/guides';
 import { ProjectPage, ProjectsIndex, ProvincePage } from './components/ProjectPages';
 
 // scripts/prerender.js passes its own Router to draw a page on the server
@@ -14,6 +16,8 @@ function App({ Router = BrowserRouter, routerProps }) {
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          {guides.map((g) => <Route key={g.slug} path={`/blog/${g.slug}`} element={<Guide guide={g} />} />)}
           <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/projects" element={<ProjectsIndex />} />
           <Route path="/projects/province/:slug" element={<ProvincePage />} />

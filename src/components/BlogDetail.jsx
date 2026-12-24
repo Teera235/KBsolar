@@ -669,7 +669,7 @@ const BlogDetail = () => {
                 {t('หน้าหลัก', 'Home')}
               </Link>
               <span>/</span>
-              <Link to="/#blog" className="hover:text-white transition-colors">
+              <Link to="/blog" className="hover:text-white transition-colors">
                 {t('บทความ', 'Blog')}
               </Link>
             </div>
@@ -683,7 +683,7 @@ const BlogDetail = () => {
         {/* Article Header */}
         <div className="max-w-[820px] mx-auto mb-16">
           <div className="mb-6">
-            <span className="inline-flex items-center gap-2 text-kb-orange font-semibold text-sm uppercase tracking-wide">
+            <span className="inline-flex items-center gap-2 text-kb-orange-dark font-semibold text-sm uppercase tracking-wide">
               <Icon className="w-4 h-4" />
               {t(`ระบบ ${blog.badge}`, `${blog.badge} SYSTEM`)}
             </span>
@@ -703,9 +703,8 @@ const BlogDetail = () => {
             <div className="text-gray-500">
               {t('ผู้เชี่ยวชาญด้านพลังงานแสงอาทิตย์ – KB Solar Energy', 'Solar Energy Specialist – KB Solar Energy')}
             </div>
-            <div className="flex items-center gap-3 text-gray-400 text-xs mt-1">
-              <span>{t('เผยแพร่ 12 มีนาคม 2025', 'Published March 12, 2025')}</span>
-              <span>•</span>
+            <div className="flex items-center gap-3 text-gray-500 text-sm mt-1">
+              <span>{t('เผยแพร่ 12 มีนาคม 2568', 'Published March 12, 2025')}</span>
               <span>{t('อ่าน 5 นาที', '5 min read')}</span>
             </div>
           </div>
@@ -717,7 +716,7 @@ const BlogDetail = () => {
           <div className="hidden lg:block">
             <div className="sticky top-24">
               <div className="py-4">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">{t('สารบัญ', 'Contents')}</h3>
+                <p className="text-sm font-bold text-gray-600 mb-4">{t('สารบัญ', 'Contents')}</p>
                 <nav className="space-y-1">
                   {tocItems.map((item) => (
                     <button
@@ -725,8 +724,8 @@ const BlogDetail = () => {
                       onClick={() => scrollToSection(item.id)}
                       className={`w-full text-left px-3 py-2 text-sm transition-all border-l-2 ${
                         activeSection === item.id
-                          ? 'border-kb-orange text-kb-orange font-medium'
-                          : 'border-transparent text-gray-600 hover:text-kb-orange hover:border-gray-300'
+                          ? 'border-kb-orange text-kb-orange-dark font-medium'
+                          : 'border-transparent text-gray-600 hover:text-kb-orange-dark hover:border-gray-300'
                       }`}
                     >
                       {item.title}
@@ -963,7 +962,7 @@ const BlogDetail = () => {
                 </button>
                 <button
                   onClick={() => navigate('/', { state: { scrollTo: 'calculator' } })}
-                  className="w-full border-2 border-kb-orange text-kb-orange px-6 py-3 rounded-lg font-bold hover:bg-orange-50 transition-all flex items-center justify-center gap-2"
+                  className="w-full border-2 border-kb-orange text-kb-orange-dark px-6 py-3 rounded-lg font-bold hover:bg-orange-50 transition-all flex items-center justify-center gap-2"
                 >
                   <CalcIcon className="w-5 h-5" />
                   {t('คำนวณค่าไฟ', 'Electricity Calculator')}
@@ -991,7 +990,7 @@ const BlogDetail = () => {
                               <RelatedIcon className="w-5 h-5 text-white" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-semibold text-sm text-kb-dark group-hover:text-kb-orange transition-colors line-clamp-2 leading-snug">
+                              <h4 className="font-semibold text-sm text-kb-dark group-hover:text-kb-orange-dark transition-colors line-clamp-2 leading-snug">
                                 {(content[lang] || content.th).title}
                               </h4>
                             </div>
@@ -1006,7 +1005,7 @@ const BlogDetail = () => {
               <div className="pt-8 border-t border-gray-200">
                 <Link
                   to="/#blog"
-                  className="w-full text-left text-kb-orange font-semibold text-sm hover:text-orange-600 transition-colors flex items-center gap-2"
+                  className="w-full text-left text-kb-orange-dark font-semibold text-sm hover:text-orange-600 transition-colors flex items-center gap-2"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t('กลับไปดูบทความอื่น', 'Back to all articles')}

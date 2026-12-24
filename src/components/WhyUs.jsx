@@ -25,7 +25,7 @@ const WhyUs = () => {
 
   const warranties = [
     { years: '10', label: t('รับประกัน', 'Inverter'), sublabel: t('Inverter', 'warranty') },
-    { years: '30', label: t('รับประกัน', 'Solar panel'), sublabel: t('แผงโซล่า', 'warranty') },
+    { years: '30', label: t('รับประกัน', 'Solar panel'), sublabel: t('แผงโซลาร์', 'warranty') },
     { years: '3', label: t('รับประกัน', 'Installation'), sublabel: t('งานติดตั้ง', 'warranty') },
   ];
 

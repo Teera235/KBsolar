@@ -7,8 +7,12 @@ const BackToTop = () => {
   const { t } = useLang();
 
   useEffect(() => {
+    // Only while scrolling back up, so it does not cover what is being read
+    let last = window.scrollY;
     const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 500);
+      const y = window.scrollY;
+      if (y !== last) setIsVisible(y > 500 && y < last);
+      last = y;
     };
 
     window.addEventListener('scroll', toggleVisibility);

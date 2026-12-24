@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { blogPosts } from '../data/posts';
+import { guides } from '../data/guides';
 import { SectionHeading } from './ui';
 
 const Blog = () => {
   const { t } = useLang();
-
+  const articles = [...guides.slice(0, 3), ...blogPosts.filter((p) => !p.news)];
 
   return (
     <section id="blog" className="py-20 lg:py-28 bg-white overflow-hidden">
@@ -105,12 +106,12 @@ const Blog = () => {
           </div>
         </div>
 
-        {/* Bottom 3 Blog Cards - Simple Style */}
+        {/* Articles */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-12">
-          {blogPosts.slice(4, 7).map((post, index) => {
+          {articles.map((post) => {
             return (
               <motion.div
-                key={post.id}
+                key={post.slug}
                 className="group h-full"
               >
                 <Link
@@ -152,6 +153,7 @@ const Blog = () => {
           })}
         </div>
 
+        <div className="mt-12 text-center"><Link to="/blog" className="btn-kb-ghost">{t('ดูบทความทั้งหมด', 'See all articles')}</Link></div>
       </div>
     </section>
   );
