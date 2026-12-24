@@ -22,6 +22,7 @@ export const provinces = {
   TH50: { th: 'เชียงใหม่', en: 'Chiang Mai' },
   TH71: { th: 'กาญจนบุรี', en: 'Kanchanaburi' },
   TH34: { th: 'อุบลราชธานี', en: 'Ubon Ratchathani' },
+  TH21: { th: 'ระยอง', en: 'Rayong' },
   TH37: { th: 'อำนาจเจริญ', en: 'Amnat Charoen' },
 };
 

@@ -1,5 +1,5 @@
 /**
- * Builds web-sized photographs into public/media:
+ * Builds web-sized photographs into public/media (job photos are read from photos/projects):
  *   - media/work/<date>-<n>.webp: every project photo listed in src/data/projects.js except
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
  *     posts carry along their bottom cut off (the lowest 12.8%), up to 1600px wide,
@@ -19,8 +19,9 @@ const pub = path.join(root, 'public');
 const out = path.join(pub, 'media');
 const KEEP = 0.872; // keep the top 87.2% of a post photo
 
+// The original job photos live in photos/projects, outside public, so they are not published with the site.
 const source = (webPath) => {
-  const file = path.join(pub, webPath.replace(/^\//, ''));
+  const file = path.join(webPath.startsWith('/projects/') ? path.join(root, 'photos') : pub, webPath.replace(/^\//, ''));
   const jpg = file.replace(/\.webp$/, '.jpg');
   return fs.existsSync(jpg) ? jpg : file;
 };
