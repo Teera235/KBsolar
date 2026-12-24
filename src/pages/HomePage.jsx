@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { usePageTitle, HOME_TITLE } from '../seo';
 import Hero from '../components/Hero';
 import Partners from '../components/Partners';
 import KPISection from '../components/KPISection';
@@ -22,11 +23,13 @@ import BackToTop from '../components/BackToTop';
 
 const HomePage = () => {
   const location = useLocation();
+  usePageTitle(HOME_TITLE, false);
 
   useEffect(() => {
-    if (location.state?.scrollTo) {
+    const target = location.state?.scrollTo || location.hash.slice(1);
+    if (target) {
       setTimeout(() => {
-        const element = document.getElementById(location.state.scrollTo);
+        const element = document.getElementById(target);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }

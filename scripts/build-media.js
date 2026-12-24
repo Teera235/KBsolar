@@ -74,6 +74,24 @@ async function main() {
       .webp({ quality: 78, effort: 6 })
       .toFile(path.join(out, 'scene', `${name}.webp`));
   }
+  // Pictures shown when a link is shared (LINE and Facebook), 1200x630 jpg
+  fs.mkdirSync(path.join(out, 'share'), { recursive: true });
+  const share = {
+    'home': 'og-image.webp',
+    'rracks-solarhub-event': 'Blog/solar-house-1.jpg',
+    'solar-design-kasetsart-lvtopsun': 'Blog/lvtopsun-kasetsart.png',
+    'solar-user-training': ['Blog/training-solar.png', 190], // tall photos: where the crop starts, so the face stays in
+    'bess-hybrid-125kw-261kwh': ['Blog/bess-hybrid-ci.png', 145],
+    'on-grid-solar-system': 'Blog/0n-grid.webp',
+    'off-grid-solar-system': 'Blog/off-grid.webp',
+    'hybrid-solar-system': 'Blog/hrbrid.webp',
+  };
+  for (const [name, file] of Object.entries(share)) {
+    const [src, top] = [].concat(file);
+    let img = sharp(path.join(pub, src));
+    if (top) img = img.extract({ left: 0, top, width: 443, height: 233 });
+    await img.resize(1200, 630, { fit: 'cover' }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(out, 'share', `${name}.jpg`));
+  }
   fs.mkdirSync(path.join(out, 'services'), { recursive: true });
   const services = {
     residential: 'Solar Rooftop - Residential',

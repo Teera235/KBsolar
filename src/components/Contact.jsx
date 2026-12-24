@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Phone, MessageCircle, Youtube, MapPin, Send, CheckCircle, Loader2, Package } from 'lucide-react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import { track } from '../track';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 
@@ -100,6 +101,7 @@ const Contact = () => {
         EMAILJS_PUBLIC_KEY
       );
       
+      track('generate_lead', { method: 'form' });
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
