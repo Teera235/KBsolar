@@ -143,7 +143,7 @@ const Navbar = () => {
               className="h-10 sm:h-12 w-auto rounded-lg"
             />
             <div>
-              <span className={`font-heading font-bold text-lg sm:text-xl whitespace-nowrap text-kb-dark`}>
+              <span className="font-heading font-bold text-lg max-[359px]:text-[13px] sm:text-xl whitespace-nowrap text-kb-dark">
                 KB Solar Energy
               </span>
             </div>
@@ -185,9 +185,9 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t('ปิดเมนู', 'Close menu') : t('เปิดเมนู', 'Open menu')}
             aria-expanded={isOpen}
-            className={`p-2 rounded-lg text-kb-dark`}
+            className="p-2 rounded-lg text-kb-dark flex-shrink-0"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={24} className="flex-shrink-0" /> : <Menu size={24} className="flex-shrink-0" />}
           </button>
           </div>
         </div>
