@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Check, X, Battery, ArrowRight, Star } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FadeUp } from './AnimatedSection';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 
@@ -276,160 +275,101 @@ const Packages = () => {
     ...(plan.specs.backup ? [{ label: t('สำรองไฟได้', 'Backup time'), value: plan.specs.backup }] : []),
   ];
 
-  const cardBody = (plan) => (
-    <>
-      {/* Plan Header */}
-      <div className="p-6 pb-4">
-        <h4 className="text-xl font-bold text-white">{plan.name}</h4>
-        <p className="text-sm mt-1 text-gray-400">{plan.size} • {plan.phase}</p>
-        {plan.battery && (
-          <div className="inline-flex items-center gap-1 mt-3 px-2.5 py-1 rounded-full text-xs font-medium bg-kb-orange/15 text-orange-300 border border-kb-orange/20">
-            <Battery className="w-3 h-3" />
-            {t('แบตเตอรี่', 'Battery')} {plan.battery}
-          </div>
-        )}
-      </div>
-
-      {/* Price */}
-      <div className="px-6 py-4 border-y border-white/10 bg-white/[0.03]">
-        <p className="text-xs mb-1 text-gray-400">{t('เริ่มต้นที่', 'Starting at')}</p>
-        <div className="flex items-start gap-1 text-white leading-none">
-          <span className="text-xl font-semibold text-gray-300 mt-1">฿</span>
-          <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
+  // The popular plan is the navy one; the other two are white.
+  const card = (plan) => {
+    const dark = plan.popular;
+    const muted = dark ? 'text-white/65' : 'text-gray-600';
+    const line = dark ? 'border-white/15' : 'border-gray-200';
+    return (
+      <div className={`h-full flex flex-col rounded-2xl p-6 lg:p-8 ${dark ? 'on-dark bg-kb-dark text-white' : 'bg-kb-light text-kb-dark'}`}>
+        <div className="flex items-start justify-between gap-3 min-h-[2rem]">
+          <h4 className="text-2xl font-bold">{plan.name}</h4>
+          {plan.popular && <span className="bg-kb-orange text-kb-dark text-sm font-bold px-3 py-1 rounded-md whitespace-nowrap">{plan.popularLabel}</span>}
         </div>
-      </div>
+        <p className={`mt-1 ${muted}`}>
+          {plan.size}, {plan.phase}
+          {plan.battery && <span className="block">{t('แบตเตอรี่', 'Battery')} {plan.battery}</span>}
+        </p>
 
-      {/* Specs */}
-      <div className="px-6 py-4 space-y-2">
-        {specRows(plan).map((row) => (
-          <div key={row.label} className="flex justify-between gap-3">
-            <span className="text-sm text-gray-400">{row.label}</span>
-            <span className="text-sm font-semibold text-white text-right">{row.value}</span>
-          </div>
-        ))}
-      </div>
+        <p className={`mt-7 text-sm ${muted}`}>{t('เริ่มต้นที่', 'Starting at')}</p>
+        <p className="font-heading font-bold tracking-tight leading-none mt-2 text-[2.75rem] md:text-4xl lg:text-[3.25rem]">
+          {plan.price}
+          <span className="text-lg font-semibold ml-2">{t('บาท', 'THB')}</span>
+        </p>
 
-      {/* Features */}
-      <div className="px-6 py-4 border-t border-white/10 flex-1">
-        <ul className="space-y-2">
-          {plan.features.map((feature, fIdx) => (
-            <li key={fIdx} className="flex items-center gap-2">
-              {feature.included ? (
-                <Check className="w-4 h-4 flex-shrink-0 text-kb-orange" />
-              ) : (
-                <X className="w-4 h-4 flex-shrink-0 text-white/25" />
-              )}
-              <span className={`text-sm ${feature.included ? 'text-gray-200' : 'text-white/35'}`}>
-                {feature.name}
-              </span>
+        <button type="button" onClick={() => choosePlan(plan)} className={`${dark ? 'btn-kb' : 'btn-kb-ghost'} w-full mt-7`}>
+          {t('เลือกแพ็คเกจนี้', 'Choose this package')}
+        </button>
+
+        <dl className="mt-8">
+          {specRows(plan).map((row) => (
+            <div key={row.label} className={`flex justify-between gap-3 py-2.5 border-t ${line} text-[15px]`}>
+              <dt className={muted}>{row.label}</dt>
+              <dd className="font-semibold text-right">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className={`pt-5 border-t ${line} space-y-2.5`}>
+          {plan.features.map((feature) => (
+            <li key={feature.name} className={`flex items-start gap-2.5 text-[15px] ${feature.included ? '' : muted}`}>
+              {feature.included
+                ? <Check className={`w-4 h-4 mt-1 flex-shrink-0 ${dark ? 'text-kb-orange' : 'text-kb-orange-dark'}`} strokeWidth={3} />
+                : <X className="w-4 h-4 mt-1 flex-shrink-0 opacity-60" />}
+              <span className={feature.included ? '' : 'line-through'}>{feature.name}</span>
             </li>
           ))}
         </ul>
       </div>
-
-      {/* CTA Button */}
-      <div className="p-6 pt-2">
-        <button
-          type="button"
-          onClick={() => choosePlan(plan)}
-          className={`${plan.popular ? 'btn-kb' : 'btn-kb-ghost'} w-full`}
-        >
-          {t('เลือกแพ็คเกจนี้', 'Choose this package')}
-        </button>
-      </div>
-    </>
-  );
+    );
+  };
 
   return (
-    <section id="packages" className="section-dark on-dark py-20 lg:py-28 overflow-hidden">
+    <section id="packages" className="py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          dark
           title={t('เลือกแพ็คเกจ', 'Choose the package')}
           highlight={t('ที่เหมาะกับคุณ', 'that fits you')}
           subtitle={t('แพ็คเกจโซลาร์เซลล์ครบชุด พร้อมติดตั้งและรับประกัน', 'Complete solar packages, with installation and warranty included')}
         />
 
-        {/* Tabs */}
-        <FadeUp delay={0.1}>
-          <div className="flex justify-center mb-14">
-            <div role="tablist" className="inline-flex max-w-full bg-white/5 border border-white/10 rounded-full p-1.5 overflow-x-auto">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
-                    activeTab === tab.id
-                      ? 'bg-kb-orange text-white'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {tab.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </FadeUp>
+        <div role="tablist" className="flex gap-7 lg:gap-9 border-b border-gray-300 mb-8 lg:mb-10">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`py-3 -mb-px border-b-[3px] font-heading text-lg lg:text-xl font-semibold whitespace-nowrap transition-colors ${
+                activeTab === tab.id ? 'border-kb-orange text-kb-dark' : 'border-transparent text-gray-500 hover:text-kb-dark'
+              }`}
+            >
+              {tab.name}
+            </button>
+          ))}
+        </div>
 
-        {/* Cards */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch"
           >
-            {currentPackage.plans.map((plan, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className={`h-full ${plan.popular ? 'relative z-10' : ''}`}
-              >
-                {plan.popular ? (
-                  <div className="relative h-full lg:scale-105 transition-transform duration-300 hover:-translate-y-1.5">
-                    {/* Popular Badge */}
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1 whitespace-nowrap px-4 py-1.5 rounded-full bg-kb-orange text-white text-xs sm:text-sm font-bold">
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      {plan.popularLabel}
-                    </div>
-                    <div className="h-full p-[1.5px] rounded-[1.35rem] bg-kb-orange">
-                      <div className="h-full flex flex-col rounded-[1.25rem] bg-[#111827] overflow-hidden pt-3">
-                        {cardBody(plan)}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="card-kb-dark h-full flex flex-col overflow-hidden">
-                    {cardBody(plan)}
-                  </div>
-                )}
-              </motion.div>
-            ))}
+            {currentPackage.plans.map((plan) => <div key={plan.name} className="h-full">{card(plan)}</div>)}
           </motion.div>
         </AnimatePresence>
 
-        {/* Footer Note */}
-        <FadeUp delay={0.3}>
-          <div className="text-center mt-12">
-            <p className="text-sm text-gray-400 mb-4">
-              {t('* ราคาอาจเปลี่ยนแปลงตามสภาพหน้างานจริง', '* Prices may vary depending on actual site conditions')}
-            </p>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 text-orange-300 hover:text-amber-300 font-medium transition-colors"
-            >
-              {t('ต้องการแพ็คเกจพิเศษ? ติดต่อเรา', 'Need a custom package? Contact us')}
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </FadeUp>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-gray-600">{t('* ราคาอาจเปลี่ยนแปลงตามสภาพหน้างานจริง', '* Prices may vary depending on actual site conditions')}</p>
+          <a href="#contact" className="inline-flex items-center gap-2 text-kb-dark font-semibold underline underline-offset-4 decoration-kb-orange decoration-2 hover:text-kb-orange-dark">
+            {t('ต้องการแพ็คเกจพิเศษ? ติดต่อเรา', 'Need a custom package? Contact us')}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );

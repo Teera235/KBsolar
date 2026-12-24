@@ -1,40 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { useLang } from '../i18n';
 
 /**
- * Section heading used by every section, so they all read as one set:
- *   <SectionHeading title="บริการ" highlight="ครบวงจร" subtitle="..." />
- * `highlight` is drawn in the accent orange after `title` (pass `highlightFirst` to put it first);
- * a space goes between them in English, and in Thai only next to Latin text.
- * `dark` switches text colours for use on .section-dark. `align="left"` for side-by-side layouts.
+ * Section heading used by every section: large, left-aligned, one colour. The subtitle sits to its
+ * right on wide screens, or under it with `stacked`. `title` + `highlight` are one sentence in two
+ * parts: a space goes between them in English, and in Thai only next to Latin text.
  */
-export function SectionHeading({ title, highlight, highlightFirst = false, subtitle, dark = false, align = 'center', className = '' }) {
+export function SectionHeading({ title, highlight, subtitle, dark = false, stacked = false, className = '' }) {
   const { lang } = useLang();
-  // Thai runs words together, but still spaces before/after Latin text ("เลือก KB SOLAR")
-  const first = highlightFirst ? highlight : title;
-  const second = highlightFirst ? title : highlight;
-  const latinEdge = /[A-Za-z0-9]$/.test(String(first || '')) || /^[A-Za-z0-9]/.test(String(second || ''));
-  const gap = lang === 'en' || latinEdge ? ' ' : '';
-  const center = align === 'center';
-  const hl = highlight ? <span className="text-kb-accent">{highlight}</span> : null;
+  const latinEdge = /[A-Za-z0-9]$/.test(String(title || '')) || /^[A-Za-z0-9]/.test(String(highlight || ''));
+  const gap = title && highlight && (lang === 'en' || latinEdge) ? ' ' : '';
   return (
-    <motion.div
-      className={`${center ? 'text-center mx-auto' : ''} max-w-3xl mb-10 lg:mb-14 ${className}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.3] ${dark ? 'text-white' : 'text-kb-dark'}`}>
-        {highlightFirst && hl}{highlightFirst && title && hl ? gap : ''}{title}{!highlightFirst && title && hl ? gap : ''}{!highlightFirst && hl}
+    <div className={`mb-10 lg:mb-14 ${stacked ? '' : 'lg:flex lg:items-end lg:justify-between lg:gap-16'} ${className}`}>
+      <h2 className={`max-w-3xl text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold !leading-[1.25] ${dark ? 'text-white' : 'text-kb-dark'}`}>
+        {/* Two whole phrases with a break point between them, so Thai wraps there and not mid-word */}
+        {title && <span className="inline-block">{title}</span>}{gap}<wbr />{highlight && <span className="inline-block">{highlight}</span>}
       </h2>
       {subtitle && (
-        <p className={`mt-4 text-base sm:text-lg leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'} ${center ? 'mx-auto' : ''} max-w-2xl`}>
+        <p className={`mt-4 text-base sm:text-lg leading-relaxed max-w-md ${stacked ? '' : 'lg:mt-0 lg:pb-2 lg:w-[24rem] lg:flex-shrink-0'} ${dark ? 'text-white/70' : 'text-gray-600'}`}>
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
 

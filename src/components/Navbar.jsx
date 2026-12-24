@@ -131,7 +131,7 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      shouldShowWhiteBg ? 'bg-white shadow-lg' : 'bg-transparent'
+      shouldShowWhiteBg ? 'bg-white border-b border-gray-200' : 'bg-transparent'
     } ${
       visible ? 'translate-y-0' : '-translate-y-full'
     }`}>
@@ -144,7 +144,7 @@ const Navbar = () => {
               className="h-10 sm:h-12 w-auto rounded-lg"
             />
             <div>
-              <span className={`font-bold text-lg sm:text-xl whitespace-nowrap ${shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'}`}>
+              <span className={`font-heading font-bold text-lg sm:text-xl whitespace-nowrap ${shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'}`}>
                 KB Solar Energy
               </span>
             </div>
@@ -205,7 +205,7 @@ const Navbar = () => {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`block py-3 px-4 text-kb-dark hover:bg-kb-light rounded-lg font-medium transition-all duration-300 ${
                   activeSection === link.id && location.pathname === '/'
-                    ? 'bg-kb-orange text-white font-bold' 
+                    ? 'bg-kb-light font-bold'
                     : ''
                 }`}
               >

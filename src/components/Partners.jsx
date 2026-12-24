@@ -149,11 +149,7 @@ const Partners = () => {
 
   return (
     <>
-      <section className="py-16 lg:py-20 bg-gradient-to-b from-white via-gray-50 to-white relative overflow-hidden">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-
+      <section className="py-16 lg:py-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeading
             title={t('อุปกรณ์คุณภาพจาก', 'Quality Equipment from')}
@@ -161,26 +157,21 @@ const Partners = () => {
             subtitle={t('เราคัดสรรเฉพาะอุปกรณ์คุณภาพสูง มาตรฐานสากล รับประกันยาวนาน', 'We select only high-quality, internationally certified equipment with long warranties.')}
           />
 
-          {/* Partner Logos Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-            {partners.map((partner, idx) => (
-              <motion.button
+          <div className="grid grid-cols-2 lg:flex lg:items-center lg:justify-between gap-x-10 gap-y-10">
+            {partners.map((partner) => (
+              <button
                 type="button"
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                key={partner.name}
                 onClick={() => handleSelectPartner(partner)}
                 aria-label={partner.name}
-                className="card-kb group p-5 sm:p-6 flex items-center justify-center cursor-pointer"
+                className="group flex items-center justify-start"
               >
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="h-12 md:h-16 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500"
+                  className="h-12 lg:h-[4.5rem] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>

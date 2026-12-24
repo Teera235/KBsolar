@@ -1,10 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Zap, MapPin, Sun, X, Building2, Home, Factory, Hotel, Eye, ChevronDown, Globe } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, X, Building2, Home, Factory, Hotel, Eye, ChevronDown, Globe, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FadeUp } from './AnimatedSection';
-import ThailandMap, { placeName } from './ThailandMap';
+import ThailandMap, { MapTotals, placeName } from './ThailandMap';
 import { useLang } from '../i18n';
-import { SectionHeading, CountUp } from './ui';
+import { SectionHeading } from './ui';
 
 // Tiles shown before "View all": two full bento groups (big tile + 4 small, alternating sides)
 const PAGE_SIZE = 10;
@@ -12,7 +11,7 @@ const PAGE_SIZE = 10;
 const Projects = () => {
   const { t } = useLang();
   // Data fields are either a plain string (same in both languages) or a { th, en } object
-  const tx = (v) => (v && typeof v === 'object' ? t(v) : v);
+  const tx = (v) => String((v && typeof v === 'object' ? t(v) : v) ?? '').replace(/(\d) (Phase)/g, '$1\u00A0$2');
   const equipmentName = (name) =>
     ({ Battery: t('แบตเตอรี่', 'Battery'), 'Solar Panel': t('แผงโซลาร์เซลล์', 'Solar Panel') })[name] || name;
 
@@ -1085,24 +1084,23 @@ const Projects = () => {
   useEffect(() => {
     if (selectedProject || selectedProvince) {
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('popup-open');
       document.body.style.paddingRight = '0px'; // Prevent layout shift
     } else {
       document.body.style.overflow = 'unset';
+      document.body.classList.remove('popup-open');
       document.body.style.paddingRight = '0px';
     }
     
     return () => {
       document.body.style.overflow = 'unset';
+      document.body.classList.remove('popup-open');
       document.body.style.paddingRight = '0px';
     };
   }, [selectedProject, selectedProvince]);
 
   return (
-    <section id="projects" className="py-20 lg:py-28 bg-gradient-to-b from-white via-gray-50 to-white mobile-full-width bg-section-mobile relative overflow-hidden">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      </div>
-
+    <section id="projects" className="py-20 lg:py-28 bg-kb-light mobile-full-width bg-section-mobile relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix relative z-10">
         <SectionHeading
           title={t('ผลงานและ', 'Projects &')}
@@ -1110,30 +1108,27 @@ const Projects = () => {
           subtitle={
             <>
               {t('ผลงานติดตั้งจริงจากลูกค้าที่ไว้วางใจ พร้อมข้อมูลประสิทธิภาพระบบ', 'Real installations for customers who trusted us, with system performance data')}
-              <br />
-              <span className="text-kb-orange font-semibold">
-                <CountUp value={t('ติดตั้งแล้วกว่า 168 โปรเจกต์ทั่วไทยและต่างประเทศ', 'Over 168 projects across Thailand and abroad')} />
+              <span className="block mt-1 text-kb-dark font-semibold">
+                {t('ติดตั้งแล้วกว่า 168 โปรเจกต์ทั่วไทยและต่างประเทศ', 'Over 168 projects across Thailand and abroad')}
               </span>
             </>
           }
         />
 
         {/* Category filter */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 lg:mb-10">
+        <div className="flex overflow-x-auto scrollbar-hide gap-6 lg:gap-9 mb-8 lg:mb-10 border-b border-gray-300">
           {categories.map((cat) => {
-            const Icon = cat.icon;
             const active = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => { setActiveCategory(cat.id); setShowAllProjects(false); }}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold transition-all duration-300 ${
+                className={`flex-shrink-0 py-3 -mb-px border-b-[3px] text-base lg:text-lg font-semibold transition-colors ${
                   active
-                    ? 'bg-kb-orange text-white'
-                    : 'bg-white text-kb-gray border border-gray-200 hover:border-kb-orange hover:text-kb-orange-dark'
+                    ? 'border-kb-orange text-kb-dark'
+                    : 'border-transparent text-gray-500 hover:text-kb-dark'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
                 <span className="whitespace-nowrap">{t(cat.name)}</span>
               </button>
             );
@@ -1156,7 +1151,7 @@ const Projects = () => {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4, delay: (idx % 10) * 0.04 }}
                   onClick={() => openProject(project)}
-                  className={`group relative block w-full h-full text-left rounded-[1.25rem] overflow-hidden ring-1 ring-black/5 bg-gray-100 transition-shadow duration-500 hover:ring-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kb-orange ${
+                  className={`group relative block w-full h-full text-left rounded-2xl overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kb-orange ${
                     big ? `lg:col-span-2 lg:row-span-2 ${bigRight ? 'lg:col-start-3' : ''}` : ''
                   }`}
                 >
@@ -1168,27 +1163,16 @@ const Projects = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/95 via-kb-dark/25 to-transparent"></div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
-                    <h4 className={`font-bold text-white leading-snug line-clamp-2 mb-2.5 drop-shadow ${big ? 'text-lg lg:text-2xl' : 'text-sm lg:text-base'}`}>
+                  <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
+                    <h4 className={`font-bold text-white leading-snug line-clamp-2 mb-1.5 ${big ? 'text-xl lg:text-3xl' : 'text-base lg:text-lg'}`}>
                       {tx(project.title)}
                     </h4>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 bg-kb-orange text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-bold shadow-md">
-                        <Zap className="w-3 h-3" />
-                        {project.systemSize} kW
-                      </span>
-                      <span className="inline-flex items-center gap-1 bg-white/15 border border-white/20 text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-medium min-w-0">
-                        <MapPin className="w-3 h-3 flex-shrink-0" />
-                        <span className="truncate">{t(placeName(project.location))}</span>
-                      </span>
-                      {big && (
-                        <span className="hidden sm:inline-flex items-center bg-white/15 border border-white/20 text-white text-xs lg:text-[13px] px-2.5 py-1 rounded-full font-medium">
-                          {getCategoryName(project.category)}
-                        </span>
-                      )}
-                    </div>
+                    <p className={`text-white/80 ${big ? 'text-base lg:text-lg' : 'text-sm lg:text-[15px]'}`}>
+                      <span className="text-white font-semibold">{project.systemSize} kW</span>
+                      <span className="ml-3">{t(placeName(project.location))}</span>
+                    </p>
                   </div>
                 </motion.button>
               );
@@ -1217,21 +1201,17 @@ const Projects = () => {
           </div>
         )}
 
-        {/* Map */}
-        <FadeUp delay={0.1} className="mt-14 lg:mt-20 max-w-xl mx-auto">
-          <div className="bg-white rounded-[1.25rem] shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)] ring-1 ring-black/5 overflow-hidden">
-            <div className="bg-kb-orange px-4 lg:px-6 py-4 lg:py-5 relative overflow-hidden">
-              <div className="relative">
-                <h3 className="text-white font-bold text-base lg:text-xl flex items-center gap-2 mb-1">
-                  <MapPin className="w-5 h-5 lg:w-6 lg:h-6" />
-                  {t('พื้นที่ติดตั้งทั่วประเทศ', 'Installations nationwide')}
-                </h3>
-                <p className="text-white/90 text-xs lg:text-sm">{t('คลิกที่จังหวัดเพื่อดูโปรเจกต์ในพื้นที่', 'Click a province to see the projects there')}</p>
-              </div>
-            </div>
+        {/* Map: words and totals on the left, the country on the right */}
+        <div className="mt-20 lg:mt-28 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5">
+            <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.25]">{t('พื้นที่ติดตั้งทั่วประเทศ', 'Installations nationwide')}</h3>
+            <p className="mt-4 text-gray-600 text-lg">{t('คลิกที่จังหวัดเพื่อดูโปรเจกต์ในพื้นที่', 'Click a province to see the projects there')}</p>
+            <MapTotals projects={projects} />
+          </div>
+          <div className="lg:col-span-7">
             <ThailandMap projects={projects} onProvinceClick={handleLocationClick} />
           </div>
-        </FadeUp>
+        </div>
 
         {/* Province Modal */}
         <AnimatePresence>
@@ -1298,7 +1278,7 @@ const Projects = () => {
                                   alt={tx(project.title)}
                                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                 />
-                                <div className="absolute top-1 left-1 bg-kb-orange text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
+                                <div className="absolute top-1 left-1 bg-kb-orange text-kb-dark text-[10px] px-1.5 py-0.5 rounded font-bold">
                                   #{idx + 1}
                                 </div>
                               </div>
@@ -1318,7 +1298,7 @@ const Projects = () => {
 
                                 {/* Stats */}
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="bg-kb-orange text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
+                                  <span className="bg-kb-orange text-kb-dark text-[10px] px-1.5 py-0.5 rounded font-bold">
                                     {project.systemSize} kWp
                                   </span>
                                   <span className="text-[10px] text-green-600 font-medium">
@@ -1595,15 +1575,14 @@ const Projects = () => {
                 <div className="lg:w-1/2 flex flex-col max-h-[90vh] overflow-y-auto">
                   <div className="flex items-start justify-between p-6 pb-0 flex-shrink-0 mobile-project-header sticky top-0 bg-white z-10">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 bg-kb-orange text-white px-3 py-1.5 rounded-full text-sm font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-gray-600">
                         <MapPin className="w-3.5 h-3.5" />
                         {t(placeName(selectedProject.location))}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <p className="text-xs text-kb-gray uppercase tracking-wide">{t('โปรเจกต์', 'Project')}</p>
-                        <p className="text-2xl font-bold text-kb-orange">#{selectedProject.id}</p>
+                        <p className="text-sm text-gray-600">{t('โปรเจกต์ที่', 'Project')} {selectedProject.id}</p>
                       </div>
                       {/* Desktop Close Button - Hidden on Mobile */}
                       <button
@@ -1619,45 +1598,27 @@ const Projects = () => {
                     <h3 className="text-2xl lg:text-3xl font-bold text-kb-dark mb-3">{tx(selectedProject.title)}</h3>
                     <p className="text-kb-gray leading-relaxed mb-6">{t(selectedProject.description)}</p>
 
-                    <div className="grid grid-cols-2 gap-3 mb-6">
-                      <div className="bg-orange-50 rounded-2xl p-4 border border-orange-100">
-                        <div className="flex items-center gap-2 text-kb-orange mb-1">
-                          <Sun className="w-4 h-4" />
-                          <span className="text-xs font-semibold uppercase tracking-wide">{t('ขนาดระบบ', 'SYSTEM SIZE')}</span>
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 mb-8">
+                      {[
+                        { label: t('ขนาดระบบ', 'System size'), value: selectedProject.systemSize, unit: 'kWp' },
+                        { label: t('พลังงานต่อปี', 'Annual energy'), value: selectedProject.annualEnergy, unit: t('kWh/ปี', 'kWh/yr') },
+                        { label: t('ประหยัดต่อเดือน', 'Monthly saving'), value: selectedProject.costSaving.split(' - ')[0], unit: t('บาท', 'THB') },
+                        selectedProject.payback && { label: t('คืนทุน', 'Payback'), value: selectedProject.payback, unit: t('ปี', 'years') },
+                      ].filter(Boolean).map((item, i, all) => (
+                        <div key={item.label} className={`border-t-2 border-kb-orange pt-3 ${all.length === 3 && i === 2 ? 'col-span-2' : ''}`}>
+                          <dt className="text-gray-600 text-sm">{item.label}</dt>
+                          <dd className="font-heading font-bold text-kb-dark text-2xl sm:text-3xl lg:text-4xl leading-tight mt-1">{item.value} <span className="text-sm sm:text-base font-semibold text-gray-600">{item.unit}</span></dd>
                         </div>
-                        <p className="text-2xl font-bold text-kb-dark">{selectedProject.systemSize} <span className="text-sm font-normal text-kb-gray">kWp</span></p>
-                      </div>
-                      <div className="bg-orange-50 rounded-2xl p-4 border border-orange-100">
-                        <div className="flex items-center gap-2 text-kb-orange mb-1">
-                          <Zap className="w-4 h-4" />
-                          <span className="text-xs font-semibold uppercase tracking-wide">{t('พลังงานต่อปี', 'ANNUAL ENERGY')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-kb-dark">{selectedProject.annualEnergy} <span className="text-sm font-normal text-kb-gray">{t('kWh/ปี', 'kWh/yr')}</span></p>
-                      </div>
-                      <div className={`bg-green-50 rounded-2xl p-4 border border-green-100 ${selectedProject.payback ? '' : 'col-span-2'}`}>
-                        <div className="flex items-center gap-2 text-green-600 mb-1">
-                          <span className="text-sm font-bold">฿</span>
-                          <span className="text-xs font-semibold uppercase tracking-wide">{t('ประหยัดต่อเดือน', 'MONTHLY SAVING')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-kb-dark">{selectedProject.costSaving.split(' - ')[0]} <span className="text-sm font-normal text-kb-gray">{t('บาท/เดือน', 'THB/month')}</span></p>
-                      </div>
-                      {selectedProject.payback && (
-                      <div className="bg-blue-50 rounded-2xl p-4 border border-blue-100">
-                        <div className="flex items-center gap-2 text-blue-600 mb-1">
-                          <span className="text-xs font-semibold uppercase tracking-wide">{t('คืนทุน', 'PAYBACK')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-kb-dark">{selectedProject.payback} <span className="text-sm font-normal text-kb-gray">{t('ปี', 'years')}</span></p>
-                      </div>
-                      )}
-                    </div>
+                      ))}
+                    </dl>
 
                     <div className="mb-6">
                       <h4 className="font-bold text-kb-dark mb-3">{t('อุปกรณ์ที่ติดตั้ง', 'Installed equipment')}</h4>
-                      <div className="space-y-2">
+                      <div>
                         {selectedProject.equipment.map((item, idx) => (
-                          <div key={idx} className="flex items-start gap-3 bg-gray-50 rounded-xl p-3">
-                            <span className="text-kb-orange font-semibold text-sm min-w-[80px]">{equipmentName(item.name)}</span>
-                            <span className="text-kb-gray text-sm">{tx(item.detail)}</span>
+                          <div key={idx} className="flex items-start justify-between gap-6 border-t border-gray-200 py-2.5 text-[15px]">
+                            <span className="text-gray-600 flex-shrink-0">{equipmentName(item.name)}</span>
+                            <span className="text-kb-dark font-medium text-right">{tx(item.detail)}</span>
                           </div>
                         ))}
                       </div>
@@ -1665,13 +1626,11 @@ const Projects = () => {
 
                     <div className="pb-4">
                       <h4 className="font-bold text-kb-dark mb-3">{t('การรับประกัน', 'Warranty')}</h4>
-                      <div className="flex flex-wrap gap-2">
+                      <ul className="space-y-1.5 text-[15px] text-kb-dark">
                         {selectedProject.warranty.map((item, idx) => (
-                          <span key={idx} className="bg-green-100 text-green-700 text-xs px-3 py-1.5 rounded-full font-medium">
-                            {t(item)}
-                          </span>
+                          <li key={idx} className="flex items-start gap-2.5"><Check className="w-4 h-4 mt-1 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />{t(item)}</li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   </div>
                 </div>

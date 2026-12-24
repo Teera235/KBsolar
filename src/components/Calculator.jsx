@@ -219,7 +219,7 @@ const Calculator = () => {
   };
 
   return (
-    <section id="calculator" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden no-transform" style={{ transform: 'none !important', writingMode: 'horizontal-tb', direction: 'ltr' }}>
+    <section id="calculator" className="py-20 lg:py-28 bg-kb-light relative overflow-hidden no-transform" style={{ transform: 'none !important', writingMode: 'horizontal-tb', direction: 'ltr' }}>
       {/* Background Decoration */}
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -229,15 +229,11 @@ const Calculator = () => {
           subtitle={t('กรอกข้อมูลการใช้ไฟฟ้าของคุณ เพื่อวิเคราะห์ระบบที่เหมาะสมและความคุ้มทุน', 'Enter your electricity usage to find the right system size and see how quickly it pays for itself')}
         />
 
-        <div className="grid lg:grid-cols-5 gap-8 items-start">
+        <div className="grid lg:grid-cols-5 gap-8 items-stretch">
           {/* Form - 2 columns */}
           <div className="lg:col-span-2">
             <motion.div 
-              className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 sticky top-4 h-fit"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-white rounded-2xl p-6 lg:p-8 h-fit"
             >
               <div className="space-y-5">
                 {/* Monthly Bill Input */}
@@ -405,28 +401,11 @@ const Calculator = () => {
                 </div>
 
                 {/* Notes */}
-                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl p-4">
-                  <div className="flex items-start gap-2">
-                    <Info className="w-5 h-5 text-kb-orange flex-shrink-0 mt-0.5" />
-                    <div className="text-sm text-gray-700 space-y-2">
-                      <p className="font-semibold text-kb-orange">💡 {t('เคล็ดลับการใช้งาน', 'Tips')}</p>
-                      <div className="space-y-1">
-                        <p className="flex items-start gap-2">
-                          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-kb-orange text-white text-xs font-bold flex-shrink-0">1</span>
-                          <span>{t('ค่าไฟฟ้าต่ำกว่า 500 บาท อาจไม่คุ้มค่าติดตั้ง', 'Bills under 500 THB may not be worth installing for')}</span>
-                        </p>
-                        <p className="flex items-start gap-2">
-                          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-kb-orange text-white text-xs font-bold flex-shrink-0">2</span>
-                          <span>{t('ผลการคำนวณเป็นการประมาณเบื้องต้น', 'Results are preliminary estimates')}</span>
-                        </p>
-                        <p className="flex items-start gap-2">
-                          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-kb-orange text-white text-xs font-bold flex-shrink-0">3</span>
-                          <span>{t('ติดต่อเราเพื่อรับคำปรึกษาฟรีจากทีมวิศวกร', 'Contact us for a free consultation with our engineers')}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <ul className="border-t border-gray-200 pt-4 space-y-1.5 text-sm text-gray-600 leading-relaxed">
+                  <li>{t('ค่าไฟฟ้าต่ำกว่า 500 บาท อาจไม่คุ้มค่าติดตั้ง', 'Bills under 500 THB may not be worth installing for')}</li>
+                  <li>{t('ผลการคำนวณเป็นการประมาณเบื้องต้น', 'Results are preliminary estimates')}</li>
+                  <li>{t('ติดต่อเราเพื่อรับคำปรึกษาฟรีจากทีมวิศวกร', 'Contact us for a free consultation with our engineers')}</li>
+                </ul>
 
                 {/* Calculate Button */}
                 <button 
@@ -499,30 +478,14 @@ const Calculator = () => {
                 <p className="text-sm text-gray-500">{calculationProgress}% {t('เสร็จแล้ว', 'complete')}</p>
               </motion.div>
             ) : !results ? (
-              <motion.div 
-                className="bg-white/50 rounded-2xl p-12 text-center flex flex-col items-center justify-center"
-                style={{ minHeight: '600px' }}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <motion.div 
-                  className="w-24 h-24 bg-kb-orange/10 rounded-full flex items-center justify-center mb-6"
-                  animate={{ 
-                    scale: [1, 1.1, 1],
-                    rotate: [0, 5, -5, 0]
-                  }}
-                  transition={{ 
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <Sun className="w-12 h-12 text-kb-orange" />
-                </motion.div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{t('พร้อมคำนวณ', 'Ready to calculate')}</h3>
-                <p className="text-gray-600">{t('กรอกข้อมูลด้านซ้ายแล้วกดคำนวณ', 'Fill in the form and press Calculate')}</p>
-              </motion.div>
+              <div className="relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-end bg-kb-dark">
+                <img src="/media/scene/garage.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/10 to-transparent" />
+                <div className="relative p-6 lg:p-10">
+                  <h3 className="text-3xl lg:text-4xl font-bold text-white !leading-[1.3]">{t('พร้อมคำนวณ', 'Ready to calculate')}</h3>
+                  <p className="mt-2 text-white/80 text-lg">{t('กรอกข้อมูลแล้วกดคำนวณ', 'Fill in the form and press Calculate')}</p>
+                </div>
+              </div>
             ) : (
               <motion.div 
                 className="space-y-6"
@@ -532,7 +495,7 @@ const Calculator = () => {
               >
                 {/* Success Header */}
                 <motion.div 
-                  className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 text-white mb-6"
+                  className="bg-kb-dark rounded-2xl p-6 text-white mb-6"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -560,7 +523,7 @@ const Calculator = () => {
                     { id: 'projection', label: t('25 ปี', '25 years') },
                   ].map((tab) => (
                     <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                      className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-kb-orange text-white' : 'text-gray-600 hover:bg-gray-50'}`}>
+                      className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-kb-dark text-white' : 'text-gray-600 hover:bg-gray-50'}`}>
                       {tab.label}
                     </button>
                   ))}
@@ -570,7 +533,7 @@ const Calculator = () => {
                 {activeTab === 'summary' && (
                   <div className="grid md:grid-cols-2 gap-4">
                     {/* System */}
-                    <div className="bg-white rounded-2xl p-5 shadow-sm">
+                    <div className="bg-white rounded-2xl p-5">
                       <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Target className="w-5 h-5 text-kb-orange" />{t('ระบบที่แนะนำ', 'Recommended system')}</h4>
                       <div className="grid grid-cols-2 gap-3">
                         <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('ขนาดระบบ', 'System size')}</p><p className="text-xl font-bold text-kb-accent">{results.system.size} kW</p></div>
@@ -581,18 +544,18 @@ const Calculator = () => {
                     </div>
 
                     {/* Savings */}
-                    <div className="bg-kb-orange rounded-2xl p-5 text-white shadow-lg">
+                    <div className="bg-kb-orange rounded-2xl p-5 text-kb-dark">
                       <h4 className="font-bold mb-3 flex items-center gap-2"><TrendingUp className="w-5 h-5" />{t('ผลประหยัด', 'Savings')}</h4>
                       <div className="grid grid-cols-2 gap-3">
-                        <div><p className="text-white/70 text-xs">{t('ประหยัด/เดือน', 'Savings/month')}</p><p className="text-xl font-bold">฿{results.savings.monthly.toLocaleString()}</p></div>
-                        <div><p className="text-white/70 text-xs">{t('ประหยัด/ปี', 'Savings/year')}</p><p className="text-xl font-bold">฿{results.savings.annual.toLocaleString()}</p></div>
-                        <div><p className="text-white/70 text-xs">{t('ลดค่าไฟได้', 'Bill reduction')}</p><p className="text-xl font-bold">{results.savings.billReduction}%</p></div>
-                        <div><p className="text-white/70 text-xs">{t('คืนทุน', 'Payback')}</p><p className="text-xl font-bold">{results.financial.paybackYears} {t('ปี', 'years')}</p></div>
+                        <div><p className="text-kb-dark/80 text-sm">{t('ประหยัด/เดือน', 'Savings/month')}</p><p className="text-2xl font-bold">฿{results.savings.monthly.toLocaleString()}</p></div>
+                        <div><p className="text-kb-dark/80 text-sm">{t('ประหยัด/ปี', 'Savings/year')}</p><p className="text-2xl font-bold">฿{results.savings.annual.toLocaleString()}</p></div>
+                        <div><p className="text-kb-dark/80 text-sm">{t('ลดค่าไฟได้', 'Bill reduction')}</p><p className="text-xl font-bold">{results.savings.billReduction}%</p></div>
+                        <div><p className="text-kb-dark/80 text-sm">{t('คืนทุน', 'Payback')}</p><p className="text-xl font-bold">{results.financial.paybackYears} {t('ปี', 'years')}</p></div>
                       </div>
                     </div>
 
                     {/* Investment */}
-                    <div className="bg-white rounded-2xl p-5 shadow-sm">
+                    <div className="bg-white rounded-2xl p-5">
                       <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><DollarSign className="w-5 h-5 text-kb-orange" />{t('การลงทุน', 'Investment')}</h4>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center py-2 border-b border-gray-100">
@@ -607,7 +570,7 @@ const Calculator = () => {
                     </div>
 
                     {/* 25 Year */}
-                    <div className="bg-white rounded-2xl p-5 shadow-sm">
+                    <div className="bg-white rounded-2xl p-5">
                       <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><BarChart3 className="w-5 h-5 text-kb-orange" />{t('สรุป 25 ปี', '25-year summary')}</h4>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center py-2 border-b border-gray-100">
@@ -626,7 +589,7 @@ const Calculator = () => {
                     </div>
 
                     {/* Environmental */}
-                    <div className="md:col-span-2 bg-green-50 rounded-2xl p-5 shadow-sm">
+                    <div className="md:col-span-2 bg-green-50 rounded-2xl p-5">
                       <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2"><Leaf className="w-5 h-5" />{t('ผลกระทบสิ่งแวดล้อม (ต่อปี)', 'Environmental impact (per year)')}</h4>
                       <div className="grid grid-cols-2 gap-4">
                         <div><p className="text-green-600 text-sm">{t('ลด CO₂', 'CO₂ reduction')}</p><p className="text-xl font-bold text-green-800">{results.environmental.co2Reduction.toLocaleString()} kg</p></div>
@@ -639,7 +602,7 @@ const Calculator = () => {
                 {activeTab === 'charts' && (
                   <div className="space-y-6">
                     {/* Monthly Production vs Consumption */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
                         <Zap className="w-5 h-5 text-kb-orange" />
                         {t('การผลิตไฟฟ้า vs การใช้ไฟฟ้า (รายเดือน)', 'Generation vs. consumption (monthly)')}
@@ -660,7 +623,7 @@ const Calculator = () => {
                     </div>
 
                     {/* Cost Breakdown Pie Chart */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
                         <DollarSign className="w-5 h-5 text-kb-orange" />
                         {t('สัดส่วนต้นทุนระบบ', 'System cost breakdown')}
@@ -692,7 +655,7 @@ const Calculator = () => {
                 {activeTab === 'projection' && (
                   <div className="space-y-6">
                     {/* 25 Year Cash Flow */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
                         <TrendingUp className="w-5 h-5 text-kb-orange" />
                         {t('กระแสเงินสดสะสม 25 ปี', 'Cumulative cash flow over 25 years')}
@@ -731,7 +694,7 @@ const Calculator = () => {
                     </div>
 
                     {/* Yearly Savings Table */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm">
+                    <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4">{t('รายละเอียดรายปี (10 ปีแรก)', 'Year-by-year details (first 10 years)')}</h4>
                       <div className="overflow-x-auto">
                         <table className="w-full text-sm">

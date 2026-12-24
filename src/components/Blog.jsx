@@ -116,20 +116,10 @@ const Blog = () => {
   ];
 
   return (
-    <section id="blog" className="py-20 lg:py-28 bg-gray-50 overflow-hidden">
+    <section id="blog" className="py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="mb-10 lg:mb-14 flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            align="left"
-            className="!mb-0 lg:!mb-0"
-            title={t('', 'Featured')}
-            highlight={t('ข่าวเด่น', 'News')}
-          />
-          <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-orange-100 shadow-sm">
-            <span className="text-gray-600 text-sm font-semibold">{t('เผยแพร่ล่าสุด', 'Recently Published')}</span>
-          </div>
-        </div>
+        <SectionHeading title={t('ข่าวเด่น', 'Featured')} highlight={t('', 'News')} />
 
         {/* Featured Layout: 1 Large + 1 Medium + 2 Small */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mb-8">
@@ -137,11 +127,7 @@ const Blog = () => {
           {/* Left - Main Large Feature (5 columns) */}
           <div className="md:col-span-2 lg:col-span-5">
             <motion.div
-              className="group relative overflow-hidden cursor-pointer bg-black h-full rounded-[1.25rem] ring-1 ring-black/5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 motion-reduce:hover:translate-y-0"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              className="group relative overflow-hidden cursor-pointer bg-black h-full rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             >
               <div className="card-kb-img relative h-[300px] sm:h-[350px] md:h-[400px] lg:h-full">
                 <img 
@@ -149,14 +135,14 @@ const Blog = () => {
                   alt={t(blogPosts[0].title)}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
+                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
                 
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(blogPosts[0].badge)}
                 </span>
 
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                  <p className="text-orange-300 text-xs font-bold uppercase tracking-wider mb-2">
+                  <p className="text-white/75 text-sm mb-2">
                     {t(blogPosts[0].readTime)}
                   </p>
                   <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-2 group-hover:text-orange-300 transition-colors line-clamp-2">
@@ -173,11 +159,7 @@ const Blog = () => {
           {/* Middle - Medium Feature (4 columns) */}
           <div className="md:col-span-2 lg:col-span-4">
             <motion.div
-              className="group relative overflow-hidden cursor-pointer bg-black h-full rounded-[1.25rem] ring-1 ring-black/5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 motion-reduce:hover:translate-y-0"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              className="group relative overflow-hidden cursor-pointer bg-black h-full rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             >
               <div className="card-kb-img relative h-[300px] sm:h-[350px] md:h-[400px] lg:h-full">
                 <img 
@@ -185,14 +167,14 @@ const Blog = () => {
                   alt={t(blogPosts[1].title)}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
+                <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
                 
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(blogPosts[1].badge)}
                 </span>
 
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                  <p className="text-orange-300 text-xs font-bold uppercase tracking-wider mb-2">
+                  <p className="text-white/75 text-sm mb-2">
                     {t(blogPosts[1].readTime)}
                   </p>
                   <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-orange-300 transition-colors line-clamp-2">
@@ -208,11 +190,7 @@ const Blog = () => {
             {blogPosts.slice(2, 4).map((post, index) => (
               <motion.div
                 key={post.id}
-                className="group relative overflow-hidden cursor-pointer bg-black rounded-[1.25rem] ring-1 ring-black/5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 motion-reduce:hover:translate-y-0"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: (index + 2) * 0.1 }}
+                className="group relative overflow-hidden cursor-pointer bg-black rounded-2xl transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
               >
                 <div className="card-kb-img relative h-[180px] sm:h-[190px]">
                   <img 
@@ -220,14 +198,14 @@ const Blog = () => {
                     alt={t(post.title)}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark via-kb-dark/50 to-transparent" />
                   
-                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kb-orange/90 text-white text-xs font-semibold">
+                  <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white text-kb-dark px-2.5 py-1 rounded-md text-xs font-semibold">
                   {t(post.badge)}
                 </span>
 
                   <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
-                    <p className="text-orange-300 text-xs font-bold uppercase tracking-wider mb-1">
+                    <p className="text-white/75 text-sm mb-1">
                       {t(post.readTime)}
                     </p>
                     <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-orange-300 transition-colors line-clamp-2">
@@ -241,23 +219,19 @@ const Blog = () => {
         </div>
 
         {/* Bottom 3 Blog Cards - Simple Style */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-12">
           {blogPosts.slice(4, 7).map((post, index) => {
             return (
               <motion.div
                 key={post.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group h-full"
               >
                 <a
                   href={`/blog/${post.slug}`}
-                  className="card-kb overflow-hidden cursor-pointer h-full flex flex-col"
+                  className="h-full flex flex-col"
                 >
                   {/* Image Section */}
-                  <div className="card-kb-img relative h-48 flex-shrink-0">
+                  <div className="card-kb-img rounded-2xl relative h-56 flex-shrink-0">
                     <img 
                       src={post.image} 
                       alt={t(post.title)}
@@ -266,19 +240,19 @@ const Blog = () => {
                   </div>
 
                   {/* Content Section */}
-                  <div className="p-5 flex-1 flex flex-col">
+                  <div className="pt-5 flex-1 flex flex-col">
                     {/* Title */}
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-kb-orange transition-colors">
+                    <h3 className="text-xl font-bold text-kb-dark mb-2 line-clamp-2 group-hover:text-kb-orange transition-colors">
                       {t(post.title)}
                     </h3>
                     
                     {/* Description */}
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-3 flex-1">
+                    <p className="text-gray-600 text-[15px] leading-relaxed mb-4 line-clamp-3 flex-1">
                       {t(post.description)}
                     </p>
                     
                     {/* Read More Link */}
-                    <div className="flex items-center gap-2 text-kb-orange font-semibold text-sm mt-auto">
+                    <div className="flex items-center gap-2 text-kb-orange-dark font-semibold mt-auto">
                       <span>{t('อ่านเพิ่มเติม', 'Read More')}</span>
                       <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />

@@ -2,7 +2,7 @@ import React from 'react';
 
 const FloatingContact = () => {
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+    <div className="floating-btn fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       {/* LINE Button */}
       <a
         href="https://line.me/R/ti/p/@kbsolar"

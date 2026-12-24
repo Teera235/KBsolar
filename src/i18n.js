@@ -28,7 +28,7 @@ export function LangProvider({ children }) {
   }, [lang]);
 
   const t = (th, en) =>
-    th && typeof th === 'object' ? th[lang] ?? th.th : lang === 'en' ? en : th;
+    th && typeof th === 'object' && !React.isValidElement(th) ? th[lang] ?? th.th : lang === 'en' ? en : th;
 
   return React.createElement(LangContext.Provider, { value: { lang, setLang, t } }, children);
 }

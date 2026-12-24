@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FadeUp, StaggerContainer, StaggerItem } from './AnimatedSection';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 
@@ -45,81 +44,54 @@ const FAQ = () => {
   ];
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-gray-50 mobile-full-width bg-section-mobile">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix">
-        <SectionHeading
-          title={t('คำถาม', 'Frequently Asked')}
-          highlight={t('ที่พบบ่อย', 'Questions')}
-          subtitle={t('รวมคำตอบสำหรับข้อสงสัยเกี่ยวกับการติดตั้งโซลาร์เซลล์', 'Answers to common questions about solar installation')}
-        />
+    <section id="faq" className="py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading
+              stacked
+              className="!mb-8"
+              title={t('คำถาม', 'Frequently Asked')}
+              highlight={t('ที่พบบ่อย', 'Questions')}
+              subtitle={t('รวมคำตอบสำหรับข้อสงสัยเกี่ยวกับการติดตั้งโซลาร์เซลล์', 'Answers to common questions about solar installation')}
+            />
+            <p className="text-kb-dark font-semibold mb-4">{t('ยังมีคำถามอื่นอีกไหม?', 'Have another question?')}</p>
+            <a href="#contact" className="btn-kb-ghost">{t('ติดต่อสอบถามเพิ่มเติม', 'Contact us')}</a>
+          </div>
+        </div>
 
-        {/* FAQ List */}
-        <StaggerContainer className="space-y-3" staggerDelay={0.08}>
+        <div className="lg:col-span-8 border-t border-gray-300">
           {faqs.map((faq, idx) => {
             const open = openIndex === idx;
             return (
-              <StaggerItem key={idx}>
-                <div
-                  className={`relative bg-white rounded-[1.25rem] overflow-hidden border transition-[border-color,box-shadow] duration-300 ${
-                    open
-                      ? 'border-kb-orange/40'
-                      : 'border-gray-900/[.06] shadow-[0_1px_2px_rgba(17,24,39,.04),0_8px_24px_-12px_rgba(17,24,39,.12)] hover:border-kb-orange/25'
-                  }`}
-                >
-                  {/* Orange left accent when open */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-0 top-0 bottom-0 w-1 bg-kb-orange transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
-                  />
+              <div key={idx} className="border-b border-gray-300">
+                <h3>
                   <button
                     onClick={() => setOpenIndex(open ? -1 : idx)}
                     aria-expanded={open}
-                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 text-left"
+                    className="group w-full py-5 lg:py-6 flex items-center justify-between gap-6 text-left"
                   >
-                    <span className={`font-semibold pr-1 sm:pr-3 text-sm sm:text-base leading-snug transition-colors ${open ? 'text-kb-orange-dark' : 'text-gray-900'}`}>{faq.question}</span>
-                    <span
-                      className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        open ? 'bg-kb-orange text-white rotate-180' : 'bg-gray-100 text-gray-500'
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </span>
+                    <span className="font-heading font-semibold text-lg lg:text-xl leading-snug text-kb-dark group-hover:text-kb-orange-dark transition-colors">{faq.question}</span>
+                    <Plus className={`w-6 h-6 flex-shrink-0 text-kb-orange-dark transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 sm:px-6 pb-5">
-                          <p className="text-gray-600 leading-relaxed whitespace-pre-line text-sm sm:text-base break-words">{faq.answer}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </StaggerItem>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-7 pr-4 lg:pr-12 text-gray-600 leading-relaxed whitespace-pre-line text-base lg:text-lg break-words">{faq.answer}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
-        </StaggerContainer>
-
-        {/* CTA */}
-        <FadeUp delay={0.3}>
-          <div className="mt-12 text-center">
-            <div className="inline-flex items-center gap-2 text-gray-600 mb-4">
-              <HelpCircle className="w-5 h-5 text-kb-orange" />
-              <span>{t('ยังมีคำถามอื่นอีกไหม?', 'Have another question?')}</span>
-            </div>
-            <div>
-              <a href="#contact" className="btn-kb">
-                {t('ติดต่อสอบถามเพิ่มเติม', 'Contact us')}
-              </a>
-            </div>
-          </div>
-        </FadeUp>
+        </div>
       </div>
     </section>
   );
