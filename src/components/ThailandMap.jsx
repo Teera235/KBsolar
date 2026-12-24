@@ -1,316 +1,247 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { CountUp } from './ui';
-
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import { useInView } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
+import { photo } from '../photo';
+import { placeName, provinceIdMap, shapeName } from '../data/places';
+import { projects, provincePage, sizeRange, useProjectText } from '../data/projects';
 
-// Provinces we have worked in, by SVG id. Project `location` fields use the Thai name as the key.
-const provinces = {
-  TH13: { th: 'ปทุมธานี', en: 'Pathum Thani' },
-  TH12: { th: 'นนทบุรี', en: 'Nonthaburi' },
-  TH41: { th: 'อุดรธานี', en: 'Udon Thani' },
-  TH11: { th: 'สมุทรปราการ', en: 'Samut Prakan' },
-  TH30: { th: 'นครราชสีมา', en: 'Nakhon Ratchasima' },
-  TH20: { th: 'ชลบุรี', en: 'Chonburi' },
-  TH10: { th: 'กรุงเทพมหานคร', en: 'Bangkok' },
-  TH73: { th: 'นครปฐม', en: 'Nakhon Pathom' },
-  TH40: { th: 'ขอนแก่น', en: 'Khon Kaen' },
-  TH16: { th: 'ลพบุรี', en: 'Lopburi' },
-  TH44: { th: 'มหาสารคาม', en: 'Maha Sarakham' },
-  TH17: { th: 'สิงห์บุรี', en: 'Sing Buri' },
-  TH70: { th: 'ราชบุรี', en: 'Ratchaburi' },
-  TH92: { th: 'ตรัง', en: 'Trang' },
-  TH48: { th: 'นครพนม', en: 'Nakhon Phanom' },
-  TH14: { th: 'พระนครศรีอยุธยา', en: 'Ayutthaya' },
-  TH24: { th: 'ฉะเชิงเทรา', en: 'Chachoengsao' },
-  TH74: { th: 'สมุทรสาคร', en: 'Samut Sakhon' },
-  TH53: { th: 'อุตรดิตถ์', en: 'Uttaradit' },
-  TH50: { th: 'เชียงใหม่', en: 'Chiang Mai' },
-  TH71: { th: 'กาญจนบุรี', en: 'Kanchanaburi' },
-  TH34: { th: 'อุบลราชธานี', en: 'Ubon Ratchathani' },
-  TH37: { th: 'อำนาจเจริญ', en: 'Amnat Charoen' },
-};
+// Jobs per place, most first. Places without a shape on the map (Laos) are only in the list.
+const places = Object.entries(projects.reduce((all, p) => {
+  (all[p.location] = all[p.location] || []).push(p);
+  return all;
+}, {})).map(([name, jobs]) => ({ name, jobs, id: provinceIdMap[name] })).sort((a, b) => b.jobs.length - a.jobs.length);
+const byId = Object.fromEntries(places.filter((p) => p.id).map((p) => [p.id, p]));
+const provinceCount = Object.keys(byId).length;
 
-// Thai name -> SVG id
-const provinceIdMap = Object.fromEntries(Object.entries(provinces).map(([id, n]) => [n.th, id]));
+const HOME = 'นครราชสีมา';
+const SELECTED = '#C2410C';
+const steps = [
+  { from: 6, fill: '#F97316', th: '6 งานขึ้นไป', en: '6 or more' },
+  { from: 2, fill: '#FDBA74', th: '2-5 งาน', en: '2-5 jobs' },
+  { from: 1, fill: '#FED7AA', th: '1 งาน', en: '1 job' },
+];
+const fillFor = (count) => steps.find((s) => count >= s.from)?.fill || '#E2E8F0';
 
-// Thai location key -> { th, en } display name (also covers locations outside Thailand)
-const placeNames = {
-  ...Object.fromEntries(Object.values(provinces).map((n) => [n.th, n])),
-  'ประเทศลาว': { th: 'ประเทศลาว', en: 'Laos' },
-};
-export const placeName = (location) => placeNames[location] || { th: location, en: location };
+// Bangkok and its neighbours are too small to tap, so they are drawn again, enlarged, in the empty sea on the right.
+const LENS = { x: 398, y: 424, w: 123, h: 82 };
+const INSET = { x: 505, y: 640, w: 345, h: 230 };
+const inLens = ([x, y]) => x > LENS.x && x < LENS.x + LENS.w && y > LENS.y && y < LENS.y + LENS.h;
 
-// SVG English names that read oddly on their own
-const englishFixes = { 'Bangkok Metropolis': 'Bangkok', Phatthaya: 'Pattaya', Phangnga: 'Phang Nga' };
-
-// English to Thai province names
-const englishToThaiMap = {
-  'Surin': 'สุรินทร์',
-  'Si Sa Ket': 'ศรีสะเกษ',
-  'Ubon Ratchathani': 'อุบลราชธานี',
-  'Sa Kaeo': 'สระแก้ว',
-  'Buri Ram': 'บุรีรัมย์',
-  'Trat': 'ตราด',
-  'Chanthaburi': 'จันทบุรี',
-  'Satun': 'สตูล',
-  'Songkhla': 'สงขลา',
-  'Yala': 'ยะลา',
-  'Narathiwat': 'นราธิวาส',
-  'Chiang Rai': 'เชียงราย',
-  'Chiang Mai': 'เชียงใหม่',
-  'Mae Hong Son': 'แม่ฮ่องสอน',
-  'Tak': 'ตาก',
-  'Kanchanaburi': 'กาญจนบุรี',
-  'Prachuap Khiri Khan': 'ประจวบคีรีขันธ์',
-  'Phetchaburi': 'เพชรบุรี',
-  'Ratchaburi': 'ราชบุรี',
-  'Chumphon': 'ชุมพร',
-  'Ranong': 'ระนอง',
-  'Phayao': 'พะเยา',
-  'Nan': 'น่าน',
-  'Uttaradit': 'อุตรดิตถ์',
-  'Phitsanulok': 'พิษณุโลก',
-  'Loei': 'เลย',
-  'Bueng Kan': 'บึงกาฬ',
-  'Nong Khai': 'หนองคาย',
-  'Nakhon Phanom': 'นครพนม',
-  'Mukdahan': 'มุกดาหาร',
-  'Amnat Charoen': 'อำนาจเจริญ',
-  'Phangnga': 'พังงา',
-  'Krabi': 'กระบี่',
-  'Trang': 'ตรัง',
-  'Pattani': 'ปัตตานี',
-  'Phatthalung': 'พัทลุง',
-  'Nakhon Si Thammarat': 'นครศรีธรรมราช',
-  'Surat Thani': 'สุราษฎร์ธานี',
-  'Samut Songkhram': 'สมุทรสงคราม',
-  'Samut Sakhon': 'สมุทรสาคร',
-  'Bangkok Metropolis': 'กรุงเทพมหานคร',
-  'Samut Prakan': 'สมุทรปราการ',
-  'Chachoengsao': 'ฉะเชิงเทรา',
-  'Phatthaya': 'พัทยา',
-  'Rayong': 'ระยอง',
-  'Phuket': 'ภูเก็ต',
-  'Khon Kaen': 'ขอนแก่น',
-  'Sakon Nakhon': 'สกลนคร',
-  'Suphan Buri': 'สุพรรณบุรี',
-  'Sing Buri': 'สิงห์บุรี',
-  'Chai Nat': 'ชัยนาท',
-  'Nakhon Ratchasima': 'นครราชสีมา',
-  'Nakhon Nayok': 'นครนายก',
-  'Pathum Thani': 'ปทุมธานี',
-  'Lop Buri': 'ลพบุรี',
-  'Udon Thani': 'อุดรธานี',
-  'Phra Nakhon Si Ayutthaya': 'พระนครศรีอยุธยา',
-  'Nonthaburi': 'นนทบุรี',
-  'Nakhon Pathom': 'นครปฐม',
-  'Kamphaeng Phet': 'กำแพงเพชร',
-  'Yasothon': 'ยโสธร',
-  'Chon Buri': 'ชลบุรี',
-  'Lamphun': 'ลำพูน',
-  'Lampang': 'ลำปาง',
-  'Phrae': 'แพร่',
-  'Sukhothai': 'สุโขทัย',
-  'Phichit': 'พิจิตร',
-  'Nakhon Sawan': 'นครสวรรค์',
-  'Uthai Thani': 'อุทัยธานี',
-  'Ang Thong': 'อ่างทอง',
-  'Roi Et': 'ร้อยเอ็ด',
-  'Kalasin': 'กาฬสินธุ์',
-  'Maha Sarakham': 'มหาสารคาม',
-  'Chaiyaphum': 'ชัยภูมิ',
-  'Nong Bua Lam Phu': 'หนองบัวลำภู',
-  'Prachin Buri': 'ปราจีนบุรี',
-  'Phetchabun': 'เพชรบูรณ์',
-  'Saraburi': 'สระบุรี',
-};
-
-const ThailandMap = ({ projects, onProvinceClick }) => {
-  const { t, lang } = useLang();
-  const [hoveredProvince, setHoveredProvince] = useState(null);
-  const [svgContent, setSvgContent] = useState(null);
-  const containerRef = useRef(null);
-  const svgContainerRef = useRef(null);
-
-  // Get provinces that have projects
-  const provincesWithProjects = [...new Set(projects.map(p => p.location))];
-  const provinceIdsWithProjects = provincesWithProjects
-    .map(name => provinceIdMap[name])
-    .filter(Boolean);
-
-  // Get project count for a province
-  const getProjectCount = useCallback((thaiName) => {
-    return projects.filter(p => p.location === thaiName).length;
-  }, [projects]);
-
-  // Display name for a map path, in the current language
-  const getProvinceName = (id, englishName) => {
-    if (provinces[id]) return t(provinces[id]);
-    if (lang === 'en') return englishFixes[englishName] || englishName;
-    return englishToThaiMap[englishName] || englishName;
-  };
-
-  // Load SVG content
-  useEffect(() => {
-    fetch('/thailand-map.svg')
-      .then(response => response.text())
-      .then(text => {
-        setSvgContent(text);
-      })
-      .catch(err => console.error('Failed to load SVG:', err));
-  }, []);
-
-  // Setup event listeners on SVG paths
-  useEffect(() => {
-    if (!svgContent || !svgContainerRef.current) return;
-
-    const container = svgContainerRef.current;
-    const paths = container.querySelectorAll('path[id^="TH"]');
-    const handlers = [];
-
-    paths.forEach(path => {
-      const id = path.getAttribute('id');
-      const thaiName = provinces[id]?.th;
-      const hasProjects = provinceIdsWithProjects.includes(id);
-
-      // Set initial styles: provinces with projects in brand orange, the rest a pale peach
-      path.style.fill = hasProjects ? '#F97316' : '#FFEDD5';
-      path.style.stroke = '#FFFFFF';
-      path.style.strokeWidth = '1';
-      path.style.transition = 'fill 0.2s ease';
-      if (hasProjects) path.style.cursor = 'pointer';
-
-      const handleMouseEnter = () => {
-        path.style.fill = hasProjects ? '#EA580C' : '#FED7AA';
-        setHoveredProvince({
-          id,
-          englishName: path.getAttribute('name'),
-          hasProjects,
-          count: hasProjects ? getProjectCount(thaiName) : 0
-        });
-      };
-
-      const handleMouseLeave = () => {
-        path.style.fill = hasProjects ? '#F97316' : '#FFEDD5';
-        setHoveredProvince(null);
-      };
-
-      const handleClick = () => {
-        if (hasProjects && thaiName && onProvinceClick) {
-          // Get path data for province shape
-          const pathD = path.getAttribute('d');
-          const bbox = path.getBBox();
-          // Create viewBox that fits the province
-          const padding = 5;
-          const viewBox = `${bbox.x - padding} ${bbox.y - padding} ${bbox.width + padding * 2} ${bbox.height + padding * 2}`;
-          
-          onProvinceClick(thaiName, { d: pathD, viewBox });
-        }
-      };
-
-      path.addEventListener('mouseenter', handleMouseEnter);
-      path.addEventListener('mouseleave', handleMouseLeave);
-      path.addEventListener('click', handleClick);
-      handlers.push({ path, handleMouseEnter, handleMouseLeave, handleClick });
-    });
-
-    return () => {
-      handlers.forEach(({ path, handleMouseEnter, handleMouseLeave, handleClick }) => {
-        path.removeEventListener('mouseenter', handleMouseEnter);
-        path.removeEventListener('mouseleave', handleMouseLeave);
-        path.removeEventListener('click', handleClick);
-      });
-    };
-  }, [svgContent, provinceIdsWithProjects, onProvinceClick, getProjectCount]);
-
-  // Pulsing orange markers at the centre of each province with projects.
-  // Drawn straight into the loaded SVG so they share its coordinates; clicks pass through to the path.
-  const markerKey = provinceIdsWithProjects.join(',');
-  useEffect(() => {
-    const svg = svgContainerRef.current?.querySelector('svg');
-    if (!svgContent || !svg) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const layer = document.createElementNS(NS, 'g');
-    layer.setAttribute('pointer-events', 'none');
-    const make = (tag, attrs) => {
-      const el = document.createElementNS(NS, tag);
-      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-      return el;
-    };
-    markerKey.split(',').filter(Boolean).forEach((id) => {
-      const path = svg.querySelector(`path[id="${id}"]`);
-      if (!path) return;
-      const b = path.getBBox();
-      const cx = b.x + b.width / 2;
-      const cy = b.y + b.height / 2;
-      if (!reduce) {
-        const ring = make('circle', { cx, cy, r: 6, fill: 'none', stroke: '#F97316', 'stroke-width': 2 });
-        ring.appendChild(make('animate', { attributeName: 'r', from: 6, to: 18, dur: '2s', repeatCount: 'indefinite' }));
-        ring.appendChild(make('animate', { attributeName: 'opacity', from: 0.8, to: 0, dur: '2s', repeatCount: 'indefinite' }));
-        layer.appendChild(ring);
-      }
-      layer.appendChild(make('circle', { cx, cy, r: 6, fill: '#F97316', stroke: '#FFFFFF', 'stroke-width': 2 }));
-    });
-    svg.appendChild(layer);
-    return () => layer.remove();
-  }, [svgContent, markerKey]);
-
-  return (
-    <div 
-      ref={containerRef}
-      className="relative w-full min-h-[440px] lg:min-h-[760px] flex items-center justify-center"
-    >
-      {/* SVG Map */}
-      <div 
-        ref={svgContainerRef}
-        className="w-full h-auto flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[520px] lg:[&>svg]:max-h-[760px]"
-        dangerouslySetInnerHTML={{ __html: svgContent || '' }}
+const Shapes = ({ shapes, selected, line, onPick, onPoint }) => {
+  // The chosen province goes last so its outline is not covered by its neighbours
+  const ordered = [...shapes].sort((a, b) => (a.id === selected) - (b.id === selected));
+  return ordered.map(({ id, d }) => {
+    const place = byId[id];
+    const chosen = id === selected;
+    return (
+      <path
+        key={id}
+        d={d}
+        fill={chosen ? SELECTED : fillFor(place?.jobs.length || 0)}
+        stroke="#FFFFFF"
+        strokeWidth={chosen ? line * 2 : line}
+        strokeLinejoin="round"
+        className={`transition-[fill,filter] duration-200 ${place ? 'cursor-pointer hover:brightness-90' : ''}`}
+        onClick={place ? () => onPick(place.name) : undefined}
+        onPointerMove={(e) => e.pointerType === 'mouse' && onPoint({ id, x: e.clientX, y: e.clientY })}
       />
+    );
+  });
+};
 
-      {/* Loading */}
-      {!svgContent && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 lg:h-12 lg:w-12 border-4 border-kb-orange border-t-transparent"></div>
-        </div>
-      )}
+const Counts = ({ shapes, selected, inset, className }) => shapes
+  .filter(({ id, at }) => byId[id]?.jobs.length > 1 && at && inLens(at) === inset)
+  .map(({ id, at }) => (
+    <text
+      key={id}
+      x={at[0]}
+      y={at[1]}
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill={id === selected ? '#FFFFFF' : '#0D1B2E'}
+      className={`pointer-events-none font-heading font-bold ${className}`}
+    >
+      {byId[id].jobs.length}
+    </text>
+  ));
 
-      {/* Hover Info - Hidden on mobile (touch devices) */}
-      {hoveredProvince && (
-        <div className="card-kb hidden lg:block absolute top-4 left-4 px-5 py-4 pointer-events-none">
-          <p className="font-bold text-kb-dark text-lg">{getProvinceName(hoveredProvince.id, hoveredProvince.englishName)}</p>
-          {hoveredProvince.hasProjects ? (
-            <>
-              <p className="text-kb-orange font-semibold">{hoveredProvince.count} {t('โปรเจกต์', hoveredProvince.count === 1 ? 'project' : 'projects')}</p>
-              <p className="text-kb-gray text-sm mt-1">{t('คลิกเพื่อดูรายละเอียด', 'Click for details')}</p>
-            </>
-          ) : (
-            <p className="text-kb-gray text-sm">{t('ยังไม่มีโปรเจกต์ในพื้นที่นี้', 'No projects in this area yet')}</p>
-          )}
-        </div>
-      )}
-
+const JobPhoto = ({ job, className, sizes, children }) => {
+  const { t } = useLang();
+  const { tx } = useProjectText(t);
+  return (
+    <div className={`relative overflow-hidden bg-gray-200 ${className}`}>
+      <img loading="lazy" {...photo(job.images[0], sizes)} alt={tx(job.title)} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      {children}
     </div>
   );
 };
 
-/** Totals shown beside the map: projects listed, and Thai provinces covered (Laos is not one). */
-export const MapTotals = ({ projects }) => {
+/** The country shaded by number of jobs, beside the jobs of the chosen province. */
+const ThailandMap = ({ onOpen }) => {
   const { t } = useLang();
-  const provinceCount = new Set(projects.map((p) => p.location).filter((name) => provinceIdMap[name])).size;
-  const totals = [
-    { value: projects.length, label: t('งานที่ลงเว็บ', 'Projects shown') },
-    { value: provinceCount, label: t('จังหวัด', 'Provinces') },
-  ];
+  const { tx } = useProjectText(t);
+  const mapRef = useRef(null);
+  const panelRef = useRef(null);
+  const near = useInView(mapRef, { once: true, margin: '600px' });
+  const [shapes, setShapes] = useState([]);
+  const [chosen, setChosen] = useState(HOME);
+  const [point, setPoint] = useState(null);
+
+  // The outlines are a 220 KB file, so they load only when the map is close
+  useEffect(() => {
+    if (!near) return undefined;
+    let live = true;
+    fetch('/thailand-map.svg')
+      .then((r) => r.text())
+      .then((text) => {
+        if (!live) return;
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        setShapes([...doc.querySelectorAll('path[id^="TH"]')].map((p) => {
+          const c = doc.querySelector(`circle[id="${p.id}"]`);
+          return { id: p.id, name: p.getAttribute('name'), d: p.getAttribute('d'), at: c && [+c.getAttribute('cx'), +c.getAttribute('cy')] };
+        }));
+      })
+      .catch((err) => console.error('Failed to load the map:', err));
+    return () => { live = false; };
+  }, [near]);
+
+  const place = useMemo(() => places.find((p) => p.name === chosen), [chosen]);
+  const page = provincePage(chosen);
+  const [first, ...others] = place.jobs;
+  const rows = others.slice(0, 3);
+  const few = rows.length === 0; // a single job gets a larger photo and its description
+  const jobsLabel = (n) => t(`${n} งาน`, `${n} ${n === 1 ? 'job' : 'jobs'}`);
+
+  // One job, or several of the same size, reads as a single number
+  const [low, high] = sizeRange(place.jobs).split('-');
+  const range = low === high ? low : `${low}-${high}`;
+  const panelRange = t(`แผงรวม ${range} kWp`, `${range} kWp of panels`);
+  const panels = (job) => t(`แผงรวม ${job.systemSize} kWp`, `${job.systemSize} kWp of panels`);
+
+  // On phones the jobs sit below the map, so a tap brings them into view
+  const pick = (name) => {
+    setChosen(name);
+    if (window.matchMedia('(max-width: 1023px)').matches) panelRef.current?.scrollIntoView({ block: 'start' });
+  };
+
+  const open = (job) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // open the job's page in a new tab
+    e.preventDefault();
+    onOpen(job);
+  };
+
+  const hovered = point && shapes.find((s) => s.id === point.id);
+  const box = mapRef.current?.getBoundingClientRect();
+  const shared = { shapes, selected: place.id, onPick: pick, onPoint: setPoint };
+
   return (
-    <dl className="mt-6 md:mt-10 flex gap-12 lg:gap-16">
-      {totals.map((item) => (
-        <div key={item.label} className="flex flex-col-reverse">
-          <dt className="mt-2 text-gray-600 text-lg">{item.label}</dt>
-          <dd><CountUp value={item.value} className="font-heading font-bold text-kb-dark text-6xl lg:text-8xl leading-none tracking-tight" /></dd>
+    <div className="mt-12 md:mt-20 lg:mt-28 grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-6 lg:gap-y-10">
+      <div className="lg:col-span-5">
+        <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.25]">{t('พื้นที่ติดตั้งทั่วประเทศ', 'Installations nationwide')}</h3>
+        <p className="mt-3 lg:mt-4 text-gray-600 text-lg text-balance">
+          {t(`${projects.length} งานใน ${provinceCount} จังหวัดและประเทศลาว กดจังหวัดสีส้มเพื่อดูงาน`, `${projects.length} jobs in ${provinceCount} provinces and Laos. Pick an orange province to see them.`)}
+        </p>
+      </div>
+
+      {/* Map */}
+      <div ref={mapRef} className="relative lg:col-span-7 lg:row-span-2" onPointerLeave={() => setPoint(null)}>
+        <svg viewBox="248 40 607 920" className="block w-full h-auto max-h-[560px] lg:max-h-[820px]" aria-hidden="true">
+          <Shapes {...shared} line={1} />
+          <Counts shapes={shapes} selected={place.id} inset={false} className="text-[22px] lg:text-[17px]" />
+          {shapes.length > 0 && (
+            <>
+              <g fill="none" stroke="#0D1B2E" strokeWidth="1.5" className="pointer-events-none">
+                <rect x={LENS.x} y={LENS.y} width={LENS.w} height={LENS.h} rx="6" />
+                <path d={`M${LENS.x + LENS.w - 12} ${LENS.y + LENS.h}V${INSET.y}`} />
+              </g>
+              <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx="14" fill="#FFFFFF" />
+              <clipPath id="map-inset"><rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx="14" /></clipPath>
+              <g clipPath="url(#map-inset)">
+                <svg x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} viewBox={`${LENS.x} ${LENS.y} ${LENS.w} ${LENS.h}`}>
+                  <Shapes {...shared} line={0.6} />
+                  <Counts shapes={shapes} selected={place.id} inset className="text-[9.5px] lg:text-[8px]" />
+                </svg>
+              </g>
+              <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx="14" fill="none" stroke="#0D1B2E" strokeWidth="1.5" className="pointer-events-none" />
+              <text x={INSET.x + INSET.w} y={INSET.y - 14} textAnchor="end" fill="#0D1B2E" className="font-semibold text-[24px] lg:text-[19px]">
+                {t('กรุงเทพฯ และรอบ ๆ', 'Bangkok area')}
+              </text>
+            </>
+          )}
+        </svg>
+
+        <ul className="absolute right-0 top-0 lg:top-4 space-y-1 text-sm lg:text-base text-gray-600">
+          {steps.map((s) => (
+            <li key={s.from} className="flex items-center gap-2">
+              <span className="w-4 h-4 rounded" style={{ background: s.fill }} />
+              {t(s.th, s.en)}
+            </li>
+          ))}
+        </ul>
+
+        {hovered && box && (
+          <div
+            className="absolute z-10 pointer-events-none -translate-x-1/2 -translate-y-full rounded-lg bg-white shadow-lg px-3 py-2 whitespace-nowrap"
+            style={{ left: point.x - box.left, top: point.y - box.top - 14 }}
+          >
+            <span className="font-bold text-kb-dark">{t(shapeName(hovered.id, hovered.name))}</span>
+            <span className="ml-2 text-gray-600">{byId[hovered.id] ? jobsLabel(byId[hovered.id].jobs.length) : t('ยังไม่มีงานลงเว็บ', 'No jobs listed yet')}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Jobs in the chosen province */}
+      <div ref={panelRef} className="lg:col-span-5 scroll-mt-24">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <label className="relative inline-flex items-center border-b-[3px] border-kb-orange focus-within:ring-2 focus-within:ring-kb-orange focus-within:ring-offset-4 focus-within:ring-offset-kb-light pb-1.5">
+            <span className="sr-only">{t('เลือกจังหวัด', 'Choose a province')}</span>
+            <span aria-hidden="true" className="font-heading font-bold text-kb-dark text-2xl lg:text-3xl leading-[1.5]">{t(placeName(chosen))}</span>
+            <ChevronDown aria-hidden="true" className="ml-2 w-6 h-6 text-kb-dark" />
+            <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base">
+              {places.map((p) => <option key={p.name} value={p.name}>{`${t(placeName(p.name))} (${p.jobs.length})`}</option>)}
+            </select>
+          </label>
+          <p className="pb-1 text-gray-600" aria-live="polite">
+            <span className="font-semibold text-kb-dark">{jobsLabel(place.jobs.length)}</span>
+            <span className="ml-3">{panelRange}</span>
+          </p>
         </div>
-      ))}
-    </dl>
+
+        <div key={chosen} className="mt-5 animate-map-panel">
+          <a href={`/projects/${first.slug}`} onClick={open(first)} className="group block rounded-2xl overflow-hidden">
+            <JobPhoto job={first} sizes="(max-width: 1023px) 100vw, 500px" className={few ? 'aspect-[3/2] lg:aspect-[8/7]' : 'aspect-[3/2]'}>
+              <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/90 via-kb-dark/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
+                <p className="font-heading font-bold text-white text-xl lg:text-2xl leading-snug line-clamp-2">{tx(first.title)}</p>
+                <p className="mt-1 font-semibold text-white">{panels(first)}</p>
+              </div>
+            </JobPhoto>
+          </a>
+          {few && <p className="mt-4 text-gray-600 text-lg leading-relaxed">{tx(first.description)}</p>}
+          <ul>
+            {rows.map((job) => (
+              <li key={job.id} className="border-b border-gray-200 last:border-0">
+                <a href={`/projects/${job.slug}`} onClick={open(job)} className="group flex items-center gap-4 py-3">
+                  <JobPhoto job={job} sizes="96px" className="w-24 h-16 flex-shrink-0 rounded-lg" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-kb-dark leading-snug line-clamp-2 group-hover:text-kb-orange-dark transition-colors">{tx(job.title)}</span>
+                    <span className="block text-gray-600">{panels(job)}</span>
+                  </span>
+                  <ChevronRight className="w-5 h-5 flex-shrink-0 text-gray-400 group-hover:text-kb-orange-dark transition-colors" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {page && place.jobs.length > rows.length + 1 && (
+            <Link to={`/projects/province/${page.slug}`} className="mt-3 inline-flex items-center min-h-[44px] font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark">
+              {t(`ดูทั้งหมด ${place.jobs.length} งานใน${placeName(chosen).th}`, `See all ${place.jobs.length} jobs in ${placeName(chosen).en}`)}
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
   );
 };
 

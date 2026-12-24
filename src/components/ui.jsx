@@ -33,7 +33,7 @@ export function SectionHeading({ title, highlight, subtitle, stacked = false, cl
 
 /**
  * Detail that phones keep folded behind a button; wider screens always show it.
- * `measured` keeps the folded content laid out, for content that reads its own size (the map).
+ * `measured` keeps the folded content laid out, for content that reads its own size (a slider).
  */
 export function More({ label, children, measured = false, className = '' }) {
   const { t } = useLang();

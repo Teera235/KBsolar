@@ -5,7 +5,7 @@ import { useLang } from '../i18n';
 import { usePageTitle } from '../seo';
 import { projects, provincePages, provincePage, projectHeading, sizeRange, systemArticle, useProjectText } from '../data/projects';
 import { blogPosts } from '../data/posts';
-import { placeName } from './ThailandMap';
+import { placeName } from '../data/places';
 import BlogDetail from './BlogDetail';
 import AskBox from './AskBox';
 import Footer from './Footer';
