@@ -44,13 +44,13 @@ const FAQ = () => {
   ];
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <section id="faq" className="py-14 md:py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix grid lg:grid-cols-12 gap-7 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
               stacked
-              className="!mb-8"
+              className="!mb-5 md:!mb-8"
               title={t('คำถาม', 'Frequently Asked')}
               highlight={t('ที่พบบ่อย', 'Questions')}
               subtitle={t('รวมคำตอบสำหรับข้อสงสัยเกี่ยวกับการติดตั้งโซลาร์เซลล์', 'Answers to common questions about solar installation')}
@@ -69,7 +69,7 @@ const FAQ = () => {
                   <button
                     onClick={() => setOpenIndex(open ? -1 : idx)}
                     aria-expanded={open}
-                    className="group w-full py-5 lg:py-6 flex items-center justify-between gap-6 text-left"
+                    className="group w-full py-4 lg:py-6 flex items-center justify-between gap-6 text-left"
                   >
                     <span className="font-heading font-semibold text-lg lg:text-xl leading-snug text-kb-dark group-hover:text-kb-orange-dark transition-colors">{faq.question}</span>
                     <Plus className={`w-6 h-6 flex-shrink-0 text-kb-orange-dark transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />

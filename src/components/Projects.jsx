@@ -5,11 +5,13 @@ import ThailandMap, { MapTotals, placeName } from './ThailandMap';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { categories, projects, useProjectText } from '../data/projects';
-import { SectionHeading } from './ui';
+import { More, SectionHeading } from './ui';
 import { photo } from '../photo';
 
 // Tiles shown before "View all": two full bento groups (big tile + 4 small, alternating sides)
 const PAGE_SIZE = 10;
+// Phones show the first group only
+const PHONE_SIZE = 5;
 
 const Projects = () => {
   const { t } = useLang();
@@ -93,7 +95,7 @@ const Projects = () => {
   }, [selectedProject, selectedProvince]);
 
   return (
-    <section id="projects" className="py-20 lg:py-28 bg-kb-light mobile-full-width bg-section-mobile relative overflow-hidden">
+    <section id="projects" className="py-14 md:py-20 lg:py-28 bg-kb-light mobile-full-width bg-section-mobile relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix relative z-10">
         <SectionHeading
           title={t('ผลงานและ', 'Projects &')}
@@ -102,7 +104,7 @@ const Projects = () => {
             <>
               {t('ผลงานติดตั้งจริงจากลูกค้าที่ไว้วางใจ พร้อมข้อมูลประสิทธิภาพระบบ', 'Real installations for customers who trusted us, with system performance data')}
               <span className="block mt-1 text-kb-dark font-semibold">
-                {t('ติดตั้งแล้วกว่า 168 โปรเจกต์ทั่วไทยและต่างประเทศ', 'Over 168 projects across Thailand and abroad')}
+                {t(`ลงเว็บแล้ว ${projects.length} งาน จากที่ติดตั้งแล้วกว่า 168 งาน`, `${projects.length} shown here, out of more than 168 installed`)}
               </span>
             </>
           }
@@ -129,7 +131,7 @@ const Projects = () => {
         </div>
 
         {/* Bento grid: every 5-tile group has one big tile, alternating left / right */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] lg:auto-rows-[240px] gap-3 sm:gap-4 lg:grid-flow-dense">
+        <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[190px] sm:auto-rows-[220px] lg:auto-rows-[240px] gap-3 sm:gap-4 lg:grid-flow-dense">
           <AnimatePresence mode="popLayout">
             {displayedProjects.map((project, idx) => {
               const big = idx % 5 === 0;
@@ -149,8 +151,8 @@ const Projects = () => {
                     openProject(project);
                   }}
                   className={`group relative block w-full h-full text-left rounded-2xl overflow-hidden bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kb-orange ${
-                    big ? `lg:col-span-2 lg:row-span-2 ${bigRight ? 'lg:col-start-3' : ''}` : ''
-                  }`}
+                    big ? `col-span-2 lg:row-span-2 ${bigRight ? 'lg:col-start-3' : ''}` : ''
+                  } ${!showAllProjects && idx >= PHONE_SIZE ? 'max-md:hidden' : ''}`}
                 >
                   <div className="card-kb-img absolute inset-0">
                     <img loading="lazy"
@@ -159,15 +161,15 @@ const Projects = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/95 via-kb-dark/25 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-kb-dark/95 via-kb-dark/60 sm:via-kb-dark/25 to-transparent"></div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
-                    <h3 className={`font-bold text-white leading-snug line-clamp-2 mb-1.5 ${big ? 'text-xl lg:text-3xl' : 'text-base lg:text-lg'}`}>
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 lg:p-5">
+                    <h3 className={`font-bold text-white leading-snug mb-1 sm:mb-1.5 sm:line-clamp-2 ${big ? 'line-clamp-2' : 'line-clamp-3'} ${big ? 'text-xl lg:text-3xl' : 'text-base lg:text-lg'}`}>
                       {tx(project.title)}
                     </h3>
-                    <p className={`text-white/80 ${big ? 'text-base lg:text-lg' : 'text-sm lg:text-[15px]'}`}>
+                    <p className={`text-white/80 ${big ? 'text-base lg:text-lg' : 'text-base'}`}>
                       <span className="text-white font-semibold">{project.systemSize} kW</span>
-                      <span className="ml-3">{t(placeName(project.location))}</span>
+                      <span className={big ? 'ml-3' : 'block sm:inline sm:ml-3'}>{t(placeName(project.location))}</span>
                     </p>
                   </div>
                 </motion.a>
@@ -176,11 +178,11 @@ const Projects = () => {
           </AnimatePresence>
         </div>
 
-        {filteredProjects.length > PAGE_SIZE && (
-          <div className="flex justify-center mt-8 lg:mt-10">
+        {filteredProjects.length > PHONE_SIZE && (
+          <div className={`${filteredProjects.length > PAGE_SIZE ? '' : 'md:hidden'} flex justify-center mt-6 md:mt-8 lg:mt-10`}>
             <button
               onClick={() => setShowAllProjects(!showAllProjects)}
-              className="btn-kb text-sm lg:text-base"
+              className="btn-kb"
             >
               {showAllProjects ? (
                 <>
@@ -204,14 +206,16 @@ const Projects = () => {
         </p>
 
         {/* Map: words and totals on the left, the country on the right */}
-        <div className="mt-20 lg:mt-28 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="mt-12 md:mt-20 lg:mt-28 grid lg:grid-cols-12 gap-4 md:gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.25]">{t('พื้นที่ติดตั้งทั่วประเทศ', 'Installations nationwide')}</h3>
-            <p className="mt-4 text-gray-600 text-lg">{t('คลิกที่จังหวัดเพื่อดูโปรเจกต์ในพื้นที่', 'Click a province to see the projects there')}</p>
+            <p className="mt-4 text-gray-600 text-lg">{t('กดที่จังหวัดบนแผนที่เพื่อดูงานในพื้นที่', 'Pick a province on the map to see the projects there')}</p>
             <MapTotals projects={projects} />
           </div>
           <div className="lg:col-span-7">
-            <ThailandMap projects={projects} onProvinceClick={handleLocationClick} />
+            <More measured label={t('ดูแผนที่ผลงาน', 'Show the map')}>
+              <ThailandMap projects={projects} onProvinceClick={handleLocationClick} />
+            </More>
           </div>
         </div>
 

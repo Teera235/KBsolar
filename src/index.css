@@ -721,3 +721,10 @@ h1, h2, h3, h4, h5, h6 {
 #calculator .recharts-responsive-container * {
   max-width: none !important;
 }
+
+/* Phones: a jump to a section leaves room for the menu bar above its heading */
+@media (max-width: 767px) {
+  section[id]:not(#home) {
+    scroll-margin-top: 36px;
+  }
+}

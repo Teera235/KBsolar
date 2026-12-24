@@ -38,16 +38,16 @@ const HomePage = () => {
     <>
       <Hero />
       <Partners />
+      <Projects />
+      <Packages />
+      <Calculator />
       <KPISection />
       <Services />
       <HowItWorks />
       <WhyUs />
-      <Calculator />
-      <Blog />
-      <Projects />
-      <Packages />
       <YouTubeVideos />
       <Testimonials />
+      <Blog />
       <AboutUs />
       <FAQ />
       <CTABand />

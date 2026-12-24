@@ -141,12 +141,12 @@ const Hero = () => {
         <dl className="flex justify-between gap-3">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse">
-              <dt className="text-gray-600 text-sm">{stat.label}</dt>
+              <dt className="text-gray-600 text-base">{stat.label}</dt>
               <dd className="font-heading font-bold text-kb-dark text-[2rem] leading-tight"><CountUp value={stat.value} /></dd>
             </div>
           ))}
         </dl>
-        <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+        <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
           {features.map((feature) => (
             <li key={feature} className="flex items-center gap-2.5 text-kb-dark">
               <Check className="w-4 h-4 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />

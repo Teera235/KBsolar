@@ -57,7 +57,7 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 lg:py-28 bg-kb-light overflow-hidden">
+    <section id="how-it-works" className="py-14 md:py-20 lg:py-28 bg-kb-light overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title={t('ขั้นตอน', 'How We')}
@@ -65,9 +65,9 @@ const HowItWorks = () => {
           subtitle={t('กระบวนการทำงานแบบวิศวกรรม ทุกขั้นตอนมีข้อมูลรองรับ', 'An engineering-led process, with data behind every step')}
         />
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-16 items-start">
           {/* Photo of the open step */}
-          <div className="lg:col-span-6 relative h-72 sm:h-[28rem] lg:h-[38rem] rounded-2xl overflow-hidden bg-gray-200">
+          <div className="lg:col-span-6 relative h-52 sm:h-[28rem] lg:h-[38rem] rounded-2xl overflow-hidden bg-gray-200">
             <AnimatePresence initial={false}>
               <motion.img
                 key={activeStep}
@@ -93,7 +93,7 @@ const HowItWorks = () => {
                       type="button"
                       onClick={() => setActiveStep(idx)}
                       aria-expanded={open}
-                      className="group w-full flex items-baseline gap-5 py-5 lg:py-6 text-left"
+                      className="group w-full flex items-baseline gap-5 py-4 lg:py-6 text-left"
                     >
                       <span className={`font-heading font-bold text-xl lg:text-2xl w-6 transition-colors ${open ? 'text-kb-orange-dark' : 'text-gray-500'}`}>{idx + 1}</span>
                       <span className={`font-heading font-bold text-xl lg:text-2xl transition-colors ${open ? 'text-kb-dark' : 'text-gray-500 group-hover:text-kb-dark'}`}>{t(s.titleTh, s.title)}</span>
@@ -112,7 +112,7 @@ const HowItWorks = () => {
                           <p className="text-gray-700 text-base lg:text-lg leading-relaxed">{t(s.description)}</p>
                           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                             {s.highlights.map((h) => (
-                              <li key={h.en} className="flex items-center gap-2 text-kb-dark font-medium text-[15px]">
+                              <li key={h.en} className="flex items-center gap-2 text-kb-dark font-medium text-base">
                                 <Check className="w-4 h-4 text-kb-orange-dark" strokeWidth={3} />
                                 {t(h)}
                               </li>

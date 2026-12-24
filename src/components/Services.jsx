@@ -53,9 +53,9 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-white overflow-hidden">
+    <section id="services" className="py-14 md:py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-6 mb-10 lg:mb-14">
+        <div className="flex items-end justify-between gap-6 mb-7 md:mb-10 lg:mb-14">
           <SectionHeading className="!mb-0" title={t('บริการครบวงจร', 'End-to-End')} highlight={t('ด้านโซลาร์เซลล์', 'Solar Services')} />
           <div className="hidden sm:flex gap-2 flex-shrink-0 pb-2">
             <button type="button" onClick={() => slide(-1)} aria-label={t('บริการก่อนหน้า', 'Previous service')} className="btn-round"><ArrowLeft className="w-5 h-5" /></button>
@@ -67,17 +67,17 @@ const Services = () => {
         <div ref={scrollRef} className="services-track flex gap-6 overflow-x-auto scrollbar-hide snap-x">
           {services.map((service) => (
             <article key={service.title} className="group snap-start w-[82vw] sm:w-[400px] lg:w-[430px] flex-shrink-0">
-              <div className="card-kb-img rounded-2xl h-64 sm:h-[320px] bg-gray-100">
+              <div className="card-kb-img rounded-2xl h-52 sm:h-[320px] bg-gray-100">
                 <img loading="lazy" src={service.image} alt={service.title} className="w-full h-full object-cover object-top" />
               </div>
               <h3 className="mt-6 text-xl lg:text-2xl font-bold text-kb-dark !leading-snug">{service.title}</h3>
               <p className="mt-2.5 text-gray-600 leading-relaxed">{service.description}</p>
-              <p className="mt-3 text-kb-dark font-semibold text-[15px] leading-relaxed">{service.features.join(', ')}</p>
+              <p className="mt-3 text-kb-dark font-semibold text-base leading-relaxed">{service.features.join(', ')}</p>
             </article>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <div className="mt-8 md:mt-12 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <a href="#contact" className="btn-kb">
             {t('ติดต่อเราเลย', 'Contact us')}
             <ArrowRight className="w-5 h-5" />

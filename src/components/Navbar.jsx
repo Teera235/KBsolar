@@ -81,11 +81,11 @@ const Navbar = () => {
 
   const navLinks = [
     { name: t('หน้าแรก', 'Home'), href: '#home', id: 'home' },
-    { name: t('บริการ', 'Services'), href: '#services', id: 'services' },
-    { name: t('คำนวณ', 'Calculator'), href: '#calculator', id: 'calculator' },
-    { name: t('บทความ', 'Blog'), href: '#blog', id: 'blog' },
     { name: t('ผลงาน', 'Projects'), href: '#projects', id: 'projects' },
     { name: t('แพ็คเกจ', 'Packages'), href: '#packages', id: 'packages' },
+    { name: t('คำนวณ', 'Calculator'), href: '#calculator', id: 'calculator' },
+    { name: t('บริการ', 'Services'), href: '#services', id: 'services' },
+    { name: t('บทความ', 'Blog'), href: '#blog', id: 'blog' },
     { name: 'FAQ', href: '#faq', id: 'faq' },
     { name: t('ติดต่อ', 'Contact'), href: '#contact', id: 'contact' },
   ];

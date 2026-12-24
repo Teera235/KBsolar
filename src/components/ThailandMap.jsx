@@ -299,11 +299,11 @@ export const MapTotals = ({ projects }) => {
   const { t } = useLang();
   const provinceCount = new Set(projects.map((p) => p.location).filter((name) => provinceIdMap[name])).size;
   const totals = [
-    { value: `${projects.length}+`, label: t('โปรเจกต์', 'Projects') },
+    { value: projects.length, label: t('งานที่ลงเว็บ', 'Projects shown') },
     { value: provinceCount, label: t('จังหวัด', 'Provinces') },
   ];
   return (
-    <dl className="mt-10 flex gap-12 lg:gap-16">
+    <dl className="mt-6 md:mt-10 flex gap-12 lg:gap-16">
       {totals.map((item) => (
         <div key={item.label} className="flex flex-col-reverse">
           <dt className="mt-2 text-gray-600 text-lg">{item.label}</dt>

@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { SectionHeading } from './ui';
+import { More, SectionHeading } from './ui';
 import { useLang } from '../i18n';
 
 const AboutUs = () => {
@@ -23,9 +23,9 @@ const AboutUs = () => {
         <img loading="lazy"
           src="/media/scene/kruball.webp"
           alt={t('ครูบอลกับระบบที่ติดตั้งเสร็จแล้ว', 'Kru Ball beside a finished installation')}
-          className="w-full h-[24rem] sm:h-[34rem] lg:h-full object-cover object-[78%_30%]"
+          className="w-full h-72 sm:h-[34rem] lg:h-full object-cover object-[78%_30%]"
         />
-        <div className="px-4 sm:px-6 lg:pl-16 xl:pl-20 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] py-14 lg:py-28">
+        <div className="px-4 sm:px-6 lg:pl-16 xl:pl-20 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] py-10 md:py-14 lg:py-28">
           <SectionHeading stacked className="!mb-4" title="KB Solar" highlight="Energy" />
           <p className="text-xl lg:text-2xl text-kb-dark font-semibold !leading-snug mb-4">
             {t('ลงทุนอย่างมั่นใจ ประหยัดอย่างยั่งยืน', 'Invest with confidence, save for the long term')}
@@ -37,7 +37,8 @@ const AboutUs = () => {
             )}
           </p>
 
-          <h3 className="mt-9 mb-4 text-lg font-bold text-kb-dark">{t('ทำไมต้องเลือกเรา', 'Why choose us')}</h3>
+          <More className="mt-2" label={t('ทำไมต้องเลือกเรา', 'Why choose us')}>
+          <h3 className="mt-6 md:mt-9 mb-4 text-lg font-bold text-kb-dark">{t('ทำไมต้องเลือกเรา', 'Why choose us')}</h3>
           <ul className="space-y-3">
             {highlights.map((item) => (
               <li key={item} className="flex items-start gap-3 text-base text-gray-700">
@@ -46,8 +47,9 @@ const AboutUs = () => {
               </li>
             ))}
           </ul>
+          </More>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-6 md:mt-9 flex flex-wrap gap-3">
             <button onClick={() => navigate('/', { state: { scrollTo: 'contact' } })} className="btn-kb">
               {t('ขอใบเสนอราคา', 'Request a quote')}
               <ArrowRight className="w-4 h-4" />
@@ -64,9 +66,9 @@ const AboutUs = () => {
         <img loading="lazy"
           src="/media/scene/survey.webp"
           alt={t('ช่าง KB Solar อธิบายระบบให้ลูกค้าที่วัด', 'A KB Solar technician explains the system to customers at a temple')}
-          className="w-full h-[22rem] sm:h-[30rem] lg:h-full lg:min-h-[38rem] object-cover lg:order-2"
+          className="w-full h-56 sm:h-[30rem] lg:h-full lg:min-h-[38rem] object-cover lg:order-2"
         />
-        <div className="px-4 sm:px-6 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] py-14 lg:py-24 flex flex-col justify-center">
+        <div className="px-4 sm:px-6 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] py-10 md:py-14 lg:py-24 flex flex-col justify-center">
           <h3 className="text-lg lg:text-xl font-semibold text-gray-600">{t('หลักการทำงาน', 'Our principles')}</h3>
           <p className="mt-4 font-heading font-bold text-kb-dark text-[1.75rem] lg:text-[2.75rem] !leading-[1.5]">
             {t(

@@ -142,7 +142,7 @@ const Calculator = () => {
   );
 
   return (
-    <section id="calculator" className="py-20 lg:py-28 bg-kb-light relative overflow-hidden no-transform" style={{ transform: 'none !important', writingMode: 'horizontal-tb', direction: 'ltr' }}>
+    <section id="calculator" className="py-14 md:py-20 lg:py-28 bg-kb-light relative overflow-hidden no-transform" style={{ transform: 'none !important', writingMode: 'horizontal-tb', direction: 'ltr' }}>
       {/* Background Decoration */}
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -404,7 +404,7 @@ const Calculator = () => {
                 <p className="text-sm text-gray-500">{calculationProgress}% {t('เสร็จแล้ว', 'complete')}</p>
               </motion.div>
             ) : !results ? (
-              <div className="relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-start bg-white">
+              <div className="max-lg:hidden relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[720px] h-full flex items-start bg-white">
                 <img loading="lazy" src="/media/scene/home.webp" alt="" className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-white via-white/60 to-transparent to-45%" />
                 <div className="relative p-6 lg:p-10">
