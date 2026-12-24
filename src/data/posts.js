@@ -21,11 +21,11 @@ export const blogPosts = [
     slug: 'solar-design-kasetsart-lvtopsun',
     news: true,
     title: {
-      th: 'การออกแบบระบบโซล่าร์ และคำนวณจุดคุ้มทุนการติดตั้ง รวมถึงการเลือกใช้ระบบที่เหมาะสม',
+      th: 'การออกแบบระบบโซลาร์ และคำนวณจุดคุ้มทุนการติดตั้ง รวมถึงการเลือกใช้ระบบที่เหมาะสม',
       en: 'Designing solar systems, calculating the break-even point and choosing the right system'
     },
     description: {
-      th: 'การออกแบบระบบโซล่าร์ และคำนวณจุดคุ้มทุนการติดตั้ง รวมถึงการเลือกใช้ระบบที่เหมาะสมด้วยที่คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ ขอบคุณ LVTOPSUN ที่จัดกิจกรรมดีๆในครั้งนี้ครับ',
+      th: 'การออกแบบระบบโซลาร์ และคำนวณจุดคุ้มทุนการติดตั้ง รวมถึงการเลือกใช้ระบบที่เหมาะสมด้วยที่คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ ขอบคุณ LVTOPSUN ที่จัดกิจกรรมดีๆในครั้งนี้ครับ',
       en: 'Designing solar systems, calculating the break-even point of an installation and choosing the right system, at the Faculty of Engineering, Kasetsart University. Thank you to LVTOPSUN for organizing this great event.'
     },
     image: '/Blog/lvtopsun-kasetsart.png',
@@ -40,7 +40,7 @@ export const blogPosts = [
       en: 'Training until users understand the system and reach their savings target'
     },
     description: {
-      th: 'การฝึกอบรมและให้ความรู้เกี่ยวกับระบบโซล่าร์เซลล์ เพื่อให้ผู้ใช้เข้าใจการใช้งานและสามารถลดค่าไฟฟ้าได้ตามเป้าหมายที่ตั้งไว้ พร้อมการดูแลและให้คำปรึกษาอย่างต่อเนื่อง',
+      th: 'การฝึกอบรมและให้ความรู้เกี่ยวกับระบบโซลาร์เซลล์ เพื่อให้ผู้ใช้เข้าใจการใช้งานและสามารถลดค่าไฟฟ้าได้ตามเป้าหมายที่ตั้งไว้ พร้อมการดูแลและให้คำปรึกษาอย่างต่อเนื่อง',
       en: 'Training and education on solar systems so users understand how to use them and can cut their electricity bills to the target they set, with ongoing support and advice.'
     },
     image: '/Blog/training-solar.png',

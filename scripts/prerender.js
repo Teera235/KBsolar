@@ -35,6 +35,7 @@ const App = require('../src/App').default;
 const { LangProvider } = require('../src/i18n');
 const { SITE, HOME_TITLE } = require('../src/seo');
 const { blogPosts } = require('../src/data/posts');
+const { guides } = require('../src/data/guides');
 const { projects, provincePages, provincePage, projectHeading, sizeRange, postedOn } = require('../src/data/projects');
 const { blogContent } = require('../src/components/BlogDetail');
 
@@ -50,6 +51,8 @@ const business = {
   knowsAbout: ['โซลาร์เซลล์', 'ระบบไฮบริด', 'แบตเตอรี่สำรองไฟ', 'EV Charger', 'Sigenergy'],
   sameAs: ['https://www.facebook.com/kruBall1993', 'https://www.youtube.com/@iamteacher7803', 'https://line.me/R/ti/p/@kbsolar'],
 };
+
+const publisher = { '@type': 'Organization', '@id': business['@id'], name: business.name, logo: { '@type': 'ImageObject', url: business.logo } };
 
 const homeDescription = 'KB Solar Energy - ผู้เชี่ยวชาญ Solar Cell Hybrid ระบบโซลาร์เซลล์ไฮบริด On-Grid Off-Grid ครบวงจร ติดตั้งโดยทีมวิศวกรมืออาชีพ รับประกันงาน คืนทุนไว 4-6 ปี';
 const pages = [{
@@ -77,8 +80,25 @@ for (const post of blogPosts) {
       image: `${SITE}${image}`, mainEntityOfPage: `${SITE}${url}`, inLanguage: 'th',
       ...(article && { datePublished: '2025-03-12', author: { '@type': 'Person', name: 'Anuson Patthaisong', jobTitle: 'ผู้เชี่ยวชาญด้านพลังงานแสงอาทิตย์', worksFor: { '@id': business['@id'] } } }),
       ...(post.news && { author: { '@id': business['@id'] } }),
-      publisher: { '@type': 'Organization', '@id': business['@id'], name: business.name, logo: { '@type': 'ImageObject', url: business.logo } },
+      publisher,
     }, trail([title, url])],
+  });
+}
+
+pages.push({
+  url: '/blog', file: 'blog/index.html', title: 'บทความโซลาร์เซลล์ ราคา สิทธิจากรัฐ และการเลือกระบบ | KB Solar Energy', type: 'website', image: '/media/share/home.jpg',
+  description: 'รวมบทความและข่าวจาก KB Solar Energy เรื่องราคาติดตั้งโซลาร์เซลล์ เงินสนับสนุนและภาษี แบตเตอรี่ และการเลือกระบบให้เหมาะกับบ้าน',
+  schema: [trail(['บทความ', '/blog'])],
+});
+for (const g of guides) {
+  const url = `/blog/${g.slug}`;
+  const image = sharePicture(g.slug, url);
+  pages.push({
+    url, file: `blog/${g.slug}/index.html`, title: `${g.title.th} | KB Solar Energy`, description: g.description.th, image, type: 'article',
+    schema: [{
+      '@type': 'Article', headline: g.title.th, description: g.description.th, abstract: g.answer.th, image: SITE + image, mainEntityOfPage: SITE + url, inLanguage: 'th',
+      datePublished: g.published, dateModified: g.updated, author: { '@id': business['@id'] }, publisher, citation: g.sources.map(([, link]) => link),
+    }, trail(['บทความ', '/blog'], [g.title.th, url])],
   });
 }
 
@@ -114,7 +134,7 @@ for (const job of projects) {
       '@type': 'Article', headline: name, description: job.description.th, image: job.images.map((src) => SITE + src),
       datePublished: postedOn(job), mainEntityOfPage: SITE + url, inLanguage: 'th', author: { '@id': business['@id'] },
       contentLocation: { '@type': 'Place', name: job.location },
-      publisher: { '@type': 'Organization', '@id': business['@id'], name: business.name, logo: { '@type': 'ImageObject', url: business.logo } },
+      publisher,
     }, trail([allJobs, '/projects'], ...(area ? [[area.name, `/projects/province/${area.slug}`]] : []), [name, url])],
   });
 }

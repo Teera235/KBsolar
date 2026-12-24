@@ -238,12 +238,13 @@ const Calculator = () => {
               <div className="space-y-5">
                 {/* Monthly Bill Input */}
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">
+                  <label htmlFor="calculator-monthlyBill" className="block text-gray-700 font-semibold mb-2">
                     {t('ค่าไฟฟ้าต่อเดือน (บาท)', 'Monthly electricity bill (THB)')} <span className="text-red-500">*</span>
                   </label>
                   <input 
                     type="text" 
-                    name="monthlyBill" 
+                    id="calculator-monthlyBill"
+                      name="monthlyBill" 
                     value={formData.monthlyBill} 
                     onChange={handleChange} 
                     placeholder={t('เช่น 3000', 'e.g. 3000')} 
@@ -277,11 +278,12 @@ const Calculator = () => {
 
                 {/* Building Type Dropdown */}
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">
+                  <label htmlFor="calculator-buildingType" className="block text-gray-700 font-semibold mb-2">
                     {t('ประเภทอาคาร', 'Building type')} <span className="text-red-500">*</span>
                   </label>
                   <select 
-                    name="buildingType" 
+                    id="calculator-buildingType"
+                      name="buildingType" 
                     value={formData.buildingType} 
                     onChange={handleChange}
                     className={`w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-kb-orange transition-all text-gray-900 bg-white ${
@@ -333,7 +335,7 @@ const Calculator = () => {
                         value="1" 
                         checked={formData.phase === '1'}
                         onChange={handleChange}
-                        className="w-5 h-5 text-kb-orange focus:ring-kb-orange"
+                        className="w-5 h-5 text-kb-orange-dark focus:ring-kb-orange"
                       />
                       <span className="text-gray-700">{t('1 เฟส', '1-phase')}</span>
                     </label>
@@ -344,7 +346,7 @@ const Calculator = () => {
                         value="3" 
                         checked={formData.phase === '3'}
                         onChange={handleChange}
-                        className="w-5 h-5 text-kb-orange focus:ring-kb-orange"
+                        className="w-5 h-5 text-kb-orange-dark focus:ring-kb-orange"
                       />
                       <span className="text-gray-700">{t('3 เฟส', '3-phase')}</span>
                     </label>
@@ -355,7 +357,7 @@ const Calculator = () => {
                         value="unknown" 
                         checked={formData.phase === 'unknown'}
                         onChange={handleChange}
-                        className="w-5 h-5 text-kb-orange focus:ring-kb-orange"
+                        className="w-5 h-5 text-kb-orange-dark focus:ring-kb-orange"
                       />
                       <span className="text-gray-700">{t('ไม่ทราบ', 'Not sure')}</span>
                     </label>
@@ -365,11 +367,12 @@ const Calculator = () => {
                 {/* Usage Ratio Slider */}
                 <div>
                   <label className="block text-gray-700 font-semibold mb-3">
-                    {t('อัตราส่วนการใช้ไฟฟ้าช่วงกลางวัน (%)', 'Share of electricity used during the day (%)')}
+                    {t('สัดส่วนการใช้ไฟฟ้าช่วงกลางวัน (%)', 'Share of electricity used during the day (%)')}
                   </label>
                   <div className="relative pt-2">
                     <input 
-                      type="range" 
+                      type="range"
+                      aria-label={t('สัดส่วนการใช้ไฟฟ้าช่วงกลางวัน (%)', 'Share of electricity used during the day (%)')}
                       min="0" 
                       max="100" 
                       value={formData.usageRatio}
@@ -379,7 +382,7 @@ const Calculator = () => {
                         background: `linear-gradient(to right, #F97316 0%, #F97316 ${formData.usageRatio}%, #E5E7EB ${formData.usageRatio}%, #E5E7EB 100%)`
                       }}
                     />
-                    <div className="absolute left-0 -top-1 flex items-center gap-1 text-kb-orange">
+                    <div className="absolute left-0 -top-1 flex items-center gap-1 text-kb-orange-dark">
                       <Sun className="w-5 h-5" />
                     </div>
                     <div className="absolute right-0 -top-1 flex items-center gap-1 text-gray-600">
@@ -391,7 +394,7 @@ const Calculator = () => {
                   <div className="flex justify-between mt-4 text-center">
                     <div className="flex-1 border-r border-gray-200">
                       <p className="text-sm text-gray-500 mb-1">{t('ช่วงกลางวัน', 'Daytime')}</p>
-                      <p className="text-2xl font-bold text-kb-orange">{formData.usageRatio}%</p>
+                      <p className="text-2xl font-bold text-kb-orange-dark">{formData.usageRatio}%</p>
                     </div>
                     <div className="flex-1">
                       <p className="text-sm text-gray-500 mb-1">{t('ช่วงกลางคืน', 'Nighttime')}</p>
@@ -461,7 +464,7 @@ const Calculator = () => {
                     ease: "easeInOut"
                   }}
                 >
-                  <CalcIcon className="w-12 h-12 text-kb-orange" />
+                  <CalcIcon className="w-12 h-12 text-kb-orange-dark" />
                 </motion.div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{t('กำลังคำนวณ', 'Calculating')}</h3>
                 <p className="text-gray-600 mb-4">{t('กำลังวิเคราะห์ข้อมูลของคุณ...', 'Analyzing your data...')}</p>
@@ -534,7 +537,7 @@ const Calculator = () => {
                   <div className="grid md:grid-cols-2 gap-4">
                     {/* System */}
                     <div className="bg-white rounded-2xl p-5">
-                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Target className="w-5 h-5 text-kb-orange" />{t('ระบบที่แนะนำ', 'Recommended system')}</h4>
+                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Target className="w-5 h-5 text-kb-orange-dark" />{t('ระบบที่แนะนำ', 'Recommended system')}</h4>
                       <div className="grid grid-cols-2 gap-3">
                         <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('ขนาดระบบ', 'System size')}</p><p className="text-xl font-bold text-kb-accent">{results.system.size} kW</p></div>
                         <div className="bg-gray-50 rounded-xl p-3"><p className="text-xs text-gray-500">{t('จำนวนแผง', 'Number of panels')}</p><p className="text-xl font-bold text-gray-900">{results.system.panelCount} {t('แผง', 'panels')}</p></div>
@@ -556,7 +559,7 @@ const Calculator = () => {
 
                     {/* Investment */}
                     <div className="bg-white rounded-2xl p-5">
-                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><DollarSign className="w-5 h-5 text-kb-orange" />{t('การลงทุน', 'Investment')}</h4>
+                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><DollarSign className="w-5 h-5 text-kb-orange-dark" />{t('การลงทุน', 'Investment')}</h4>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center py-2 border-b border-gray-100">
                           <span className="text-gray-600 text-sm">{t('ราคาระบบ', 'System price')}</span>
@@ -571,7 +574,7 @@ const Calculator = () => {
 
                     {/* 25 Year */}
                     <div className="bg-white rounded-2xl p-5">
-                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><BarChart3 className="w-5 h-5 text-kb-orange" />{t('สรุป 25 ปี', '25-year summary')}</h4>
+                      <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><BarChart3 className="w-5 h-5 text-kb-orange-dark" />{t('สรุป 25 ปี', '25-year summary')}</h4>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center py-2 border-b border-gray-100">
                           <span className="text-gray-600 text-sm">{t('ประหยัดรวม', 'Total savings')}</span>
@@ -604,7 +607,7 @@ const Calculator = () => {
                     {/* Monthly Production vs Consumption */}
                     <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <Zap className="w-5 h-5 text-kb-orange" />
+                        <Zap className="w-5 h-5 text-kb-orange-dark" />
                         {t('การผลิตไฟฟ้า vs การใช้ไฟฟ้า (รายเดือน)', 'Generation vs. consumption (monthly)')}
                       </h4>
                       <div className="h-72">
@@ -625,7 +628,7 @@ const Calculator = () => {
                     {/* Cost Breakdown Pie Chart */}
                     <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <DollarSign className="w-5 h-5 text-kb-orange" />
+                        <DollarSign className="w-5 h-5 text-kb-orange-dark" />
                         {t('สัดส่วนต้นทุนระบบ', 'System cost breakdown')}
                       </h4>
                       <div className="h-72">
@@ -657,7 +660,7 @@ const Calculator = () => {
                     {/* 25 Year Cash Flow */}
                     <div className="bg-white rounded-2xl p-6">
                       <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <TrendingUp className="w-5 h-5 text-kb-orange" />
+                        <TrendingUp className="w-5 h-5 text-kb-orange-dark" />
                         {t('กระแสเงินสดสะสม 25 ปี', 'Cumulative cash flow over 25 years')}
                       </h4>
                       <div className="h-80">

@@ -48,7 +48,7 @@ const KPISection = () => {
   const step = (dir) => setCurrent((current + dir + reviews.length) % reviews.length);
 
   const benefits = [
-    { title: t('ประสบการณ์กว่า 5 ปี', 'Over 5 Years of Experience'), text: t('ปี 2026 ปีเดียวติดตั้งระบบ Sigenergy ไป 168 แห่ง ดูแลทั้งบ้านพักอาศัย โรงงาน และอาคารพาณิชย์ ด้วยทีมงานมืออาชีพและอุปกรณ์คุณภาพสูง', '168 Sigenergy systems installed in 2026 alone. We work on homes, factories and commercial buildings, with a professional team using high-quality equipment.') },
+    { title: t('ประสบการณ์กว่า 5 ปี', 'Over 5 Years of Experience'), text: t('ปี 2569 ปีเดียวติดตั้งระบบ Sigenergy ไป 168 แห่ง ดูแลทั้งบ้านพักอาศัย โรงงาน และอาคารพาณิชย์ ด้วยทีมงานมืออาชีพและอุปกรณ์คุณภาพสูง', '168 Sigenergy systems installed in 2026 alone. We work on homes, factories and commercial buildings, with a professional team using high-quality equipment.') },
     { title: t('รับประกันครบวงจร', 'Full Warranty Coverage'), text: t('รับประกันแผงโซลาร์เซลล์ 25 ปี อินเวอร์เตอร์ 10 ปี พร้อมบริการหลังการขายตลอดอายุการใช้งาน ดูแลคุณอย่างใกล้ชิด', '25-year warranty on solar panels and 10 years on inverters, plus after-sales service for the life of the system. We stay close and look after you.') },
     { title: t('บริการครบวงจร', 'End-to-End Service'), text: t('ฟรีสำรวจหน้างาน ออกแบบระบบ ขออนุญาตการไฟฟ้า ติดตั้งโดยทีมช่างมืออาชีพ และบำรุงรักษาระบบอย่างสม่ำเสมอ', 'Free site survey, system design, utility permit applications, installation by professional technicians, and regular system maintenance.') },
   ];
@@ -77,7 +77,7 @@ const KPISection = () => {
           <div className="mt-40 lg:flex lg:items-end lg:gap-14">
             <p className="flex-shrink-0">
               <CountUp value="168" className={`${big} block text-[8.5rem] sm:text-[13rem] lg:text-[19rem] leading-[.78] tracking-[-.05em]`} />
-              <span className="block mt-6 lg:mt-9 text-white text-xl lg:text-2xl font-semibold">{t('แห่ง ที่เราติดตั้งระบบ Sigenergy', 'Sigenergy systems we installed')} <span className="whitespace-nowrap">{t('ในปี 2026', 'in 2026')}</span></span>
+              <span className="block mt-6 lg:mt-9 text-white text-xl lg:text-2xl font-semibold">{t('แห่ง ที่เราติดตั้งระบบ Sigenergy', 'Sigenergy systems we installed')} <span className="whitespace-nowrap">{t('ในปี 2569', 'in 2026')}</span></span>
             </p>
             <p className="mt-8 lg:mt-0 text-white/80 text-xl lg:text-[1.75rem] !leading-[1.65] max-w-xl">
               {t('รวมเป็นแบตเตอรี่ ', 'That adds up to ')}<span className={`${big} whitespace-nowrap`}>3.5+ MWh</span>

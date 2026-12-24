@@ -253,9 +253,10 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <motion.div
                   >
-                    <label className="block text-sm font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
                     <input
                       type="text"
+                      id="contact-name"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
@@ -266,9 +267,10 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label className="block text-sm font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
                     <input
                       type="tel"
+                      id="contact-phone"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
@@ -279,9 +281,10 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label className="block text-sm font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
                     <input
                       type="email"
+                      id="contact-email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
@@ -291,8 +294,9 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label className="block text-sm font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}

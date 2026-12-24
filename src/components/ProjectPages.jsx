@@ -10,11 +10,11 @@ import BlogDetail from './BlogDetail';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+export const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
-const useTop = (key) => useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
+export const useTop = (key) => useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
 
-const Crumbs = ({ items }) => (
+export const Crumbs = ({ items }) => (
   <nav className="text-white/70">
     {items.map(([name, to], i) => (
       <React.Fragment key={to}>
@@ -25,7 +25,7 @@ const Crumbs = ({ items }) => (
   </nav>
 );
 
-const ContactButtons = () => {
+export const ContactButtons = () => {
   const { t } = useLang();
   return (
     <div className="flex flex-wrap gap-3">
@@ -36,7 +36,7 @@ const ContactButtons = () => {
 };
 
 /** Navy opening with the photo melting into it. */
-const Opening = ({ image, alt, children }) => (
+export const Opening = ({ image, alt, children }) => (
   <header className="section-dark on-dark relative overflow-hidden pt-20">
     <img src={image} alt={alt} className="fade-left w-full h-72 sm:h-96 object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] lg:h-full" />
     <div className={`${wrap} relative pt-5 pb-14 lg:py-24 lg:min-h-[38rem] lg:flex lg:items-center`}>
@@ -45,7 +45,7 @@ const Opening = ({ image, alt, children }) => (
   </header>
 );
 
-const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
+export const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
   const { t } = useLang();
   const { tx } = useProjectText(t);
   return (

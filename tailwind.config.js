@@ -12,7 +12,7 @@ module.exports = {
       },
       colors: {
         'kb-orange': '#F97316',
-        'kb-orange-dark': '#EA580C',
+        'kb-orange-dark': '#C2410C',
         'kb-dark': '#0D1B2E',
         'kb-gray': '#5B6675',
         'kb-light': '#F2F5F8',

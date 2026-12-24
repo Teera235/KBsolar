@@ -80,35 +80,36 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold mb-4 text-white">{t('เมนูลัด', 'Quick Links')}</h4>
-            <ul className="space-y-2">
-              <li><a href="/#home" className="text-gray-400 hover:text-kb-orange transition-colors">{t('หน้าแรก', 'Home')}</a></li>
-              <li><a href="/#services" className="text-gray-400 hover:text-kb-orange transition-colors">{t('บริการ', 'Services')}</a></li>
-              <li><a href="/#packages" className="text-gray-400 hover:text-kb-orange transition-colors">{t('แพ็คเกจ', 'Packages')}</a></li>
-              <li><a href="/projects" className="text-gray-400 hover:text-kb-orange transition-colors">{t('ผลงาน', 'Projects')}</a></li>
-              <li><a href="/#faq" className="text-gray-400 hover:text-kb-orange transition-colors">{t('คำถามที่พบบ่อย', 'FAQ')}</a></li>
-              <li><a href="/#contact" className="text-gray-400 hover:text-kb-orange transition-colors">{t('ติดต่อเรา', 'Contact Us')}</a></li>
+            <h2 className="font-semibold mb-4 text-white">{t('เมนูลัด', 'Quick Links')}</h2>
+            <ul>
+              <li><a href="/#home" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('หน้าแรก', 'Home')}</a></li>
+              <li><a href="/#services" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('บริการ', 'Services')}</a></li>
+              <li><a href="/#packages" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('แพ็คเกจ', 'Packages')}</a></li>
+              <li><a href="/projects" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('ผลงาน', 'Projects')}</a></li>
+              <li><a href="/blog" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('บทความ', 'Articles')}</a></li>
+              <li><a href="/#faq" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('คำถามที่พบบ่อย', 'FAQ')}</a></li>
+              <li><a href="/#contact" className="inline-block py-1.5 text-gray-400 hover:text-kb-orange transition-colors">{t('ติดต่อเรา', 'Contact Us')}</a></li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold mb-4 text-white">{t('ติดต่อเรา', 'Contact Us')}</h4>
-            <ul className="space-y-3">
+            <h2 className="font-semibold mb-4 text-white">{t('ติดต่อเรา', 'Contact Us')}</h2>
+            <ul>
               <li>
-                <a href="tel:0872500566" className="flex items-center gap-2 text-gray-400 hover:text-kb-orange transition-colors">
+                <a href="tel:0872500566" className="flex items-center gap-2 py-2 text-gray-400 hover:text-kb-orange transition-colors">
                   <Phone className="w-4 h-4" />
                   087-250-0566
                 </a>
               </li>
               <li>
-                <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-kb-orange transition-colors">
+                <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-gray-400 hover:text-kb-orange transition-colors">
                   <MessageCircle className="w-4 h-4" />
                   LINE: @KBSOLAR
                 </a>
               </li>
               <li>
-                <a href="https://www.youtube.com/@iamteacher7803" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-400 hover:text-kb-orange transition-colors">
+                <a href="https://www.youtube.com/@iamteacher7803" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 text-gray-400 hover:text-kb-orange transition-colors">
                   <Youtube className="w-4 h-4" />
                   YouTube: iamteacher7803
                 </a>
@@ -118,7 +119,7 @@ const Footer = () => {
                   href="https://maps.google.com/?q=14.863002790983064,102.0466041207901"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2 text-gray-400 hover:text-kb-orange transition-colors"
+                  className="flex items-start gap-2 py-2 text-gray-400 hover:text-kb-orange transition-colors"
                 >
                   <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">
@@ -147,8 +148,8 @@ const Footer = () => {
             </p>
             <div className="flex items-center gap-4 text-gray-400 text-sm">
               <span>#KBSOLAR</span>
-              <span>#โซลาร์เซลล์</span>
-              <span>#ติดตั้งโซล่าร์เซลล์</span>
+              <span>{t('#โซลาร์เซลล์', '#SolarRooftop')}</span>
+              <span>{t('#ติดตั้งโซลาร์เซลล์', '#SolarThailand')}</span>
             </div>
           </div>
           
@@ -164,7 +165,7 @@ const Footer = () => {
               <img 
                 src="/Teerathap-logo/TEERATHEP SOLUTION.png" 
                 alt={t('โลโก้ Teerathap Solutions', 'Teerathap Solutions Logo')} 
-                className="w-10 h-10 object-contain"
+                className="w-10 h-10 object-contain bg-white rounded-lg p-1"
               />
               <span className="font-semibold text-sm">Teerathap Solutions</span>
             </a>

@@ -95,7 +95,7 @@ const HowItWorks = () => {
                       aria-expanded={open}
                       className="group w-full flex items-baseline gap-5 py-5 lg:py-6 text-left"
                     >
-                      <span className={`font-heading font-bold text-xl lg:text-2xl w-6 transition-colors ${open ? 'text-kb-orange-dark' : 'text-gray-400'}`}>{idx + 1}</span>
+                      <span className={`font-heading font-bold text-xl lg:text-2xl w-6 transition-colors ${open ? 'text-kb-orange-dark' : 'text-gray-500'}`}>{idx + 1}</span>
                       <span className={`font-heading font-bold text-xl lg:text-2xl transition-colors ${open ? 'text-kb-dark' : 'text-gray-500 group-hover:text-kb-dark'}`}>{t(s.titleTh, s.title)}</span>
                     </button>
                   </h3>

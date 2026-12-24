@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useLang } from '../i18n';
 
@@ -112,6 +112,8 @@ const Navbar = () => {
   // The home page opens on a dark photo; every other page gets the white bar at once
   const shouldShowWhiteBg = scrolled || location.pathname !== '/';
 
+  const onColor = shouldShowWhiteBg ? 'text-kb-orange-dark' : 'text-kb-orange';
+
   const langToggle = (
     <button
       onClick={() => setLang(lang === 'th' ? 'en' : 'th')}
@@ -120,9 +122,9 @@ const Navbar = () => {
         shouldShowWhiteBg ? 'border-gray-300 text-kb-dark hover:border-kb-orange' : 'border-white/40 text-white hover:border-white'
       }`}
     >
-      <span className={lang === 'th' ? 'text-kb-orange' : 'opacity-60'}>TH</span>
+      <span className={lang === 'th' ? onColor : 'opacity-75'}>TH</span>
       <span className="opacity-40 mx-1">/</span>
-      <span className={lang === 'en' ? 'text-kb-orange' : 'opacity-60'}>EN</span>
+      <span className={lang === 'en' ? onColor : 'opacity-75'}>EN</span>
     </button>
   );
 
@@ -134,10 +136,10 @@ const Navbar = () => {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-3 cursor-default">
+          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center space-x-3">
             <img 
               src="/logo.webp" 
-              alt="KB Solar Logo" 
+              alt="" 
               className="h-10 sm:h-12 w-auto rounded-lg"
             />
             <div>
@@ -145,21 +147,19 @@ const Navbar = () => {
                 KB Solar Energy
               </span>
             </div>
-          </div>
+          </Link>
 
           {/* Desktop Menu */}
           <div className="hidden xl:flex items-center gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={link.href}
+                href={`/${link.href}`}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`font-medium whitespace-nowrap transition-all duration-300 hover:text-kb-orange relative ${
-                  shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'
-                } ${
                   activeSection === link.id && location.pathname === '/'
-                    ? 'text-kb-orange' 
-                    : ''
+                    ? onColor
+                    : shouldShowWhiteBg ? 'text-kb-dark' : 'text-white'
                 }`}
               >
                 {link.name}
@@ -198,7 +198,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={link.href}
+                href={`/${link.href}`}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`block py-3 px-4 text-kb-dark hover:bg-kb-light rounded-lg font-medium transition-all duration-300 ${
                   activeSection === link.id && location.pathname === '/'

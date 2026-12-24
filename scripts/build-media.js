@@ -76,6 +76,7 @@ async function main() {
   }
   // Pictures shown when a link is shared (LINE and Facebook), 1200x630 jpg
   fs.mkdirSync(path.join(out, 'share'), { recursive: true });
+  const guideImages = Object.fromEntries([...fs.readFileSync(path.join(root, 'src/data/guides.js'), 'utf8').matchAll(/slug: '([^']+)',[\s\S]*?image: '\/([^']+)'/g)].map((m) => [m[1], m[2]]));
   const share = {
     'home': 'og-image.webp',
     'rracks-solarhub-event': 'Blog/solar-house-1.jpg',
@@ -85,6 +86,7 @@ async function main() {
     'on-grid-solar-system': 'Blog/0n-grid.webp',
     'off-grid-solar-system': 'Blog/off-grid.webp',
     'hybrid-solar-system': 'Blog/hrbrid.webp',
+    ...guideImages,
   };
   for (const [name, file] of Object.entries(share)) {
     const [src, top] = [].concat(file);

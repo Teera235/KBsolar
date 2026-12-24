@@ -283,7 +283,7 @@ const Packages = () => {
     return (
       <div className={`h-full flex flex-col rounded-2xl p-6 lg:p-8 ${dark ? 'on-dark bg-kb-dark text-white' : 'bg-kb-light text-kb-dark'}`}>
         <div className="flex items-start justify-between gap-3 min-h-[2rem]">
-          <h4 className="text-2xl font-bold">{plan.name}</h4>
+          <h3 className="text-2xl font-bold">{plan.name}</h3>
           {plan.popular && <span className="bg-kb-orange text-kb-dark text-sm font-bold px-3 py-1 rounded-md whitespace-nowrap">{plan.popularLabel}</span>}
         </div>
         <p className={`mt-1 ${muted}`}>
@@ -365,7 +365,7 @@ const Packages = () => {
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <p className="text-gray-600">{t('* ราคาอาจเปลี่ยนแปลงตามสภาพหน้างานจริง', '* Prices may vary depending on actual site conditions')}</p>
-          <a href="#contact" className="inline-flex items-center gap-2 text-kb-dark font-semibold underline underline-offset-4 decoration-kb-orange decoration-2 hover:text-kb-orange-dark">
+          <a href="#contact" className="py-2 inline-flex items-center gap-2 text-kb-dark font-semibold underline underline-offset-4 decoration-kb-orange decoration-2 hover:text-kb-orange-dark">
             {t('ต้องการแพ็คเกจพิเศษ? ติดต่อเรา', 'Need a custom package? Contact us')}
             <ArrowRight className="w-4 h-4" />
           </a>
