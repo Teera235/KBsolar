@@ -1,11 +1,12 @@
 import { useState, useMemo, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, X, Home, ChevronDown, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, X, ChevronDown, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import ThailandMap, { MapTotals, placeName } from './ThailandMap';
+import ThailandMap from './ThailandMap';
+import { placeName } from '../data/places';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { categories, projects, useProjectText } from '../data/projects';
-import { More, SectionHeading } from './ui';
+import { SectionHeading } from './ui';
 import { photo } from '../photo';
 
 // Tiles shown before "View all": two full bento groups (big tile + 4 small, alternating sides)
@@ -21,8 +22,6 @@ const Projects = () => {
   const [currentImage, setCurrentImage] = useState(0);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
-  const [selectedProvince, setSelectedProvince] = useState(null);
-  const [hoveredProjectId, setHoveredProjectId] = useState(null);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'all') return projects;
@@ -30,28 +29,6 @@ const Projects = () => {
   }, [activeCategory]);
 
   const displayedProjects = showAllProjects ? filteredProjects : filteredProjects.slice(0, PAGE_SIZE);
-
-  const handleLocationClick = (locationName, pathData) => {
-    setSelectedProvince({ name: locationName, pathData });
-  };
-
-  const provinceProjects = selectedProvince 
-    ? projects.filter(p => p.location === selectedProvince.name)
-    : [];
-
-  const closeProvinceModal = () => {
-    setSelectedProvince(null);
-  };
-
-  const getCategoryIcon = (category) => {
-    const cat = categories.find(c => c.id === category);
-    return cat ? cat.icon : Home;
-  };
-
-  const getCategoryName = (category) => {
-    const cat = categories.find(c => c.id === category);
-    return cat ? t(cat.name) : t('อื่นๆ', 'Other');
-  };
 
   const openProject = (project) => {
     setSelectedProject(project);
@@ -77,7 +54,7 @@ const Projects = () => {
 
   // Prevent body scroll when modal is open
   useEffect(() => {
-    if (selectedProject || selectedProvince) {
+    if (selectedProject) {
       document.body.style.overflow = 'hidden';
       document.body.classList.add('popup-open');
       document.body.style.paddingRight = '0px'; // Prevent layout shift
@@ -92,7 +69,7 @@ const Projects = () => {
       document.body.classList.remove('popup-open');
       document.body.style.paddingRight = '0px';
     };
-  }, [selectedProject, selectedProvince]);
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="py-14 md:py-20 lg:py-28 bg-kb-light mobile-full-width bg-section-mobile relative overflow-hidden">
@@ -205,306 +182,7 @@ const Projects = () => {
           </Link>
         </p>
 
-        {/* Map: words and totals on the left, the country on the right */}
-        <div className="mt-12 md:mt-20 lg:mt-28 grid lg:grid-cols-12 gap-4 md:gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-5">
-            <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.25]">{t('พื้นที่ติดตั้งทั่วประเทศ', 'Installations nationwide')}</h3>
-            <p className="mt-4 text-gray-600 text-lg">{t('กดที่จังหวัดบนแผนที่เพื่อดูงานในพื้นที่', 'Pick a province on the map to see the projects there')}</p>
-            <MapTotals projects={projects} />
-          </div>
-          <div className="lg:col-span-7">
-            <More measured label={t('ดูแผนที่ผลงาน', 'Show the map')}>
-              <ThailandMap projects={projects} onProvinceClick={handleLocationClick} />
-            </More>
-          </div>
-        </div>
-
-        {/* Province Modal */}
-        <AnimatePresence>
-          {selectedProvince && provinceProjects.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 z-[99999] flex items-center justify-center p-4"
-              onClick={closeProvinceModal}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 30 }}
-                transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="bg-white rounded-[1.25rem] shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* Header */}
-                <div className="bg-kb-orange px-6 py-4 relative overflow-hidden">
-                  <div className="relative flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                        <MapPin className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-white font-bold text-xl">{t(placeName(selectedProvince.name))}</h3>
-                        <p className="text-white/80 text-sm">{t(`${provinceProjects.length} โปรเจกต์ในพื้นที่นี้`, `${provinceProjects.length} ${provinceProjects.length === 1 ? 'project' : 'projects'} in this area`)}</p>
-                      </div>
-                    </div>
-                    <button 
-                      onClick={closeProvinceModal} 
-                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all"
-                    >
-                      <X className="w-5 h-5 text-white" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Content - Two Columns */}
-                <div className="flex flex-col lg:flex-row h-[70vh]">
-                  {/* Left - Projects List */}
-                  <div className="lg:w-1/2 p-5 overflow-y-auto modal-scrollbar border-r border-gray-100">
-                    <div className="space-y-3">
-                      {provinceProjects.map((project, idx) => {
-                        const CategoryIcon = getCategoryIcon(project.category);
-                        return (
-                          <motion.div
-                            key={project.id}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: idx * 0.05 }}
-                            onClick={() => { closeProvinceModal(); openProject(project); }}
-                            onMouseEnter={() => setHoveredProjectId(project.id)}
-                            onMouseLeave={() => setHoveredProjectId(null)}
-                            className={`group bg-gray-50 hover:bg-gradient-to-r hover:from-orange-50 hover:to-white rounded-2xl p-3 cursor-pointer transition-all duration-300 border-2 ${hoveredProjectId === project.id ? 'border-kb-orange shadow-lg shadow-orange-100' : 'border-transparent hover:border-kb-orange/30'}`}
-                          >
-                            <div className="flex gap-3">
-                              {/* Thumbnail */}
-                              <div className="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden relative">
-                                <img
-                                  {...photo(project.images[0], '160px')}
-                                  alt={tx(project.title)}
-                                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                />
-                                <div className="absolute top-1 left-1 bg-kb-orange text-kb-dark text-[10px] px-1.5 py-0.5 rounded font-bold">
-                                  #{idx + 1}
-                                </div>
-                              </div>
-
-                              {/* Content */}
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2 mb-1">
-                                  <span className="inline-flex items-center gap-1 bg-kb-orange/10 text-kb-orange px-2 py-0.5 rounded-full text-[10px] font-medium">
-                                    <CategoryIcon className="w-2.5 h-2.5" />
-                                    {getCategoryName(project.category)}
-                                  </span>
-                                </div>
-                                
-                                <h4 className="font-bold text-kb-dark text-sm group-hover:text-kb-orange transition-colors line-clamp-1 mb-1">
-                                  {tx(project.title)}
-                                </h4>
-
-                                {/* Stats */}
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="bg-kb-orange text-kb-dark text-[10px] px-1.5 py-0.5 rounded font-bold">
-                                    {project.systemSize} kWp
-                                  </span>
-                                  {project.costSaving && (
-                                    <span className="text-[10px] text-green-600 font-medium">
-                                      ฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* Arrow */}
-                              <div className="flex items-center">
-                                <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-kb-orange transition-colors" />
-                              </div>
-                            </div>
-                          </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                  {/* Right - Province Shape with Project Dots */}
-                  <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-50 via-white to-orange-50/30 p-6 flex-col items-center justify-center relative">
-                    {selectedProvince.pathData ? (
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        {/* Province Shape SVG */}
-                        <svg 
-                          viewBox={selectedProvince.pathData.viewBox} 
-                          className="w-full h-full max-h-[55vh]"
-                          style={{ filter: 'drop-shadow(0 4px 20px rgba(251, 146, 60, 0.15))' }}
-                        >
-                          <defs>
-                            <linearGradient id="provinceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#FED7AA" />
-                              <stop offset="50%" stopColor="#FDBA74" />
-                              <stop offset="100%" stopColor="#FB923C" />
-                            </linearGradient>
-                          </defs>
-                          <path 
-                            d={selectedProvince.pathData.d} 
-                            fill="url(#provinceGradient)"
-                            stroke="#F97316"
-                            strokeWidth="1.5"
-                          />
-                          
-                          {/* Project Dots - distributed within the province center */}
-                          {provinceProjects.map((project, idx) => {
-                            // Parse viewBox to get bounds
-                            const vb = selectedProvince.pathData.viewBox.split(' ').map(Number);
-                            const [minX, minY, width, height] = vb;
-                            
-                            // Calculate center of the province
-                            const centerX = minX + width / 2;
-                            const centerY = minY + height / 2;
-                            
-                            // Distribute dots in a circular/spiral pattern around center
-                            const total = provinceProjects.length;
-                            const maxRadius = Math.min(width, height) * 0.25; // Keep dots closer to center
-                            
-                            let cx, cy;
-                            if (total === 1) {
-                              cx = centerX;
-                              cy = centerY;
-                            } else if (total <= 6) {
-                              // Circular pattern for small numbers
-                              const angle = (idx / total) * 2 * Math.PI - Math.PI / 2;
-                              const radius = maxRadius * 0.6;
-                              cx = centerX + Math.cos(angle) * radius;
-                              cy = centerY + Math.sin(angle) * radius;
-                            } else {
-                              // Spiral pattern for larger numbers
-                              const spiralAngle = idx * 0.8;
-                              const spiralRadius = maxRadius * 0.3 + (idx / total) * maxRadius * 0.5;
-                              cx = centerX + Math.cos(spiralAngle) * spiralRadius;
-                              cy = centerY + Math.sin(spiralAngle) * spiralRadius;
-                            }
-                            
-                            const isHovered = hoveredProjectId === project.id;
-                            const dotRadius = Math.min(width, height) * 0.035;
-                            
-                            return (
-                              <g key={project.id}>
-                                {/* Pulse animation for hovered */}
-                                {isHovered && (
-                                  <circle
-                                    cx={cx}
-                                    cy={cy}
-                                    r={dotRadius * 2.5}
-                                    fill="#F97316"
-                                    opacity="0.3"
-                                    className="animate-ping"
-                                  />
-                                )}
-                                {/* Outer ring */}
-                                <circle
-                                  cx={cx}
-                                  cy={cy}
-                                  r={isHovered ? dotRadius * 1.6 : dotRadius * 1.3}
-                                  fill="white"
-                                  className="transition-all duration-300"
-                                  style={{ 
-                                    filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.15))',
-                                  }}
-                                />
-                                {/* Main dot */}
-                                <circle
-                                  cx={cx}
-                                  cy={cy}
-                                  r={isHovered ? dotRadius * 1.3 : dotRadius}
-                                  fill={isHovered ? "#EA580C" : "#F97316"}
-                                  className="cursor-pointer transition-all duration-300"
-                                  onClick={() => { closeProvinceModal(); openProject(project); }}
-                                  onMouseEnter={() => setHoveredProjectId(project.id)}
-                                  onMouseLeave={() => setHoveredProjectId(null)}
-                                />
-                                {/* Number label */}
-                                <text
-                                  x={cx}
-                                  y={cy}
-                                  textAnchor="middle"
-                                  dominantBaseline="central"
-                                  fill="white"
-                                  fontSize={dotRadius * 1}
-                                  fontWeight="bold"
-                                  className="pointer-events-none"
-                                  style={{ textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}
-                                >
-                                  {idx + 1}
-                                </text>
-                              </g>
-                            );
-                          })}
-                        </svg>
-                        
-                        {/* Hover Info Card */}
-                        {hoveredProjectId && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="absolute bottom-4 left-4 right-4 bg-white rounded-xl p-3 shadow-xl border border-orange-200"
-                          >
-                            {(() => {
-                              const project = provinceProjects.find(p => p.id === hoveredProjectId);
-                              if (!project) return null;
-                              const CategoryIcon = getCategoryIcon(project.category);
-                              return (
-                                <div className="flex items-center gap-3">
-                                  <img
-                                    {...photo(project.images[0], '56px')}
-                                    alt={tx(project.title)}
-                                    className="w-14 h-14 rounded-lg object-cover"
-                                  />
-                                  <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-1 mb-0.5">
-                                      <CategoryIcon className="w-3 h-3 text-kb-orange" />
-                                      <span className="text-[10px] text-kb-gray">{getCategoryName(project.category)}</span>
-                                    </div>
-                                    <p className="font-bold text-sm text-kb-dark truncate">{tx(project.title)}</p>
-                                    {project.costSaving && <p className="text-xs text-green-600 font-medium">฿{project.costSaving.split(' - ')[0]}{t('/เดือน', '/month')}</p>}
-                                  </div>
-                                </div>
-                              );
-                            })()}
-                          </motion.div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="text-center text-kb-gray">
-                        <MapPin className="w-16 h-16 mx-auto mb-4 text-kb-orange/30" />
-                        <p>{t('ไม่พบข้อมูลรูปร่างจังหวัด', 'Province shape not available')}</p>
-                      </div>
-                    )}
-                    
-                    {/* Legend */}
-                    <div className="absolute top-4 right-4 bg-white/90 rounded-lg px-3 py-2 shadow-md">
-                      <p className="text-xs font-bold text-kb-dark mb-1">{t('คำแนะนำ', 'Tip')}</p>
-                      <p className="text-[10px] text-kb-gray">{t('คลิกที่จุดเพื่อดูโปรเจกต์', 'Click a dot to view a project')}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="bg-gray-50 px-6 py-3 border-t border-gray-100">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm text-kb-gray">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                      <span>{t('คลิกเพื่อดูรายละเอียดโปรเจกต์', 'Click a project to see its details')}</span>
-                    </div>
-                    <button
-                      onClick={closeProvinceModal}
-                      className="btn-kb-ghost !px-5 !py-2 text-sm"
-                    >
-                      {t('ปิด', 'Close')}
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <ThailandMap onOpen={openProject} />
 
         {/* Project Modal */}
         <AnimatePresence>

@@ -728,3 +728,9 @@ h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: 36px;
   }
 }
+
+/* The job panel beside the map, each time another province is picked */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-map-panel { animation: map-panel 0.35s ease-out; }
+  @keyframes map-panel { from { opacity: 0; transform: translateY(8px); } }
+}

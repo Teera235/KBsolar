@@ -1,5 +1,5 @@
 import { Building2, Home, Factory, Hotel, Eye, Globe } from 'lucide-react';
-import { placeName } from '../components/ThailandMap';
+import { placeName } from './places';
 
 export const categories = [
   { id: 'all', name: { th: 'ทั้งหมด', en: 'All' }, icon: Eye },
