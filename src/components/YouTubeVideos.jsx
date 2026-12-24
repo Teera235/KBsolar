@@ -51,7 +51,7 @@ const YouTubeVideos = () => {
   };
 
   return (
-    <section id="videos" className="bg-kb-light py-20 lg:py-28">
+    <section id="videos" className="bg-kb-light py-14 md:py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SectionHeading
@@ -94,13 +94,13 @@ const YouTubeVideos = () => {
 
         {/* Featured Video */}
         <motion.div
-          className="mb-12"
+          className="mb-8 md:mb-12"
         >
           <div 
             className="card-kb-img relative aspect-video rounded-2xl cursor-pointer group transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             onClick={() => setActiveVideo(videos[0].id)}
           >
-            <img 
+            <img loading="lazy"
               src={getYouTubeThumbnail(videos[0].id)}
               alt={videos[0].title}
               className="w-full h-full object-cover"
@@ -124,15 +124,15 @@ const YouTubeVideos = () => {
         </motion.div>
 
         {/* Video Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+        <div className="flex max-md:-mr-4 max-md:pr-4 max-md:overflow-x-auto max-md:snap-x scrollbar-hide gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-6 md:gap-y-10">
           {videos.slice(1).map((video, index) => (
             <motion.div
               key={video.id}
-              className="group cursor-pointer"
+              className="group cursor-pointer max-md:w-[72vw] max-md:flex-shrink-0 max-md:snap-start"
               onClick={() => setActiveVideo(video.id)}
             >
               <div className="card-kb-img relative aspect-video rounded-xl">
-                <img 
+                <img loading="lazy"
                   src={getYouTubeThumbnail(video.id)}
                   alt={video.title}
                   className="w-full h-full object-cover"
@@ -153,7 +153,7 @@ const YouTubeVideos = () => {
                 <h3 className="text-kb-dark text-lg font-semibold leading-snug group-hover:text-kb-orange-dark transition-colors line-clamp-2">
                   {video.title}
                 </h3>
-                <p className="text-gray-600 text-[15px] mt-1.5 line-clamp-2">{video.description}</p>
+                <p className="text-gray-600 text-base mt-1.5 line-clamp-2">{video.description}</p>
               </div>
             </motion.div>
           ))}
@@ -161,7 +161,7 @@ const YouTubeVideos = () => {
 
         {/* CTA */}
         <motion.div 
-          className="mt-12"
+          className="mt-8 md:mt-12"
         >
           <a
             href="https://www.youtube.com/@iamteacher7803"

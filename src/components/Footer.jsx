@@ -80,7 +80,7 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h2 className="font-semibold mb-4 text-kb-dark">{t('เมนูลัด', 'Quick Links')}</h2>
-            <ul>
+            <ul className="max-md:columns-2">
               <li><a href="/#home" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('หน้าแรก', 'Home')}</a></li>
               <li><a href="/#services" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('บริการ', 'Services')}</a></li>
               <li><a href="/#packages" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('แพ็คเกจ', 'Packages')}</a></li>

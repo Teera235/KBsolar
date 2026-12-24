@@ -155,7 +155,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
+    <section id="contact" className="py-14 md:py-20 lg:py-28 bg-white mobile-full-width bg-section-mobile">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix">
         <SectionHeading
           title={t('ติดต่อเรา', 'Get in Touch')}
@@ -171,7 +171,7 @@ const Contact = () => {
                   <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-5 py-5 border-b border-gray-300">
                     <item.icon className="w-6 h-6 mt-0.5 text-kb-orange-dark flex-shrink-0" strokeWidth={1.75} />
                     <span className="min-w-0">
-                      <span className="block text-gray-600 text-sm">{item.label}</span>
+                      <span className="block text-gray-600 text-base">{item.label}</span>
                       <span className="block font-heading font-semibold text-lg lg:text-xl text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors break-words">
                         {item.isAddress ? (
                           <>
@@ -190,7 +190,7 @@ const Contact = () => {
               {/* Impersonation warning, from Kru Ball's pinned Facebook post (8 April 2026) */}
               <div className="rounded-2xl bg-orange-50 p-5 sm:p-6 mb-6 sm:mb-8">
                 <p className="font-bold text-kb-dark mb-1">{t('ระวังมิจฉาชีพแอบอ้างชื่อครูบอล', 'Beware of people impersonating Kru Ball')}</p>
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                <p className="text-base text-gray-700 leading-relaxed">
                   {t('คุยรายละเอียดกับครูบอลโดยตรงก่อนตกลงทุกครั้ง และโอนเงินเข้าบัญชีชื่อ บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด เท่านั้น', 'Always speak with Kru Ball directly before agreeing to anything, and only transfer money to the account named บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด (KB Solar Energy Co., Ltd.).')}
                 </p>
               </div>
@@ -233,7 +233,7 @@ const Contact = () => {
                     <div className="flex-1">
                       <p className="text-sm font-semibold text-kb-dark mb-1">{t('คุณได้เลือกแพ็คเกจ:', 'You selected the package:')}</p>
                       <p className="text-lg font-bold text-kb-orange mb-2">{formData.selectedPackage.name}</p>
-                      <p className="text-xs text-gray-600">{t('ทีมงานจะติดต่อกลับเพื่อให้คำปรึกษาและประเมินราคาฟรี', 'Our team will contact you for a free consultation and quote.')}</p>
+                      <p className="text-sm text-gray-600">{t('ทีมงานจะติดต่อกลับเพื่อให้คำปรึกษาและประเมินราคาฟรี', 'Our team will contact you for a free consultation and quote.')}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -260,7 +260,7 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <motion.div
                   >
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
+                    <label htmlFor="contact-name" className="block text-base font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
                     <input
                       type="text"
                       id="contact-name"
@@ -274,7 +274,7 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
+                    <label htmlFor="contact-phone" className="block text-base font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
                     <input
                       type="tel"
                       id="contact-phone"
@@ -288,7 +288,7 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label htmlFor="contact-email" className="block text-sm font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
+                    <label htmlFor="contact-email" className="block text-base font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
                     <input
                       type="email"
                       id="contact-email"
@@ -301,7 +301,7 @@ const Contact = () => {
                   </motion.div>
                   <motion.div
                   >
-                    <label htmlFor="contact-message" className="block text-sm font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
+                    <label htmlFor="contact-message" className="block text-base font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
                     <textarea
                       id="contact-message"
                       name="message"

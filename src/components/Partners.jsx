@@ -149,7 +149,7 @@ const Partners = () => {
 
   return (
     <>
-      <section className="py-16 lg:py-20 bg-white overflow-hidden">
+      <section className="py-12 md:py-16 lg:py-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeading
             title={t('อุปกรณ์คุณภาพจาก', 'Quality Equipment from')}
@@ -157,7 +157,7 @@ const Partners = () => {
             subtitle={t('เราคัดสรรเฉพาะอุปกรณ์คุณภาพสูง มาตรฐานสากล รับประกันยาวนาน', 'We select only high-quality, internationally certified equipment with long warranties.')}
           />
 
-          <div className="grid grid-cols-2 lg:flex lg:items-center lg:justify-between gap-x-10 gap-y-10">
+          <div className="grid grid-cols-2 lg:flex lg:items-center lg:justify-between gap-x-10 gap-y-7 md:gap-y-10">
             {partners.map((partner) => (
               <button
                 type="button"

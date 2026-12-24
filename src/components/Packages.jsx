@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLang } from '../i18n';
-import { SectionHeading } from './ui';
+import { More, SectionHeading } from './ui';
 import { baht, prices } from '../data/prices';
 
 const Packages = () => {
@@ -281,7 +281,7 @@ const Packages = () => {
     const muted = 'text-gray-600';
     const line = plan.popular ? 'border-orange-200' : 'border-gray-200';
     return (
-      <div className={`h-full flex flex-col rounded-2xl p-6 lg:p-8 text-kb-dark ${plan.popular ? 'bg-kb-peach ring-2 ring-inset ring-kb-orange' : 'bg-kb-light'}`}>
+      <div className={`h-full flex flex-col rounded-2xl p-5 md:p-6 lg:p-8 text-kb-dark ${plan.popular ? 'bg-kb-peach ring-2 ring-inset ring-kb-orange' : 'bg-kb-light'}`}>
         <div className="flex items-start justify-between gap-3 min-h-[2rem]">
           <h3 className="text-2xl font-bold">{plan.name}</h3>
           {plan.popular && <span className="bg-kb-orange text-kb-dark text-sm font-bold px-3 py-1 rounded-md whitespace-nowrap">{plan.popularLabel}</span>}
@@ -291,19 +291,21 @@ const Packages = () => {
           {plan.battery && <span className="block">{t('แบตเตอรี่', 'Battery')} {plan.battery}</span>}
         </p>
 
-        <p className={`mt-7 text-sm ${muted}`}>{t('เริ่มต้นที่', 'Starting at')}</p>
+        <p className={`mt-4 md:mt-7 ${muted}`}>{t('เริ่มต้นที่', 'Starting at')}</p>
         <p className="font-heading font-bold tracking-tight leading-none mt-2 text-[2.75rem] md:text-4xl lg:text-[3.25rem]">
           {plan.price}
           <span className="text-lg font-semibold ml-2">{t('บาท', 'THB')}</span>
         </p>
 
-        <button type="button" onClick={() => choosePlan(plan)} className={`${plan.popular ? 'btn-kb' : 'btn-kb-ghost'} w-full mt-7`}>
+        <button type="button" onClick={() => choosePlan(plan)} className={`${plan.popular ? 'btn-kb' : 'btn-kb-ghost'} w-full mt-5 md:mt-7`}>
           {t('เลือกแพ็คเกจนี้', 'Choose this package')}
         </button>
 
-        <dl className="mt-8">
+        <p className="md:hidden mt-3">{t('ประหยัดเดือนละ', 'Saves')} <span className="font-semibold">฿{plan.specs.saving}</span>{t('', ' a month')}</p>
+        <More className="mt-1" label={t('ดูรายละเอียดและการรับประกัน', 'Details and warranty')}>
+        <dl className="mt-4 md:mt-8">
           {specRows(plan).map((row) => (
-            <div key={row.label} className={`flex justify-between gap-3 py-2.5 border-t ${line} text-[15px]`}>
+            <div key={row.label} className={`flex justify-between gap-3 py-2.5 border-t ${line} text-base`}>
               <dt className={muted}>{row.label}</dt>
               <dd className="font-semibold text-right">{row.value}</dd>
             </div>
@@ -312,7 +314,7 @@ const Packages = () => {
 
         <ul className={`pt-5 border-t ${line} space-y-2.5`}>
           {plan.features.map((feature) => (
-            <li key={feature.name} className={`flex items-start gap-2.5 text-[15px] ${feature.included ? '' : muted}`}>
+            <li key={feature.name} className={`flex items-start gap-2.5 text-base ${feature.included ? '' : muted}`}>
               {feature.included
                 ? <Check className="w-4 h-4 mt-1 flex-shrink-0 text-kb-orange-dark" strokeWidth={3} />
                 : <X className="w-4 h-4 mt-1 flex-shrink-0 opacity-60" />}
@@ -320,12 +322,13 @@ const Packages = () => {
             </li>
           ))}
         </ul>
+        </More>
       </div>
     );
   };
 
   return (
-    <section id="packages" className="py-20 lg:py-28 bg-white overflow-hidden">
+    <section id="packages" className="py-14 md:py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title={t('เลือกแพ็คเกจ', 'Choose the package')}
@@ -357,7 +360,7 @@ const Packages = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6 items-stretch"
           >
             {currentPackage.plans.map((plan) => <div key={plan.name} className="h-full">{card(plan)}</div>)}
           </motion.div>

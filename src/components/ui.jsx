@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { useLang } from '../i18n';
 
 /** Words the browser wrongly splits at a line end; invisible joiners keep each one whole on screen. */
@@ -16,17 +17,40 @@ export function SectionHeading({ title, highlight, subtitle, stacked = false, cl
   const latinEdge = /[A-Za-z0-9]$/.test(String(title || '')) || /^[A-Za-z0-9]/.test(String(highlight || ''));
   const gap = title && highlight && (lang === 'en' || latinEdge) ? ' ' : '';
   return (
-    <div className={`mb-10 lg:mb-14 ${stacked ? '' : 'lg:flex lg:items-end lg:justify-between lg:gap-16'} ${className}`}>
+    <div className={`mb-7 md:mb-10 lg:mb-14 ${stacked ? '' : 'lg:flex lg:items-end lg:justify-between lg:gap-16'} ${className}`}>
       <h2 className={`max-w-3xl text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold !leading-[1.25] text-kb-dark`}>
         {/* Two whole phrases with a break point between them, so Thai wraps there and not mid-word */}
         {title && <span className="inline-block">{title}</span>}{gap}<wbr />{highlight && <span className="inline-block">{highlight}</span>}
       </h2>
       {subtitle && (
-        <p className={`mt-4 text-base sm:text-lg leading-relaxed max-w-md ${stacked ? '' : 'lg:mt-0 lg:pb-2 lg:w-[24rem] lg:flex-shrink-0'} text-gray-600`}>
+        <p className={`mt-3 md:mt-4 text-base sm:text-lg leading-relaxed max-w-md ${stacked ? '' : 'lg:mt-0 lg:pb-2 lg:w-[24rem] lg:flex-shrink-0'} text-gray-600`}>
           {subtitle}
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Detail that phones keep folded behind a button; wider screens always show it.
+ * `measured` keeps the folded content laid out, for content that reads its own size (the map).
+ */
+export function More({ label, children, measured = false, className = '' }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className={open ? '' : measured ? 'max-md:h-0 max-md:overflow-hidden max-md:invisible' : 'max-md:hidden'}>{children}</div>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={`md:hidden inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 ${className}`}
+      >
+        {open ? t('ย่อ', 'Show less') : label}
+        <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+    </>
   );
 }
 

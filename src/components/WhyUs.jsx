@@ -1,5 +1,6 @@
 import React from 'react';
-import { SectionHeading, CountUp } from './ui';
+import { Check } from 'lucide-react';
+import { CountUp, More, SectionHeading } from './ui';
 import { useLang } from '../i18n';
 
 const WhyUs = () => {
@@ -30,7 +31,7 @@ const WhyUs = () => {
   ];
 
   return (
-    <section id="why-us" className="pt-20 lg:pt-28 bg-white overflow-hidden">
+    <section id="why-us" className="pt-14 md:pt-20 lg:pt-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading title={t('สิ่งที่คุณจะได้รับเมื่อเลือก', 'What you get when you choose')} highlight="KB SOLAR" />
 
@@ -38,10 +39,15 @@ const WhyUs = () => {
       <img loading="lazy"
         src="/media/scene/team.webp"
         alt={t('ครูบอลและทีมช่าง KB Solar หน้างานติดตั้ง', 'Kru Ball and the KB Solar team at an installation')}
-        className="w-full h-80 sm:h-[30rem] lg:h-auto lg:aspect-[5/3] lg:max-h-[62rem] object-cover object-[50%_32%]"
+        className="w-full h-60 sm:h-[30rem] lg:h-auto lg:aspect-[5/3] lg:max-h-[62rem] object-cover object-[50%_32%]"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mt-12 lg:mt-20 grid sm:grid-cols-2 gap-x-12 lg:gap-x-24 gap-y-10 lg:gap-y-14">
+        {/* Phones: the four points as a list first, the full text on request */}
+        <ul className="md:hidden mt-7 space-y-3">
+          {features.map((feature) => <li key={feature.title} className="flex items-start gap-3 text-lg font-semibold text-kb-dark leading-snug"><Check className="w-5 h-5 mt-0.5 text-kb-orange-dark flex-shrink-0" strokeWidth={2.5} />{feature.title}</li>)}
+        </ul>
+        <More className="mt-3" label={t('อ่านรายละเอียด', 'Read the details')}>
+        <div className="mt-8 md:mt-12 lg:mt-20 grid sm:grid-cols-2 gap-x-12 lg:gap-x-24 gap-y-6 md:gap-y-10 lg:gap-y-14">
           {features.map((feature) => (
             <div key={feature.title}>
               <h3 className="text-xl lg:text-[1.75rem] font-bold text-kb-dark !leading-snug">{feature.title}</h3>
@@ -49,14 +55,15 @@ const WhyUs = () => {
             </div>
           ))}
         </div>
+        </More>
       </div>
 
       {/* Warranty: the one full-orange moment on the page */}
-      <div className="mt-20 lg:mt-28 bg-kb-orange text-kb-dark">
+      <div className="mt-12 md:mt-20 lg:mt-28 bg-kb-orange text-kb-dark">
         <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-3 gap-4">
           {warranties.map((item, idx) => (
             <div key={item.years} className={`flex flex-col-reverse justify-end ${idx ? 'border-l-2 border-kb-dark/20 pl-4 sm:pl-10' : ''}`}>
-              <dt className="mt-3 lg:mt-4 font-semibold text-sm sm:text-lg lg:text-xl leading-snug"><span className="block sm:inline">{item.label}</span> {item.sublabel}</dt>
+              <dt className="mt-3 lg:mt-4 font-semibold text-base sm:text-lg lg:text-xl leading-snug"><span className="block sm:inline">{item.label}</span> {item.sublabel}</dt>
               <dd className="flex items-baseline gap-1.5 sm:gap-3">
                 <CountUp value={item.years} duration={1.2} className="font-heading font-bold leading-none tracking-tight text-6xl sm:text-8xl lg:text-[9rem]" />
                 <span className="font-bold text-base sm:text-2xl lg:text-3xl">{t('ปี', 'years')}</span>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLang } from '../i18n';
-import { CountUp } from './ui';
+import { CountUp, More } from './ui';
 
 const KPISection = () => {
   const { t } = useLang();
@@ -65,7 +65,7 @@ const KPISection = () => {
           className="absolute inset-0 w-full h-full object-cover object-[50%_100%]"
         />
         <div className="absolute inset-0 sky-shade" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix pt-20 lg:pt-28 pb-4 min-h-[44rem] lg:min-h-[62rem] flex flex-col justify-between">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix pt-14 md:pt-20 lg:pt-28 pb-4 min-h-[33rem] md:min-h-[44rem] lg:min-h-[62rem] flex flex-col justify-between">
           <div>
             <h2 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-bold text-kb-dark !leading-[1.25]">
               <span className="inline-block">{t('ทำไมต้องติดตั้ง', 'Why go')}</span>{t('', ' ')}<wbr /><span className="inline-block">{t('โซลาร์เซลล์?', 'solar?')}</span>
@@ -73,7 +73,7 @@ const KPISection = () => {
             <p className="mt-3 text-gray-700 text-lg lg:text-xl">{t('ประหยัดค่าไฟ และสร้างพลังงานสะอาด', 'Save on electricity and make clean energy')}</p>
           </div>
 
-          <div className="mt-40 lg:flex lg:items-end lg:gap-14">
+          <div className="mt-28 md:mt-40 lg:flex lg:items-end lg:gap-14">
             <p className="flex-shrink-0">
               <CountUp value="168" className={`font-heading font-bold text-kb-orange block text-[8.5rem] sm:text-[13rem] lg:text-[19rem] leading-[.78] tracking-[-.05em]`} />
               <span className="block mt-6 lg:mt-9 text-kb-dark text-xl lg:text-2xl font-semibold">{t('แห่ง ที่เราติดตั้งระบบ Sigenergy', 'Sigenergy systems we installed')} <span className="whitespace-nowrap">{t('ในปี 2569', 'in 2026')}</span></span>
@@ -89,7 +89,7 @@ const KPISection = () => {
 
       {/* Why KB Solar: the photo runs off the right edge and fades into the text side */}
       <div className="relative mt-12 lg:mt-16">
-        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] h-80 sm:h-[28rem] lg:h-auto">
+        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%] h-56 sm:h-[28rem] lg:h-auto">
           <img loading="lazy"
             src="/media/scene/cabinet.webp"
             alt={t('ทีมช่าง KB Solar กำลังติดตั้งระบบ', 'KB Solar technicians at work on a system')}
@@ -99,7 +99,8 @@ const KPISection = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:py-32">
           <div className="lg:w-[42%] mt-8 lg:mt-0">
             <h3 className="text-3xl lg:text-5xl font-bold text-kb-dark !leading-[1.3]">{t('ทำไมต้องเลือก', 'Why choose')} <span className="inline-block">KB Solar</span></h3>
-            <div className="mt-8 lg:mt-12 space-y-8 lg:space-y-10">
+            <More className="mt-2" label={t('ดูเหตุผล 3 ข้อ', 'See 3 reasons')}>
+            <div className="mt-5 md:mt-8 lg:mt-12 space-y-5 md:space-y-8 lg:space-y-10">
               {benefits.map((b) => (
                 <div key={b.title}>
                   <h4 className="text-kb-dark font-bold text-xl lg:text-2xl mb-2">{b.title}</h4>
@@ -107,13 +108,14 @@ const KPISection = () => {
                 </div>
               ))}
             </div>
+            </More>
           </div>
         </div>
       </div>
 
       {/* One customer at a time, big enough to read */}
-      <div className="bg-kb-peach mt-16 lg:mt-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix py-20 lg:py-28">
+      <div className="bg-kb-peach mt-12 md:mt-16 lg:mt-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-container-fix py-14 md:py-20 lg:py-28">
         <h3 className="text-lg lg:text-xl font-semibold text-kb-orange-dark">{t('เสียงจากลูกค้าจริง', 'What our customers say')}</h3>
         <blockquote aria-live="polite" className="mt-5 lg:min-h-[13.5rem] max-w-5xl font-heading font-medium text-kb-dark text-2xl lg:text-[2.5rem] !leading-[1.5]">“{review.text}”</blockquote>
         <div className="mt-8 flex items-center justify-between gap-6">

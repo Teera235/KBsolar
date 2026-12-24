@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Star } from 'lucide-react';
-import { SectionHeading } from './ui';
+import { More, SectionHeading } from './ui';
 import { useLang } from '../i18n';
 
 const Testimonials = () => {
@@ -234,7 +234,7 @@ const Testimonials = () => {
   }, [isPausedRow2]);
 
   const renderCard = (item, key) => (
-    <figure key={key} className="flex-shrink-0 w-[300px] sm:w-[400px] rounded-2xl bg-kb-light p-6 sm:p-8 flex flex-col justify-between">
+    <figure key={key} className="flex-shrink-0 w-[290px] sm:w-[400px] rounded-2xl bg-kb-light p-5 sm:p-8 flex flex-col justify-between">
       <div>
         <div className="flex gap-0.5 mb-4" role="img" aria-label={t(`${item.rating} ดาว`, `${item.rating} stars`)}>
           {[...Array(item.rating)].map((_, i) => (
@@ -245,13 +245,13 @@ const Testimonials = () => {
       </div>
       <figcaption className="mt-6 text-kb-dark font-semibold">
         {item.name}
-        <span className="block text-gray-600 text-sm font-normal mt-0.5">{item.location}, {item.system}</span>
+        <span className="block text-gray-600 text-base font-normal mt-0.5">{item.location}, {item.system}</span>
       </figcaption>
     </figure>
   );
 
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-white overflow-hidden">
+    <section id="testimonials" className="py-14 md:py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title={t('รีวิว', 'Customer')}
@@ -272,6 +272,7 @@ const Testimonials = () => {
             {duplicatedRow1.map((item, idx) => renderCard(item, `row1-${idx}`))}
           </div>
 
+          <More measured label={t('ดูรีวิวเพิ่ม', 'More reviews')}>
           {/* Row 2 - Scroll Left (8 items) */}
           <div
             ref={scrollRef2}
@@ -282,6 +283,7 @@ const Testimonials = () => {
           >
             {duplicatedRow2.map((item, idx) => renderCard(item, `row2-${idx}`))}
           </div>
+          </More>
         </div>
       </div>
     </section>
