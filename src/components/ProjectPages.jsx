@@ -157,7 +157,7 @@ const Job = ({ job }) => {
 
         <section aria-label={t('ภาพหน้างาน', 'Photos from the job')} className="grid grid-cols-2 lg:flex">
           {job.images.slice(1).map((src, i) => (
-            <img loading="lazy" key={src} {...photo(src, '(max-width: 1023px) 110vw, 50vw')} alt={`${heading} ${i + 2}`} className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto lg:h-[30rem] object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
+            <img loading="lazy" key={src} {...photo(src, '(max-width: 1023px) 110vw, 50vw')} alt={`${heading} ${i + 2}`} className={`w-full lg:flex-1 lg:min-w-0 aspect-square lg:aspect-auto ${job.images.length === 3 ? 'lg:h-[40rem] lg:object-[50%_20%]' : 'lg:h-[30rem]'} object-cover ${i === 0 && job.images.length % 2 === 0 ? 'col-span-2' : ''}`} />
           ))}
         </section>
 

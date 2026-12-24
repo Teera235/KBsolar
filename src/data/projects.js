@@ -1295,7 +1295,7 @@ const rawProjects = [
     title: 'Sigenergy 5kW + Battery 18kWh', location: 'นนทบุรี',
     description: { th: 'ระบบ Sigenergy 5kW พร้อมแบตเตอรี่ 9kWh จำนวน 2 ลูก สำรองไฟให้ทั้งบ้าน ไฟดับก็สลับมาใช้แบตเตอรี่ได้ทันที', en: 'Sigenergy 5kW with two 9kWh batteries backing up the whole home, switching to battery at once when the grid goes down.' },
     systemSize: '6.15', annualEnergy: '9,225', costSaving: '3,000 - 3,500',
-    lead: 5, skip: [2, 4],
+    lead: 5, skip: 4,
     images: ['/projects/2-09-2025/1.webp', '/projects/2-09-2025/2.webp', '/projects/2-09-2025/3.webp', '/projects/2-09-2025/4.webp', '/projects/2-09-2025/5.webp'],
     equipment: [
       { name: 'Controller', detail: 'Sigenstor 5kW 1 Phase' },
@@ -1596,11 +1596,11 @@ const rawProjects = [
 // Each post's first image is its promo poster and the rest carry a contact strip along the
 // bottom; show the job's own photographs instead, with the strip cropped off
 // (public/media/work, built by `npm run media`). `lead` is the photo to open with when it is not
-// number 2; `skip` leaves out a photo (or a list of them) with poster art on it.
+// number 2; `skip` leaves out a photo with poster text on it.
 export const projects = rawProjects.map((p) => ({
   ...p,
   images: p.images.slice(1).map((_, i) => i + 2)
-    .filter((n) => ![p.skip].flat().includes(n))
+    .filter((n) => n !== p.skip)
     .sort((a, b) => (b === p.lead) - (a === p.lead))
     .map((n) => `/media/work/${p.date}-${n}.webp`),
 }));
