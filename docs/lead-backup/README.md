@@ -6,7 +6,7 @@
 ## ฝั่ง Google
 1. สร้าง Google Sheet แล้วเปิด Extensions > Apps Script
 2. วาง `Code.gs` และ `appsscript.json` (เปิดให้เห็นไฟล์หลังได้ที่ Project Settings)
-3. เลือกฟังก์ชัน `ทดสอบ` กด Run แล้วกดอนุญาต จะมีแถวทดสอบขึ้นในชีต
+3. เลือกฟังก์ชัน `ทดสอบ` กด Run > Review permissions > ลิงก์แดง "Go to ... (unsafe)" (ปุ่ม Back to safety คือยกเลิก) > ติ๊กครบ > Continue จะมีแถวทดสอบขึ้นในชีต
 4. Deploy > New deployment > Web app: Execute as **Me**, Who has access **Anyone**
 5. เอาที่อยู่ที่ลงท้ายด้วย `/exec` ไปใส่ใน `LEAD_BACKUP_URL` ที่ `src/leads.js`
 

@@ -1,6 +1,6 @@
 // Web address of the Google Sheet script that keeps a second copy of every enquiry and alerts the team on LINE.
 // Setup: docs/lead-backup. Empty = off, and the form works by email alone.
-export const LEAD_BACKUP_URL = '';
+export const LEAD_BACKUP_URL = 'https://script.google.com/macros/s/AKfycbyZbTUny6ldo1pKqaD5rBbIuqKqngrNzrFu23sETdJLjyBSEl-Ba4RwhVD3q0p3qA7s/exec';
 
 /** Saves the enquiry in the sheet. Resolves to true only when the script confirms it was saved. */
 export async function backupLead(lead) {
