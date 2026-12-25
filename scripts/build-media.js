@@ -83,7 +83,7 @@ async function main() {
   fs.mkdirSync(path.join(out, 'share'), { recursive: true });
   const guideImages = Object.fromEntries([...fs.readFileSync(path.join(root, 'src/data/guides.js'), 'utf8').matchAll(/slug: '([^']+)',[\s\S]*?image: '\/([^']+)'/g)].map((m) => [m[1], m[2]]));
   const share = {
-    'home': 'og-image.webp',
+    'kb-solar': '../photos/share/site.jpg', // team photo with the name; the middle square must work alone, LINE crops to it
     'rracks-solarhub-event': 'Blog/solar-house-1.jpg',
     'solar-design-kasetsart-lvtopsun': 'Blog/lvtopsun-kasetsart.png',
     'solar-user-training': ['Blog/training-solar.png', 190], // tall photos: where the crop starts, so the face stays in
