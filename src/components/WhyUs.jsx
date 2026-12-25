@@ -36,30 +36,47 @@ const WhyUs = () => {
         <SectionHeading title={t('สิ่งที่คุณจะได้รับเมื่อเลือก', 'What you get when you choose')} highlight="KB SOLAR" />
 
       </div>
-      <img loading="lazy"
-        src="/media/scene/team.webp"
-        alt={t('ครูบอลและทีมช่าง KB Solar หน้างานติดตั้ง', 'Kru Ball and the KB Solar team at an installation')}
-        className="w-full h-60 sm:h-[30rem] lg:h-auto lg:aspect-[5/3] lg:max-h-[62rem] object-cover object-[50%_32%]"
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Phones: the four points as a list first, the full text on request */}
-        <ul className="md:hidden mt-7 space-y-3">
-          {features.map((feature) => <li key={feature.title} className="flex items-start gap-3 text-lg font-semibold text-kb-dark leading-snug"><Check className="w-5 h-5 mt-0.5 text-kb-orange-dark flex-shrink-0" strokeWidth={2.5} />{feature.title}</li>)}
-        </ul>
-        <More className="mt-3" label={t('อ่านรายละเอียด', 'Read the details')}>
-        <div className="mt-8 md:mt-12 lg:mt-20 grid sm:grid-cols-2 gap-x-12 lg:gap-x-24 gap-y-6 md:gap-y-10 lg:gap-y-14">
-          {features.map((feature) => (
-            <div key={feature.title}>
-              <h3 className="text-xl lg:text-[1.75rem] font-bold text-kb-dark !leading-snug">{feature.title}</h3>
-              <p className="mt-3 text-gray-600 text-base lg:text-lg leading-relaxed">{feature.description}</p>
-            </div>
-          ))}
+      {/* One picture with the four points on it. From tablets up the text always starts below the faces
+          (margins in % follow the picture's width) and the shade starts with the text. */}
+      <div className="relative isolate overflow-hidden flex items-end min-h-[36rem] md:min-h-0 bg-kb-dark">
+        <img loading="lazy"
+          src="/media/scene/team.webp"
+          alt={t('ครูบอลและทีมช่าง KB Solar หน้างานติดตั้ง', 'Kru Ball and the KB Solar team at an installation')}
+          className="absolute inset-0 -z-10 w-full h-full md:h-auto xl:-mt-[6%] object-cover object-[54%_60%]"
+        />
+        <div className="md:hidden absolute inset-0 -z-10 bg-gradient-to-t from-kb-dark/95 from-10% via-kb-dark/80 via-30% to-transparent to-60%" />
+        <div className="w-full md:mt-[50%] md:pt-[8%] xl:mt-[44%] xl:pt-[7%] md:bg-gradient-to-b from-transparent via-kb-dark/80 via-[18%] xl:via-[28%] to-kb-dark to-[45%] xl:to-kb-dark/90 xl:to-100%">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12 lg:pb-14 text-white">
+          {/* Phones: the titles on the picture, the full text on request below it */}
+          <ul className="md:hidden space-y-3">
+            {features.map((feature) => <li key={feature.title} className="flex items-start gap-3 text-lg font-semibold leading-snug"><Check className="w-5 h-5 mt-0.5 text-kb-orange flex-shrink-0" strokeWidth={2.5} />{feature.title}</li>)}
+          </ul>
+          <div className="hidden md:grid grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-8">
+            {features.map((feature) => (
+              <div key={feature.title}>
+                <h3 className="text-xl xl:text-2xl font-bold !leading-snug xl:min-h-[2.75em] text-balance">{feature.title}</h3>
+                <p className="mt-3 text-white/90 text-base leading-relaxed">{feature.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
+        </div>
+      </div>
+      <div className="md:hidden px-4 sm:px-6">
+        <More className="mt-3" label={t('อ่านรายละเอียด', 'Read the details')}>
+          <div className="mt-8 space-y-6">
+            {features.map((feature) => (
+              <div key={feature.title}>
+                <h3 className="text-xl font-bold text-kb-dark !leading-snug">{feature.title}</h3>
+                <p className="mt-3 text-gray-600 text-base leading-relaxed">{feature.description}</p>
+              </div>
+            ))}
+          </div>
         </More>
       </div>
 
       {/* Warranty: the one full-orange moment on the page */}
-      <div className="mt-12 md:mt-20 lg:mt-28 bg-kb-orange text-kb-dark">
+      <div className="mt-8 md:mt-0 bg-kb-orange text-kb-dark">
         <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-3 gap-4">
           {warranties.map((item, idx) => (
             <div key={item.years} className={`flex flex-col-reverse justify-end ${idx ? 'border-l-2 border-kb-dark/20 pl-4 sm:pl-10' : ''}`}>
