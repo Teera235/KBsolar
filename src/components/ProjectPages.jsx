@@ -8,9 +8,12 @@ import { blogPosts } from '../data/posts';
 import { placeName } from '../data/places';
 import BlogDetail from './BlogDetail';
 import AskBox from './AskBox';
+import { KoratDetails, KoratPrices } from './Korat';
+import { korat } from '../data/korat';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { photo } from '../photo';
+import { baht, prices } from '../data/prices';
 
 export const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -47,7 +50,7 @@ export const Opening = ({ image, alt, children }) => (
   </header>
 );
 
-export const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
+export const JobGrid = ({ jobs, heading: Heading = 'h2', children }) => {
   const { t } = useLang();
   const { tx } = useProjectText(t);
   return (
@@ -59,6 +62,7 @@ export const JobGrid = ({ jobs, heading: Heading = 'h2' }) => {
           <p className="mt-1 text-gray-600">{t(placeName(p.location))} <span className="ml-2 font-semibold text-kb-dark whitespace-nowrap">{p.systemSize} kWp</span></p>
         </Link>
       ))}
+      {children}
     </div>
   );
 };
@@ -213,24 +217,39 @@ export const ProvincePage = () => {
 
 const Province = ({ area }) => {
   const { t } = useLang();
-  const place = t(placeName(area.name));
-  const title = t(`ติดตั้งโซลาร์เซลล์ ${place}`, `Solar installation in ${place}`);
+  const home = area.slug === korat.slug;
+  const place = home ? t('โคราช', 'Korat') : t(placeName(area.name));
+  const title = t(`${home ? 'รับ' : ''}ติดตั้งโซลาร์เซลล์ ${place}`, `Solar installation in ${place}`);
   usePageTitle(title);
   useTop(area.slug);
   return (
     <div className="bg-white">
       <Opening image={area.projects[0].images[0]} alt={title}>
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects']]} />
-        <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{t('ติดตั้งโซลาร์เซลล์', 'Solar installation')} <span className="block">{t(place, `in ${place}`)}</span></h1>
+        <h1 className="mt-5 text-4xl lg:text-6xl font-bold !leading-[1.3]">{t(`${home ? 'รับ' : ''}ติดตั้งโซลาร์เซลล์`, 'Solar installation')} <span className="block">{t(place, `in ${place}`)}</span></h1>
         <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">
-          {t(`ดู ${area.projects.length} งานที่เราติดตั้งจริงใน${place} ขนาด ${sizeRange(area.projects)} kWp พร้อมอุปกรณ์ที่ใช้และค่าไฟที่ลดได้`, `See ${area.projects.length} systems we installed in ${place}, ${sizeRange(area.projects)} kWp, with their equipment and savings.`)}
+          {home
+            ? t(`ทีมครูบอลอยู่ที่ ต.หนองจะบก อ.เมืองนครราชสีมา รับออกแบบ ติดตั้ง และยื่นเรื่องกับการไฟฟ้าให้ ราคาเริ่มต้น ${baht(prices.ongrid[3])} บาท มีผลงานจริงในจังหวัดให้ดู ${area.projects.length} งาน`, `Kru Ball's team is based in Nong Chabok, Mueang Nakhon Ratchasima. We design, install and handle the grid approval, from ${baht(prices.ongrid[3])} THB, with ${area.projects.length} jobs in the province to see.`)
+            : t(`ดู ${area.projects.length} งานที่เราติดตั้งจริงใน${place} ขนาด ${sizeRange(area.projects)} kWp พร้อมอุปกรณ์ที่ใช้และค่าไฟที่ลดได้`, `See ${area.projects.length} systems we installed in ${place}, ${sizeRange(area.projects)} kWp, with their equipment and savings.`)}
         </p>
         <div className="mt-8"><ContactButtons /></div>
       </Opening>
       <main>
-        <section className={`${wrap} py-14 lg:py-24`}>
-          <JobGrid jobs={area.projects} />
+        {home && <KoratPrices />}
+        <section className={`${wrap} ${home ? 'pb-14 lg:pb-24' : 'py-14 lg:py-24'}`}>
+          {home && <h2 className="mb-8 lg:mb-12 text-2xl lg:text-4xl font-bold text-kb-dark">{t(`ผลงานในโคราช ${area.projects.length} งาน`, `${area.projects.length} jobs in Korat`)}</h2>}
+          <JobGrid jobs={area.projects} heading={home ? 'h3' : 'h2'}>
+            {/* Ten jobs leave two empty places in a row of three */}
+            {home && area.projects.length % 3 === 1 && (
+              <div className="hidden lg:flex lg:col-span-2 flex-col items-start justify-center rounded-2xl bg-kb-light px-14">
+                <p className="text-3xl font-bold text-kb-dark !leading-[1.35]">{t('ยังไม่เจองานที่เหมือนบ้านคุณ', 'Nothing like your home yet?')}</p>
+                <p className="mt-3 text-lg text-gray-700 leading-relaxed">{t('เรามีงานในจังหวัดอื่นด้วย ทั้งบ้าน โรงงาน โรงแรม และสวน', 'We have jobs in other provinces too: homes, factories, hotels and farms.')}</p>
+                <Link to="/projects" className="btn-kb-ghost mt-7">{t(`ดูผลงานทั้งหมด ${projects.length} งาน`, `See all ${projects.length} projects`)}</Link>
+              </div>
+            )}
+          </JobGrid>
         </section>
+        {home && <KoratDetails about={title} image="/media/work/9-05-2025-3.webp" />}
         <section className="bg-kb-light py-14 lg:py-20">
           <div className={wrap}>
             <h2 className="mb-6 text-2xl lg:text-4xl font-bold text-kb-dark">{t('จังหวัดอื่น', 'Other provinces')}</h2>
