@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
 import { baht, prices } from '../data/prices';
+import { lineUrl } from '../line';
 
 // Bill ranges and sizes follow the FAQ; prices are the On-Grid starting prices.
 const BILLS = [
@@ -10,11 +11,6 @@ const BILLS = [
   { bill: { th: '4,000-6,000', en: '4,000-6,000' }, size: '8kW', price: baht(prices.ongrid[8]) },
   { bill: { th: 'มากกว่า 6,000', en: 'Over 6,000' } },
 ];
-
-// Only the LINE phone app can open a chat with the message already typed; computers get the add-friend page.
-const lineUrl = (text) => (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-  ? `https://line.me/R/oaMessage/%40kbsolar/?${encodeURIComponent(text)}`
-  : 'https://line.me/R/ti/p/@kbsolar');
 
 /** Pick a bill, see a likely size and price, then ask on LINE, by phone or through the form. `about` names the page. */
 const AskBox = ({ about, className = '' }) => {

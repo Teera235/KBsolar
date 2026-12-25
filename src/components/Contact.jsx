@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { track } from '../track';
 import { useLang } from '../i18n';
+import { canPrefillLine, lineUrl } from '../line';
 import { SectionHeading } from './ui';
 
 // EmailJS Configuration
@@ -125,6 +126,14 @@ const Contact = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  // If the email service is down, the same message can go to the shop's LINE account
+  const lineMessage = [
+    `${t('ชื่อ', 'Name')}: ${formData.name}`,
+    `${t('โทร', 'Phone')}: ${formData.phone}`,
+    formData.email && `${t('อีเมล', 'Email')}: ${formData.email}`,
+    formData.message,
+  ].filter(Boolean).join('\n');
 
   const contactInfo = [
     {
@@ -330,7 +339,22 @@ const Contact = () => {
                     )}
                   </button>
                   {error && (
-                    <p className="text-red-500 text-sm text-center mt-2">{t('ส่งข้อความไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'Your message could not be sent. Please try again.')}</p>
+                    <div role="alert" className="rounded-lg border border-kb-orange bg-white p-5">
+                      <p className="font-bold text-kb-dark">{t('ระบบส่งข้อความขัดข้อง ข้อความยังไม่ถึงเรา', 'The form is not working right now, so we have not received your message')}</p>
+                      <p className="mt-1 text-base text-gray-700">{canPrefillLine()
+                        ? t('ส่งทาง LINE แทนได้เลย เราใส่ข้อความที่คุณพิมพ์ไว้ให้แล้ว หรือโทรหาเรา', 'Send it on LINE instead (your message is already filled in), or call us.')
+                        : t('กดส่งทาง LINE แล้ววางข้อความในแชตได้เลย เราคัดลอกให้ตอนกด หรือโทรหาเรา', 'Press Send on LINE and paste your message in the chat (we copy it when you press), or call us.')}</p>
+                      <div className="mt-4 flex flex-col sm:flex-row gap-3">
+                        <a href={lineUrl(lineMessage)} onClick={() => { if (!canPrefillLine()) navigator.clipboard?.writeText(lineMessage).catch(() => {}); }} target="_blank" rel="noopener noreferrer" className="btn-kb flex-1 whitespace-nowrap">
+                          <MessageCircle className="w-5 h-5" />
+                          {t('ส่งทาง LINE', 'Send on LINE')}
+                        </a>
+                        <a href="tel:0872500566" className="btn-kb-ghost flex-1 whitespace-nowrap">
+                          <Phone className="w-5 h-5" />
+                          087-250-0566
+                        </a>
+                      </div>
+                    </div>
                   )}
                 </form>
               )}
