@@ -44,7 +44,7 @@ const business = {
   '@type': 'LocalBusiness', '@id': `${SITE}/#business`,
   name: 'KB Solar Energy', alternateName: ['KB Solar ครูบอล', 'บริษัท เคบี โซล่าร์ เอ็นเนอร์จี้ จำกัด'],
   description: 'ออกแบบและติดตั้งระบบโซลาร์เซลล์ On-Grid, Hybrid และ Off-Grid พร้อมแบตเตอรี่ สำหรับบ้าน ธุรกิจ และโรงงาน',
-  url: `${SITE}/`, logo: `${SITE}/logo.webp`, image: `${SITE}/media/share/home.jpg`,
+  url: `${SITE}/`, logo: `${SITE}/logo.webp`, image: `${SITE}/media/share/kb-solar.jpg`,
   telephone: '+66-87-250-0566', priceRange: '฿฿฿',
   address: { '@type': 'PostalAddress', streetAddress: '555/270 หมู่ 3 ต.หนองจะบก', addressLocality: 'อ.เมือง', addressRegion: 'นครราชสีมา', postalCode: '30000', addressCountry: 'TH' },
   areaServed: { '@type': 'Country', name: 'Thailand' },
@@ -56,7 +56,10 @@ const publisher = { '@type': 'Organization', '@id': business['@id'], name: busin
 
 const homeDescription = 'KB Solar Energy - ผู้เชี่ยวชาญ Solar Cell Hybrid ระบบโซลาร์เซลล์ไฮบริด On-Grid Off-Grid ครบวงจร ติดตั้งโดยทีมวิศวกรมืออาชีพ รับประกันงาน คืนทุนไว 4-6 ปี';
 const pages = [{
-  url: '/', file: 'index.html', title: HOME_TITLE, description: homeDescription, image: '/media/share/home.jpg', type: 'website',
+  url: '/', file: 'index.html', title: HOME_TITLE, description: homeDescription, image: '/media/share/kb-solar.jpg', type: 'website',
+  // Shown when the link is shared in LINE or Facebook, where long titles get cut
+  shareTitle: 'KB Solar Energy รับติดตั้งโซลาร์เซลล์ บ้านและโรงงาน',
+  shareDescription: `ออกแบบและติดตั้งโดยครูบอลและทีมช่าง ดูผลงานจริง ${projects.length} งาน พร้อมราคาเริ่มต้น`,
   schema: [business, { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'KB Solar Energy', url: `${SITE}/`, inLanguage: 'th', publisher: { '@id': business['@id'] } }],
 }];
 const sharePicture = (slug, url) => {
@@ -86,7 +89,7 @@ for (const post of blogPosts) {
 }
 
 pages.push({
-  url: '/blog', file: 'blog/index.html', title: 'บทความโซลาร์เซลล์ ราคา สิทธิจากรัฐ และการเลือกระบบ | KB Solar Energy', type: 'website', image: '/media/share/home.jpg',
+  url: '/blog', file: 'blog/index.html', title: 'บทความโซลาร์เซลล์ ราคา สิทธิจากรัฐ และการเลือกระบบ | KB Solar Energy', type: 'website', image: '/media/share/kb-solar.jpg',
   description: 'รวมบทความและข่าวจาก KB Solar Energy เรื่องราคาติดตั้งโซลาร์เซลล์ เงินสนับสนุนและภาษี แบตเตอรี่ และการเลือกระบบให้เหมาะกับบ้าน',
   schema: [trail(['บทความ', '/blog'])],
 });
@@ -108,7 +111,7 @@ const jobList = (name, url, list) => ({
 });
 const allJobs = 'ผลงานติดตั้งโซลาร์เซลล์';
 pages.push({
-  url: '/projects', file: 'projects/index.html', title: `${allJobs} ${projects.length} งาน บ้าน โรงงาน โรงแรม | KB Solar Energy`, type: 'website', image: '/media/share/home.jpg',
+  url: '/projects', file: 'projects/index.html', title: `${allJobs} ${projects.length} งาน บ้าน โรงงาน โรงแรม | KB Solar Energy`, type: 'website', image: '/media/share/kb-solar.jpg',
   description: `ดูผลงานติดตั้งโซลาร์เซลล์จริง ${projects.length} งานของ KB Solar Energy ขนาด ${sizeRange(projects)} kWp พร้อมรูปหน้างาน อุปกรณ์ที่ใช้ และค่าไฟที่ลดได้ แยกตามจังหวัด`,
   schema: [jobList(allJobs, '/projects', projects), trail([allJobs, '/projects'])],
 });
@@ -142,7 +145,7 @@ for (const key of ['url', 'title', 'description']) {
   const seen = new Set();
   for (const p of pages) { if (seen.has(p[key])) throw new Error(`Two pages share the ${key} "${p[key]}"`); seen.add(p[key]); }
 }
-pages.push({ url: '/404', file: '404.html', title: 'ไม่พบหน้านี้ | KB Solar Energy', description: homeDescription, image: '/media/share/home.jpg', type: 'website', noindex: true });
+pages.push({ url: '/404', file: '404.html', title: 'ไม่พบหน้านี้ | KB Solar Energy', description: homeDescription, image: '/media/share/kb-solar.jpg', type: 'website', noindex: true });
 
 const shell = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 const swap = (html, pattern, value) => {
@@ -160,9 +163,9 @@ for (const page of pages) {
   html = swap(html, /<link rel="canonical"[^>]*>/, page.noindex ? '' : `<link rel="canonical" href="${SITE}${page.url}"/>`);
   meta('description', page.description);
   meta('robots', page.noindex ? 'noindex' : 'index, follow, max-image-preview:large');
-  meta('og:type', page.type); meta('og:url', SITE + page.url); meta('og:title', page.title);
-  meta('og:description', page.description); meta('og:image', SITE + page.image); meta('og:image:alt', page.title);
-  meta('twitter:url', SITE + page.url); meta('twitter:title', page.title); meta('twitter:description', page.description); meta('twitter:image', SITE + page.image);
+  meta('og:type', page.type); meta('og:url', SITE + page.url); meta('og:title', page.shareTitle || page.title);
+  meta('og:description', page.shareDescription || page.description); meta('og:image', SITE + page.image); meta('og:image:alt', page.title);
+  meta('twitter:url', SITE + page.url); meta('twitter:title', page.shareTitle || page.title); meta('twitter:description', page.shareDescription || page.description); meta('twitter:image', SITE + page.image);
   if (page.url !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*sky-2000[^>]*>|<link rel="preload"[^>]*(?:teacher|kruball-720)\.webp[^>]*>/g, '');
   if (page.schema) html = swap(html, /<\/head>/, `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': page.schema }).replace(/</g, '\\u003c')}</script></head>`);
   html = swap(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`);
