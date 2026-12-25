@@ -37,6 +37,7 @@ const { SITE, HOME_TITLE } = require('../src/seo');
 const { blogPosts } = require('../src/data/posts');
 const { guides } = require('../src/data/guides');
 const { projects, provincePages, provincePage, projectHeading, sizeRange, postedOn } = require('../src/data/projects');
+const { korat } = require('../src/data/korat');
 const { blogContent } = require('../src/components/BlogDetail');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -118,11 +119,16 @@ pages.push({
 for (const area of provincePages) {
   const url = `/projects/province/${area.slug}`;
   const name = `ติดตั้งโซลาร์เซลล์ ${area.name}`;
+  const home = area.slug === korat.slug;
   pages.push({
-    url, file: `${url.slice(1)}/index.html`, title: `${name} ผลงานจริง ${area.projects.length} งาน | KB Solar Energy`, type: 'website',
+    url, file: `${url.slice(1)}/index.html`, title: home ? korat.pageTitle : `${name} ผลงานจริง ${area.projects.length} งาน | KB Solar Energy`, type: 'website',
     image: sharePicture(area.projects[0].slug, url),
-    description: `รับติดตั้งโซลาร์เซลล์ใน${area.name} ดูผลงานจริง ${area.projects.length} งาน ขนาด ${sizeRange(area.projects)} kWp พร้อมรูปหน้างาน อุปกรณ์ที่ใช้ และค่าไฟที่ลดได้ โทร 087-250-0566`,
-    schema: [jobList(name, url, area.projects), trail([allJobs, '/projects'], [name, url])],
+    description: home ? korat.pageDescription(area.projects.length) : `รับติดตั้งโซลาร์เซลล์ใน${area.name} ดูผลงานจริง ${area.projects.length} งาน ขนาด ${sizeRange(area.projects)} kWp พร้อมรูปหน้างาน อุปกรณ์ที่ใช้ และค่าไฟที่ลดได้ โทร 087-250-0566`,
+    schema: [jobList(name, url, area.projects), trail([allJobs, '/projects'], [name, url]), ...(home ? [
+      business,
+      { '@type': 'Service', serviceType: 'ติดตั้งโซลาร์เซลล์', name: 'รับติดตั้งโซลาร์เซลล์ โคราช', url: SITE + url, provider: { '@id': business['@id'] }, areaServed: { '@type': 'AdministrativeArea', name: 'จังหวัดนครราชสีมา' } },
+      { '@type': 'FAQPage', mainEntity: korat.faq.map(({ q, a }) => ({ '@type': 'Question', name: q.th, acceptedAnswer: { '@type': 'Answer', text: a.th } })) },
+    ] : [])],
   });
 }
 for (const job of projects) {
