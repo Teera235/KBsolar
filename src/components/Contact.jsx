@@ -3,6 +3,7 @@ import { Phone, MessageCircle, Youtube, MapPin, Send, CheckCircle, Loader2, Pack
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { track } from '../track';
+import { backupLead } from '../leads';
 import { useLang } from '../i18n';
 import { canPrefillLine, lineUrl } from '../line';
 import { SectionHeading } from './ui';
@@ -94,33 +95,54 @@ const Contact = () => {
     setLoading(true);
     setError(false);
 
+    const message = formData.selectedPackage
+      ? `แพ็คเกจที่เลือก: ${formData.selectedPackage.name}\n\n${formData.message}`
+      : formData.message;
+
+    let emailOk = false;
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_phone: formData.phone,
-          from_email: formData.email || 'ไม่ได้ระบุ',
-          message: formData.selectedPackage 
-            ? `แพ็คเกจที่เลือก: ${formData.selectedPackage.name}\n\n${formData.message}`
-            : formData.message,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-      
+      // Give up after 10 seconds so a stuck email service cannot hold back the second copy
+      await Promise.race([
+        emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: formData.name,
+            from_phone: formData.phone,
+            from_email: formData.email || 'ไม่ได้ระบุ',
+            message,
+          },
+          EMAILJS_PUBLIC_KEY
+        ),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 10000)),
+      ]);
+      emailOk = true;
+    } catch (err) {
+      console.error('EmailJS Error:', err);
+    }
+
+    const backup = backupLead({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      message,
+      page: window.location.href,
+      trap: e.target.elements.kb_trap.value,
+      emailOk,
+    });
+
+    // The enquiry arrived if either copy did; only wait for the second when the email failed
+    if (emailOk || await backup) {
       track('generate_lead', { method: 'form' });
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
         setFormData({ name: '', phone: '', email: '', message: '', selectedPackage: null });
       }, 5000);
-    } catch (err) {
-      console.error('EmailJS Error:', err);
+    } else {
       setError(true);
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   const handleChange = (e) => {
@@ -267,6 +289,8 @@ const Contact = () => {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Hidden from people; bots that fill it in are ignored by the lead sheet */}
+                  <input type="text" name="kb_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <motion.div
                   >
                     <label htmlFor="contact-name" className="block text-base font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
