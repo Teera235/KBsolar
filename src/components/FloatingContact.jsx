@@ -1,15 +1,15 @@
 import React from 'react';
 import { useLang } from '../i18n';
+import { lineLink } from '../line';
 
-const FloatingContact = () => {
+/** `message` is typed into the chat for the visitor, on a phone. */
+const FloatingContact = ({ message }) => {
   const { t } = useLang();
   return (
     <div className="floating-btn fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       {/* LINE Button */}
       <a
-        href="https://line.me/R/ti/p/@kbsolar"
-        target="_blank"
-        rel="noopener noreferrer"
+        {...lineLink(message)}
         aria-label={t('คุยกับครูบอลทาง LINE', 'Chat with Kru Ball on LINE')}
         className="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 bg-[#00B900] hover:bg-[#00A000] relative"
       >
