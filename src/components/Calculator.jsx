@@ -21,6 +21,7 @@ import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 import { baht, prices } from '../data/prices';
 import { estimate } from '../data/solarMath';
+import { quoteFromCalculator, sendToQuote } from '../quote';
 
 // Usual share of power used by day; the visitor can move the slider afterwards
 const DAY_SHARE = { residential: 50, commercial: 80, industrial: 80, agricultural: 70 };
@@ -115,7 +116,7 @@ const Calculator = () => {
     setTimeout(() => {
       clearInterval(progressInterval);
       setCalculationProgress(100);
-      setResults({ ...estimate(parseFloat(formData.monthlyBill), formData.usageRatio), phase: formData.phase });
+      setResults({ ...estimate(parseFloat(formData.monthlyBill), formData.usageRatio), phase: formData.phase, building: formData.buildingType, dayPercent: formData.usageRatio });
       
       setIsCalculating(false);
       setCalculationProgress(0);
@@ -612,9 +613,8 @@ const Calculator = () => {
                 )}
 
                 {/* CTA */}
-                <a href="#contact" className="btn-kb w-full py-4">
-                  <CheckCircle className="w-5 h-5" />
-                  {t('สนใจติดตั้ง ติดต่อเราเลย', 'Interested? Contact us')}
+                <a href="#quote-form" onClick={() => sendToQuote(quoteFromCalculator(results))} className="btn-kb w-full py-4">
+                  {t('ขอใบเสนอราคาจากผลนี้', 'Get a quote for this result')}
                   <ArrowRight className="w-5 h-5" />
                 </a>
 
