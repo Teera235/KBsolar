@@ -4,6 +4,8 @@ import { useState, useEffect, useMemo } from 'react';
 import { useLang } from '../i18n';
 import { keepWords } from './ui';
 import { blogPosts } from '../data/posts';
+import { useTop } from '../page';
+import NotFound from './NotFound';
 import NewsDetail from './NewsDetail';
 import AskBox from './AskBox';
 import Footer from './Footer';
@@ -627,28 +629,14 @@ const BlogDetail = () => {
   };
 
   // A new page starts at its top, even when opened from halfway down another one
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slug]);
+  useTop(slug);
 
   const news = blogPosts.find((p) => p.news && p.slug === slug);
   usePageTitle(blog?.title || (news && t(news.title)) || t('ไม่พบหน้านี้', 'Page not found'));
 
   if (news) return <NewsDetail post={news} />;
 
-  if (!blog) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-kb-dark mb-4">{t('ไม่พบหน้านี้', 'Page not found')}</h1>
-          <button
-            onClick={() => navigate('/')}
-            className="bg-kb-orange text-kb-dark px-6 py-3 rounded-full font-semibold hover:bg-orange-400 transition-all"
-          >
-            {t('กลับหน้าหลัก', 'Back to Home')}
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!blog) return <NotFound />;
 
   const Icon = blog.icon;
   const colorClasses = {

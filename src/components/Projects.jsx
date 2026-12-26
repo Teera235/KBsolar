@@ -109,7 +109,7 @@ const Projects = () => {
 
         {/* Bento grid: every 5-tile group has one big tile, alternating left / right */}
         <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[190px] sm:auto-rows-[220px] lg:auto-rows-[240px] gap-3 sm:gap-4 lg:grid-flow-dense">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {displayedProjects.map((project, idx) => {
               const big = idx % 5 === 0;
               const bigRight = big && Math.floor(idx / 5) % 2 === 1;

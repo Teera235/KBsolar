@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { usePageTitle, HOME_TITLE } from '../seo';
 import Hero from '../components/Hero';
@@ -21,6 +21,9 @@ import Footer from '../components/Footer';
 import FloatingContact from '../components/FloatingContact';
 import BackToTop from '../components/BackToTop';
 
+// Each in its own Suspense, so the browser starts them one by one and a tap in between still gets an answer
+const sections = [Hero, Partners, Projects, Packages, Calculator, KPISection, Services, HowItWorks, WhyUs, YouTubeVideos, Testimonials, Blog, AboutUs, FAQ, CTABand, Contact, Footer, FloatingContact, BackToTop];
+
 const HomePage = () => {
   const location = useLocation();
   usePageTitle(HOME_TITLE, false);
@@ -36,25 +39,7 @@ const HomePage = () => {
 
   return (
     <>
-      <Hero />
-      <Partners />
-      <Projects />
-      <Packages />
-      <Calculator />
-      <KPISection />
-      <Services />
-      <HowItWorks />
-      <WhyUs />
-      <YouTubeVideos />
-      <Testimonials />
-      <Blog />
-      <AboutUs />
-      <FAQ />
-      <CTABand />
-      <Contact />
-      <Footer />
-      <FloatingContact />
-      <BackToTop />
+      {sections.map((Section, i) => <Suspense key={i} fallback={null}><Section /></Suspense>)}
     </>
   );
 };

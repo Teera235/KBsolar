@@ -93,13 +93,7 @@ const Navbar = () => {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.querySelector(href);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      navigate('/', { state: { scrollTo: href.slice(1) } });
     } else {
       const element = document.querySelector(href);
       if (element) {

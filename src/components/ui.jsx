@@ -65,13 +65,20 @@ export function CountUp({ value, duration = 1.6, className = '' }) {
   const reduce = useReducedMotion();
   const str = String(value);
   const match = str.match(/(\d[\d,]*\.?\d*)(?!.*\d)/);
-  const [shown, setShown] = useState(match && !reduce && typeof window !== 'undefined' ? str.replace(match[1], '0') : str);
+  const [shown, setShown] = useState(str);
+  const count = useRef(false);
+
+  // Only a number that is still below the screen starts from 0: one already being read stays as it is
+  useEffect(() => {
+    if (!match || reduce || ref.current.getBoundingClientRect().top < window.innerHeight) return;
+    count.current = true;
+    setShown(str.replace(match[1], '0'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    if (!match || reduce || !inView) {
-      if (reduce || !match) setShown(str);
-      return;
-    }
+    if (!match || reduce || !count.current) { setShown(str); return undefined; }
+    if (!inView) return undefined;
     const target = parseFloat(match[1].replace(/,/g, ''));
     const decimals = (match[1].split('.')[1] || '').length;
     const comma = match[1].includes(',');
