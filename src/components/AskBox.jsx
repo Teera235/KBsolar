@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
-import { lineUrl } from '../line';
+import { lineLink } from '../line';
 import { BILLS, sendToQuote } from '../quote';
 
 /** Pick a bill, see a likely size and price, then ask on LINE, by phone or through the form. `about` names the page; `note` says what the price leaves out. */
@@ -37,7 +37,7 @@ const AskBox = ({ about, note, className = '' }) => {
         {picked && !picked.size && t('น่าจะต้องใช้ระบบ 8-10kW ขึ้นไป ส่งรูปบิลค่าไฟมาให้ครูบอลออกแบบและเสนอราคาให้', 'You will likely need 8-10kW or more. Send Kru Ball a photo of your bill for a design and a quote.')}
       </p>
       <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-        <a href={lineUrl(message)} target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
+        <a {...lineLink(message)} className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
         <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />{t('โทร 087-250-0566', 'Call 087-250-0566')}</a>
       </div>
       <p className="mt-5 text-gray-700">

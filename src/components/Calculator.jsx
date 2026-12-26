@@ -15,13 +15,15 @@ import {
   Target,
   Leaf,
   CheckCircle,
-  ArrowRight
+  ArrowRight,
+  MessageCircle
 } from 'lucide-react';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 import { baht, prices } from '../data/prices';
 import { estimate } from '../data/solarMath';
-import { quoteFromCalculator, sendToQuote } from '../quote';
+import { quoteFromCalculator, quoteText, sendToQuote } from '../quote';
+import { canPrefillLine, lineUrl } from '../line';
 
 // Usual share of power used by day; the visitor can move the slider afterwards
 const DAY_SHARE = { residential: 50, commercial: 80, industrial: 80, agricultural: 70 };
@@ -138,6 +140,7 @@ const Calculator = () => {
   const paybackText = results?.payback && results.payback <= 25
     ? t(`${results.payback} ปี`, `${results.payback} years`)
     : t('เกิน 25 ปี', 'Over 25 years');
+  const lineMessage = results && [t('สนใจติดตั้งโซลาร์เซลล์ คำนวณจากเว็บได้ตามนี้', 'I am interested in a solar system. My calculator result:'), quoteText(quoteFromCalculator(results), t)].join('\n');
   const row = (label, value) => (
     <div className="flex justify-between gap-4 py-2"><dt className="text-gray-600">{label}</dt><dd className="font-semibold text-kb-dark text-right">{value}</dd></div>
   );
@@ -617,6 +620,11 @@ const Calculator = () => {
                   {t('ขอใบเสนอราคาจากผลนี้', 'Get a quote for this result')}
                   <ArrowRight className="w-5 h-5" />
                 </a>
+                <a href={lineUrl(lineMessage)} onClick={() => { if (!canPrefillLine()) navigator.clipboard?.writeText(lineMessage).catch(() => {}); }} target="_blank" rel="noopener noreferrer" className="btn-kb-ghost w-full py-4">
+                  <MessageCircle className="w-5 h-5" />
+                  {t('ส่งผลให้ครูบอลทาง LINE', 'Send this result on LINE')}
+                </a>
+                {!canPrefillLine() && <p className="text-center text-gray-700">{t('กดแล้วเราคัดลอกผลให้ เปิดแชตแล้ววางได้เลย', 'We copy the result when you press. Paste it in the chat.')}</p>}
 
                 <div className="flex items-start gap-2 text-gray-600 text-sm bg-white/50 p-3 rounded-lg">
                   <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />

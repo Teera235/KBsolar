@@ -2,7 +2,8 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check, MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
-import { usePageTitle } from '../seo';
+import { usePageTitle, SITE } from '../seo';
+import { lineLink } from '../line';
 import { useTop } from '../page';
 import { projects, provincePages, provincePage, projectHeading, sizeRange, systemArticle, useProjectText } from '../data/projects';
 import { blogPosts } from '../data/posts';
@@ -29,11 +30,12 @@ export const Crumbs = ({ items }) => (
   </nav>
 );
 
-export const ContactButtons = () => {
+/** `message` is typed into the LINE chat for the visitor, on a phone. */
+export const ContactButtons = ({ message }) => {
   const { t } = useLang();
   return (
     <div className="flex flex-wrap gap-3">
-      <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ถามครูบอลทาง LINE', 'Ask Kru Ball on LINE')}</a>
+      <a {...lineLink(message)} className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ถามครูบอลทาง LINE', 'Ask Kru Ball on LINE')}</a>
       <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />087-250-0566</a>
     </div>
   );
@@ -95,6 +97,7 @@ const Job = ({ job }) => {
   usePageTitle(heading);
   useTop(job.slug);
 
+  const message = [t('สนใจแบบงานนี้', 'I am interested in a system like this one:'), `${heading} (${job.systemSize} kWp)`, `${SITE}/projects/${job.slug}`].join('\n');
   const place = t(placeName(job.location));
   const area = provincePage(job.location);
   const article = blogPosts.find((p) => p.slug === systemArticle(job));
@@ -118,7 +121,7 @@ const Job = ({ job }) => {
         <Crumbs items={[[t('หน้าหลัก', 'Home'), '/'], [t('ผลงาน', 'Projects'), '/projects'], ...(area ? [[place, `/projects/province/${area.slug}`]] : [])]} />
         <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold !leading-[1.3]">{tx(job.title)} <span className="block">{t(`ที่${place}`, `in ${place}`)}</span></h1>
         <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">{t(job.description)}</p>
-        <div className="mt-8"><ContactButtons /></div>
+        <div className="mt-8"><ContactButtons message={message} /></div>
       </Opening>
 
       <main>
@@ -175,7 +178,7 @@ const Job = ({ job }) => {
         </section>
       </main>
       <Footer />
-      <FloatingContact />
+      <FloatingContact message={message} />
     </div>
   );
 };

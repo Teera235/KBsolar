@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
-import { lineUrl } from '../line';
+import { lineLink } from '../line';
 import { sendToQuote } from '../quote';
 
 /**
@@ -34,7 +34,7 @@ const AskChoices = ({ title, intro, note, about, groups, className = '' }) => {
       </div>
       <p className="mt-6 text-lg text-gray-700 leading-relaxed">{t(note)}</p>
       <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-        <a href={lineUrl(message)} target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
+        <a {...lineLink(message)} className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
         <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />{t('โทร 087-250-0566', 'Call 087-250-0566')}</a>
       </div>
       <p className="mt-5 text-gray-700">
