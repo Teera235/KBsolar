@@ -80,7 +80,7 @@ Three changes made the difference:
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/flow-phone-dark.webp" />
   <source media="(max-width: 600px)" srcset=".github/readme/flow-phone-light.webp" />
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/flow-dark.webp" />
-  <img src=".github/readme/flow-light.webp" alt="Jobs, guides and prices become 116 finished pages, which visitors open through Vercel. A quote request goes to email and to a Google Sheet." width="100%" />
+  <img src=".github/readme/flow-light.webp" alt="Hand-drawn diagram: jobs, guides and prices in src/data become 116 finished pages, served by Vercel to phones and computers. Each quote request is saved twice, by email and in a Google Sheet; if both fail, the visitor is offered LINE or phone." width="100%" />
 </picture>
 
 - **One source for content.** Jobs, guides and prices live in [`src/data`](src/data). Adding a job there creates its page, map entry and sitemap entry.
