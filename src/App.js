@@ -13,6 +13,7 @@ const ProjectsIndex = page(() => import('./components/ProjectPages'), 'ProjectsI
 const ProjectPage = page(() => import('./components/ProjectPages'), 'ProjectPage');
 const ProvincePage = page(() => import('./components/ProjectPages'), 'ProvincePage');
 const EvPage = page(() => import('./components/EvPage'));
+const BusinessPage = page(() => import('./components/BusinessPage'));
 const NotFound = page(() => import('./components/NotFound'));
 
 // Sits after the page, so it runs once the first page works
@@ -33,6 +34,7 @@ function App({ Router = BrowserRouter, routerProps }) {
             <Route path="/projects/province/:slug" element={<ProvincePage />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
             <Route path="/solar-ev-3-phase" element={<EvPage />} />
+            <Route path="/solar-factory-hotel-shop" element={<BusinessPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Ready />

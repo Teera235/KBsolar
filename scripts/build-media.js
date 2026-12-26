@@ -102,6 +102,7 @@ async function main() {
     'off-grid-solar-system': 'media/work/14-07-2025-4.webp',
     'hybrid-solar-system': 'media/work/27-10-2025-4.webp',
     'solar-ev-3-phase': 'media/work/16-07-2026-2-2.webp',
+    'solar-factory-hotel-shop': 'media/work/5-05-2025-3.webp',
     ...guideImages,
   };
   for (const [name, file] of Object.entries(share)) {

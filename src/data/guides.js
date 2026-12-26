@@ -232,6 +232,7 @@ export const guides = [
           th: ['ถ้ายังไม่แน่ใจ เริ่มจากอินเวอร์เตอร์แบบ Hybrid ก่อน แล้วค่อยเพิ่มแบตเตอรี่ทีหลังก็ได้ แต่ควรเลือกรุ่นที่รองรับตั้งแต่แรก'],
           en: ['If you are not sure, you can start with a hybrid inverter and add the battery later. Choose a model that supports it from the start.'],
         },
+        link: { to: '/solar-factory-hotel-shop', th: 'ดูโรงแรมและร้านค้าที่ใช้แบตเตอรี่สำรองไฟ', en: 'See a hotel and shops with battery backup' },
       },
     ],
     sources: [
@@ -348,6 +349,7 @@ export const guides = [
             { th: ['70%', '5kW', '2,300 บาท', '4.5 ปี'], en: ['70%', '5kW', '2,300 THB', '4.5 years'] },
           ],
         },
+        link: { to: '/solar-factory-hotel-shop', th: 'ค่าไฟหลักหมื่นขึ้นไป ดูงานโรงงาน โรงแรม และร้านค้า', en: 'Bill over 10,000 THB? See factory, hotel and shop jobs' },
       },
       {
         h: { th: 'วิธีดูว่าบ้านใช้ไฟกลางวันแค่ไหน', en: 'How to find your daytime use' },

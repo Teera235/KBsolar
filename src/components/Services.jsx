@@ -19,13 +19,15 @@ const Services = () => {
       title: t('โซลาร์รูฟท็อป - อาคารพาณิชย์', 'Solar Rooftop - Commercial'), 
       description: t('ระบบโซลาร์เซลล์สำหรับอาคารพาณิชย์ ร้านค้า สำนักงาน ลดต้นทุนค่าไฟฟ้าอย่างมีประสิทธิภาพ', 'Solar systems for commercial buildings, shops and offices that cut electricity costs efficiently.'), 
       features: [t('ลดค่าไฟช่วงพีค (Peak Shaving)', 'Peak Shaving'), t('ลดค่าความต้องการพลังไฟฟ้า (Demand Charge)', 'Demand Charge Reduction'), t('ระบบขนาด 10-100 kWp', '10-100 kWp Systems')],
-      image: '/media/services/commercial.webp'
+      image: '/media/services/commercial.webp',
+      link: '/solar-factory-hotel-shop'
     },
     { 
       title: t('โซลาร์รูฟท็อป - โรงงานอุตสาหกรรม', 'Solar Rooftop - Industrial'), 
       description: t('ระบบโซลาร์เซลล์ขนาดใหญ่สำหรับโรงงานอุตสาหกรรม ออกแบบตามโหลดการใช้งานจริง', 'Large-scale solar systems for factories, designed around the actual load.'), 
       features: [t('ระบบขนาดใหญ่', 'Large Scale Systems'), t('ระบบเชื่อมต่อสายส่ง (Grid-Tied)', 'Grid-Tied Solutions'), t('กำลังผลิต 100+ kWp', '100+ kWp Capacity')],
-      image: '/media/services/industrial.webp'
+      image: '/media/services/industrial.webp',
+      link: '/solar-factory-hotel-shop'
     },
     {
       title: t('โซลาร์พร้อมที่ชาร์จรถ EV และไฟ 3 เฟส', 'Solar with EV Charging and 3-Phase'),
