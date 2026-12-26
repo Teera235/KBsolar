@@ -1,14 +1,22 @@
-import React from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
-import BlogDetail from './components/BlogDetail';
-import Guide, { BlogIndex } from './components/Guide';
-import { guides } from './data/guides';
-import EvPage from './components/EvPage';
-import { ev } from './data/ev';
-import { ProjectPage, ProjectsIndex, ProvincePage } from './components/ProjectPages';
+import { page, pageReady } from './page';
+
+// Each page is its own file, so a visitor downloads only the page they open.
+// scripts/prerender.js reads these lines too: keep the form page(() => import('...'), 'Name').
+const HomePage = page(() => import('./pages/HomePage'));
+const BlogIndex = page(() => import('./components/Guide'), 'BlogIndex');
+const BlogPost = page(() => import('./pages/BlogPost'));
+const ProjectsIndex = page(() => import('./components/ProjectPages'), 'ProjectsIndex');
+const ProjectPage = page(() => import('./components/ProjectPages'), 'ProjectPage');
+const ProvincePage = page(() => import('./components/ProjectPages'), 'ProvincePage');
+const EvPage = page(() => import('./components/EvPage'));
+const NotFound = page(() => import('./components/NotFound'));
+
+// Sits after the page, so it runs once the first page works
+const Ready = () => { useEffect(pageReady, []); return null; };
 
 // scripts/prerender.js passes its own Router to draw a page on the server
 function App({ Router = BrowserRouter, routerProps }) {
@@ -16,17 +24,19 @@ function App({ Router = BrowserRouter, routerProps }) {
     <Router {...routerProps}>
       <div className="min-h-screen bg-white m-0 p-0 overflow-x-hidden">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/blog" element={<BlogIndex />} />
-          {guides.map((g) => <Route key={g.slug} path={`/blog/${g.slug}`} element={<Guide guide={g} />} />)}
-          <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/projects" element={<ProjectsIndex />} />
-          <Route path="/projects/province/:slug" element={<ProvincePage />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
-          <Route path={`/${ev.slug}`} element={<EvPage />} />
-          <Route path="*" element={<BlogDetail />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/projects" element={<ProjectsIndex />} />
+            <Route path="/projects/province/:slug" element={<ProvincePage />} />
+            <Route path="/projects/:slug" element={<ProjectPage />} />
+            <Route path="/solar-ev-3-phase" element={<EvPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <Ready />
+        </Suspense>
         <Analytics />
       </div>
     </Router>

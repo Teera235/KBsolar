@@ -1,11 +1,9 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useLang } from '../i18n';
 import { CountUp } from './ui';
 
 const Hero = () => {
   const { t } = useLang();
-  const reduceMotion = useReducedMotion();
   const features = [
     t('ฟรีค่าบริการสำรวจหน้างาน', 'Free on-site survey'),
     t('ฟรีค่าออกแบบระบบ', 'Free system design'),
@@ -20,19 +18,6 @@ const Hero = () => {
     { value: '100%', label: t('พึงพอใจ', 'Satisfaction') },
     { value: '5+', label: t('ปีประสบการณ์', 'Years of experience') },
   ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.07, delayChildren: 0 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-  };
 
   return (
     <section id="home" className="relative lg:min-h-screen flex flex-col overflow-hidden bg-white mobile-full-width">
@@ -50,35 +35,31 @@ const Hero = () => {
           <div className="absolute inset-0 hero-shade" />
         </div>
 
-        <motion.img
-          src="/teacher.webp"
-          alt={t('ผู้เชี่ยวชาญ KB Solar', 'KB Solar Expert')}
-          className="absolute bottom-0 right-[4%] hidden lg:block z-10 h-[92%] w-auto object-contain object-bottom"
-          initial={reduceMotion ? false : { opacity: 0, x: 48 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        />
+        {/* Phones have their own cut-out below, so they do not download this one */}
+        <picture>
+          <source media="(max-width: 1023px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+          <img
+            src="/teacher.webp"
+            alt={t('ผู้เชี่ยวชาญ KB Solar', 'KB Solar Expert')}
+            className="hero-in-side absolute bottom-0 right-[4%] hidden lg:block z-10 h-[92%] w-auto object-contain object-bottom"
+          />
+        </picture>
 
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-24 lg:pt-32 lg:pb-16">
-          <motion.div
-            className="max-w-xl lg:max-w-[40rem]"
-            variants={containerVariants}
-            initial={reduceMotion ? false : 'hidden'}
-            animate="visible"
-          >
-            <motion.h1 className="text-[2.5rem] max-[359px]:text-[2.1rem] sm:text-6xl lg:text-[4.75rem] font-bold text-kb-dark !leading-[1.14]" variants={itemVariants}>
+          <div className="hero-in max-w-xl lg:max-w-[40rem]">
+            <h1 className="text-[2.5rem] max-[359px]:text-[2.1rem] sm:text-6xl lg:text-[4.75rem] font-bold text-kb-dark !leading-[1.14]">
               <span className="block text-[#EA580C]">KB Solar Energy</span>
               <span className="block">{t('Solar Solution', 'Complete Solar')} <span className="inline-block">{t('ครบวงจร', 'Solutions')}</span></span>
-            </motion.h1>
+            </h1>
 
-            <motion.p className="mt-4 lg:mt-6 text-gray-700 text-[17px] sm:text-lg lg:text-xl !leading-relaxed max-w-[34rem]" variants={itemVariants}>
+            <p className="mt-4 lg:mt-6 text-gray-700 text-[17px] sm:text-lg lg:text-xl !leading-relaxed max-w-[34rem]">
               {t(
                 'ออกแบบ ติดตั้ง และให้คำปรึกษาระบบโซลาร์เซลล์แบบครบวงจร ด้วยทีมวิศวกรมืออาชีพ พร้อมบริการหลังการขายที่ใส่ใจ',
                 'End-to-end solar design, installation and consulting by a professional engineering team, with attentive after-sales service.'
               )}
-            </motion.p>
+            </p>
 
-            <motion.div className="mt-6 lg:mt-8 flex flex-wrap gap-2.5 lg:gap-3" variants={itemVariants}>
+            <div className="mt-6 lg:mt-8 flex flex-wrap gap-2.5 lg:gap-3">
               <a href="#contact" className="btn-kb btn-kb-lg max-lg:!px-5 max-lg:!text-base group">
                 {t('ประเมินยอดประหยัดฟรี', 'Get a free savings estimate')}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -87,25 +68,25 @@ const Hero = () => {
                 <span className="lg:hidden">{t('ดูผลงาน', 'See our work')}</span>
                 <span className="hidden lg:inline">{t('ดูผลงานติดตั้ง', 'See our installations')}</span>
               </a>
-            </motion.div>
+            </div>
 
-            <motion.ul className="mt-10 hidden lg:grid grid-cols-2 gap-x-8 gap-y-2.5 max-w-[34rem]" variants={itemVariants}>
+            <ul className="mt-10 hidden lg:grid grid-cols-2 gap-x-8 gap-y-2.5 max-w-[34rem]">
               {features.map((feature) => (
                 <li key={feature} className="flex items-center gap-2.5 text-kb-dark text-[15px]">
                   <Check className="w-4 h-4 text-kb-orange-dark flex-shrink-0" strokeWidth={3} />
                   {feature}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
 
-            <motion.p className="mt-9 text-gray-700 text-base lg:text-lg hidden lg:flex flex-wrap items-baseline gap-x-7 gap-y-1 pr-16 sm:pr-0" variants={itemVariants}>
+            <p className="mt-9 text-gray-700 text-base lg:text-lg hidden lg:flex flex-wrap items-baseline gap-x-7 gap-y-1 pr-16 sm:pr-0">
               {stats.map((stat) => (
                 <span key={stat.label} className="whitespace-nowrap">
                   <CountUp value={stat.value} className="font-heading font-bold text-kb-dark text-2xl lg:text-3xl mr-2" />{stat.label}
                 </span>
               ))}
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
         </div>
 
         {/* Phones: Kru Ball stands on the roof under the words, waist up */}

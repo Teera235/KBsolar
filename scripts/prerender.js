@@ -16,7 +16,9 @@ const build = path.join(root, 'build');
 
 // Let Node read the site's own JSX
 const compile = (module, file) => {
-  const { code } = babel.transformSync(fs.readFileSync(file, 'utf8'), {
+  // Pages that a browser downloads on demand (src/App.js) are needed here at once
+  const source = fs.readFileSync(file, 'utf8').replace(/page\(\(\) => import\(('[^']+')\)(?:, '(\w+)')?\)/g, (_, from, name) => `require(${from}).${name || 'default'}`);
+  const { code } = babel.transformSync(source, {
     filename: file, babelrc: false, configFile: false,
     presets: [[require.resolve('@babel/preset-react'), { runtime: 'automatic' }]],
     plugins: [require.resolve('@babel/plugin-transform-modules-commonjs')],

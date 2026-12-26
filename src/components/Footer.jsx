@@ -163,7 +163,8 @@ const Footer = () => {
               className="flex items-center gap-3 text-gray-600 hover:text-kb-orange-dark transition-colors group"
             >
               <img 
-                src="/Teerathap-logo/TEERATHEP SOLUTION.png" 
+                loading="lazy"
+                src="/Teerathap-logo/teerathap-240.webp" 
                 alt={t('โลโก้ Teerathap Solutions', 'Teerathap Solutions Logo')} 
                 className="w-10 h-10 object-contain"
               />

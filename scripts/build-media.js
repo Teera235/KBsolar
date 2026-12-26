@@ -3,11 +3,12 @@
  *   - media/work/<date>-<n>.webp: every project photo listed in src/data/projects.js except
  *     the first of each job (the post's promo poster), with the contact strip that the Facebook
  *     posts carry along their bottom cut off (the lowest 12.8%), up to 1600px wide,
- *     and an 800px copy in media/work/sm for cards and phones
+ *     an 800px copy in media/work/sm for cards and phones, and a 480px copy in media/work/xs for small cards
  *   - media/sky-1200.webp, media/sky-2000.webp: the hero background at two widths
  *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
  *   - media/services/<name>.webp: the service cards
- *   - media/scene/<name>.webp: large photos for full-width areas, at full size, strip cut off, one tone
+ *   - media/scene/<name>.webp: large photos for full-width areas, at full size, strip cut off, one tone,
+ *     and a 1000px copy in media/scene/sm for phones
  * Run after adding a project:  npm run media
  */
 const fs = require('fs');
@@ -36,7 +37,7 @@ async function save(input, dest, width, { crop = false, quality = 78 } = {}) {
 }
 
 async function main() {
-  fs.mkdirSync(path.join(out, 'work', 'sm'), { recursive: true });
+  for (const size of ['sm', 'xs']) fs.mkdirSync(path.join(out, 'work', size), { recursive: true });
   const code = fs.readFileSync(path.join(root, 'src/data/projects.js'), 'utf8');
   const photos = [...new Set(code.match(/\/projects\/[^'"/]+\/\d+\.webp/g))]
     .map((p) => ({ p, date: p.split('/')[2], n: Number(p.split('/')[3].split('.')[0]) }))
@@ -46,6 +47,8 @@ async function main() {
     const small = path.join(out, 'work', 'sm', `${x.date}-${x.n}.webp`);
     if (!fs.existsSync(dest)) await save(source(x.p), dest, 1600, { crop: true, quality: 84 });
     if (!fs.existsSync(small)) await save(source(x.p), small, 800, { crop: true, quality: 82 });
+    const card = path.join(out, 'work', 'xs', `${x.date}-${x.n}.webp`);
+    if (!fs.existsSync(card)) await save(dest, card, 480, { quality: 82 });
   }
   const hero = source('/projects/12-05-2025/4.webp');
   await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 82, crop: true });
@@ -64,7 +67,7 @@ async function main() {
       .webp({ quality: 82, effort: 6 })
       .toFile(path.join(out, 'steps', `${name}.webp`));
   }
-  fs.mkdirSync(path.join(out, 'scene'), { recursive: true });
+  fs.mkdirSync(path.join(out, 'scene', 'sm'), { recursive: true });
   const scenes = {
     roof: '28-4-2025/4', aerial: '10-11-2025/4', home: '29-09-2025/3', cabinet: '5-05-2025/4', roofers: '9-05-2025/3', team: '12-12-2025/3', kruball: '25-07-2025/4',
     garage: '30-12-2025/4', survey: '7-05-2025/5', load: '12-05-2025/5', layout: '27-10-2025/5', install: '24-11-2025/5', monitor: '2-09-2025/4',
@@ -78,6 +81,7 @@ async function main() {
       .resize({ width: 2000, withoutEnlargement: true })
       .webp({ quality: 82, effort: 6 })
       .toFile(path.join(out, 'scene', `${name}.webp`));
+    await save(path.join(out, 'scene', `${name}.webp`), path.join(out, 'scene', 'sm', `${name}.webp`), 1000, { quality: 80 });
   }
   // Pictures shown when a link is shared (LINE and Facebook), 1200x630 jpg
   fs.mkdirSync(path.join(out, 'share'), { recursive: true });

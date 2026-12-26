@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, startTransition, useContext, useEffect, useState } from 'react';
 
 /**
  * Site language (th | en). Text lives next to the component that shows it:
@@ -20,7 +20,9 @@ const initial = () => {
 };
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(initial);
+  const [lang, setLangNow] = useState(initial);
+  // A transition, so a part of the page that is still starting up stays on screen
+  const setLang = (next) => startTransition(() => setLangNow(next));
 
   useEffect(() => {
     document.documentElement.lang = lang;
