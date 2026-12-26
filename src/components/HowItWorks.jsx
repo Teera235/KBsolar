@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useLang } from '../i18n';
+import { photo } from '../photo';
 import { SectionHeading } from './ui';
 
 const HowItWorks = () => {
@@ -71,7 +72,8 @@ const HowItWorks = () => {
             <AnimatePresence initial={false}>
               <motion.img
                 key={activeStep}
-                src={steps[activeStep].image}
+                loading="lazy"
+                {...photo(steps[activeStep].image, '(max-width: 1023px) 100vw, 50vw')}
                 alt={t(steps[activeStep].titleTh, steps[activeStep].title)}
                 className="absolute inset-0 w-full h-full object-cover"
                 initial={{ opacity: 0 }}

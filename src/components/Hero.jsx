@@ -24,14 +24,18 @@ const Hero = () => {
       {/* Photo + Kru Ball. */}
       <div className="relative flex-1 flex flex-col lg:flex-row">
         <div className="absolute inset-0">
-          <img
-            src="/media/sky-2000.webp"
-            srcSet="/media/sky-1200.webp 1200w, /media/sky-2000.webp 2000w"
-            sizes="(max-width: 1023px) 190vw, 100vw"
-            fetchpriority="high"
-            alt=""
-            className="w-full h-full object-cover object-[70%_100%] lg:object-center"
-          />
+          {/* sky-phone is the part of the photo a phone shows, cut so that object-position 70% lands on the same spot */}
+          <picture>
+            <source media="(max-width: 479px)" srcSet="/media/sky-phone.webp" />
+            <img
+              src="/media/sky-2000.webp"
+              srcSet="/media/sky-1200.webp 1200w, /media/sky-2000.webp 2000w"
+              sizes="(max-width: 1023px) 190vw, 100vw"
+              fetchpriority="high"
+              alt=""
+              className="w-full h-full object-cover object-[70%_100%] lg:object-center"
+            />
+          </picture>
           <div className="absolute inset-0 hero-shade" />
         </div>
 
