@@ -41,6 +41,7 @@ const { guides } = require('../src/data/guides');
 const { projects, provincePages, provincePage, projectHeading, sizeRange, postedOn } = require('../src/data/projects');
 const { korat } = require('../src/data/korat');
 const { ev } = require('../src/data/ev');
+const { business: businessPage } = require('../src/data/business');
 const { blogContent } = require('../src/components/BlogDetail');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -134,15 +135,15 @@ for (const area of provincePages) {
     ] : [])],
   });
 }
-{
-  const url = `/${ev.slug}`;
+for (const [page, serviceType] of [[ev, 'ติดตั้งโซลาร์เซลล์พร้อมที่ชาร์จรถ EV และระบบ 3 เฟส'], [businessPage, 'ติดตั้งโซลาร์เซลล์สำหรับโรงงาน โรงแรม ร้านค้า และสำนักงาน']]) {
+  const url = `/${page.slug}`;
   pages.push({
-    url, file: `${ev.slug}/index.html`, title: ev.pageTitle, description: ev.pageDescription, type: 'website', image: sharePicture(ev.slug, url),
+    url, file: `${page.slug}/index.html`, title: page.pageTitle, description: page.pageDescription, type: 'website', image: sharePicture(page.slug, url),
     schema: [
-      { '@type': 'Service', serviceType: 'ติดตั้งโซลาร์เซลล์พร้อมที่ชาร์จรถ EV และระบบ 3 เฟส', name: ev.title.th, description: ev.pageDescription, url: SITE + url, provider: { '@id': business['@id'] }, areaServed: business.areaServed },
+      { '@type': 'Service', serviceType, name: page.title.th, description: page.pageDescription, url: SITE + url, provider: { '@id': business['@id'] }, areaServed: business.areaServed },
       business,
-      { '@type': 'FAQPage', mainEntity: ev.faq.map(({ q, a }) => ({ '@type': 'Question', name: q.th, acceptedAnswer: { '@type': 'Answer', text: a.th } })) },
-      trail([ev.title.th, url]),
+      { '@type': 'FAQPage', mainEntity: page.faq.map(({ q, a }) => ({ '@type': 'Question', name: q.th, acceptedAnswer: { '@type': 'Answer', text: a.th } })) },
+      trail([page.title.th, url]),
     ],
   });
 }
