@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLang } from '../i18n';
 import { More, SectionHeading } from './ui';
 import { baht, prices } from '../data/prices';
+import { sendToQuote } from '../quote';
 
 const Packages = () => {
   const { t } = useLang();
@@ -252,19 +253,8 @@ const Packages = () => {
   const currentPackage = packages[activeTab];
 
   const choosePlan = (plan) => {
-    const packageInfo = {
-      name: `${activeTab.toUpperCase()} - ${plan.name} (${plan.size})`,
-      specs: plan.specs
-    };
-    // Store package info in sessionStorage
-    sessionStorage.setItem('selectedPackage', JSON.stringify(packageInfo));
-    // Scroll to contact section
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    // Trigger custom event to update Contact form
-    window.dispatchEvent(new CustomEvent('packageSelected', { detail: packageInfo }));
+    sendToQuote({ package: `${activeTab.toUpperCase()} - ${plan.name} (${plan.size})` });
+    document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const specRows = (plan) => [

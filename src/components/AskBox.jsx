@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
-import { baht, prices } from '../data/prices';
 import { lineUrl } from '../line';
-
-// Bill ranges and sizes follow the FAQ; prices are the On-Grid starting prices.
-const BILLS = [
-  { bill: { th: 'ไม่ถึง 2,500', en: 'Under 2,500' }, size: '3kW', price: baht(prices.ongrid[3]) },
-  { bill: { th: '2,500-4,000', en: '2,500-4,000' }, size: '5kW', price: baht(prices.ongrid[5]) },
-  { bill: { th: '4,000-6,000', en: '4,000-6,000' }, size: '8kW', price: baht(prices.ongrid[8]) },
-  { bill: { th: 'มากกว่า 6,000', en: 'Over 6,000' } },
-];
+import { BILLS, sendToQuote } from '../quote';
 
 /** Pick a bill, see a likely size and price, then ask on LINE, by phone or through the form. `about` names the page. */
 const AskBox = ({ about, className = '' }) => {
@@ -18,7 +10,7 @@ const AskBox = ({ about, className = '' }) => {
   const [picked, setPicked] = useState(null);
   const message = [
     t('สนใจติดตั้งโซลาร์เซลล์', 'I am interested in a solar system.'),
-    picked && t(`ค่าไฟเดือนละ ${picked.bill.th} บาท`, `Monthly electricity bill: ${picked.bill.en} THB`),
+    picked && t(`ค่าไฟเดือนละ ${picked.label.th} บาท`, `Monthly electricity bill: ${picked.label.en} THB`),
     t(`ดูจากหน้า: ${about}`, `From the page: ${about}`),
   ].filter(Boolean).join('\n');
 
@@ -28,13 +20,13 @@ const AskBox = ({ about, className = '' }) => {
       <div role="group" aria-label={t('ค่าไฟต่อเดือน (บาท)', 'Monthly bill (THB)')} className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {BILLS.map((b) => (
           <button
-            key={b.bill.en}
+            key={b.id}
             type="button"
             aria-pressed={picked === b}
             onClick={() => setPicked(b)}
             className={`min-h-[3rem] rounded-xl px-2 py-2 font-semibold whitespace-nowrap transition-colors ${picked === b ? 'bg-kb-orange text-kb-dark' : 'bg-white text-kb-dark hover:bg-orange-100'}`}
           >
-            {t(b.bill)}
+            {t(b.label)}
           </button>
         ))}
       </div>
@@ -49,7 +41,7 @@ const AskBox = ({ about, className = '' }) => {
       </div>
       <p className="mt-5 text-gray-700">
         {t('ไม่สะดวกตอนนี้ ', 'Not a good time? ')}
-        <a href="/#contact" onClick={() => sessionStorage.setItem('contactMessage', message)} className="inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4">{t('ฝากเบอร์ให้เราโทรกลับ', 'Leave your number and we will call back')}</a>
+        <a href="/#contact" onClick={() => sendToQuote({ bill: picked?.id || '', about })} className="inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4">{t('ฝากเบอร์ให้เราโทรกลับ', 'Leave your number and we will call back')}</a>
       </p>
     </section>
   );

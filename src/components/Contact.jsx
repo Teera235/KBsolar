@@ -1,9 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
-import { Phone, MessageCircle, Youtube, MapPin, Send, CheckCircle, Loader2, Package } from 'lucide-react';
+import { Phone, MessageCircle, Youtube, MapPin, Send, CheckCircle, Loader2, X, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { track } from '../track';
 import { backupLead } from '../leads';
+import { allProvinces } from '../data/places';
+import { baht } from '../data/prices';
+import { BILLS, BUILDINGS, PHASES, USAGE, emptyQuote, quoteText, takeQuote } from '../quote';
 import { useLang } from '../i18n';
 import { canPrefillLine, lineUrl } from '../line';
 import { SectionHeading } from './ui';
@@ -13,91 +16,77 @@ const EMAILJS_SERVICE_ID = 'service_wq7tzqn';
 const EMAILJS_TEMPLATE_ID = 'template_ogtjk99';
 const EMAILJS_PUBLIC_KEY = 'y2FtE_VnYEDX04vbG';
 
-// Prefill text for the message box when a package is picked (visitor-editable, so shown in the visitor's language)
-const buildPackageMessage = (packageData, tr) => {
-  let messageText = `${tr('สนใจแพ็คเกจ:', 'Interested in package:')} ${packageData.name}\n\n`;
-  if (packageData.specs) {
-    const sp = packageData.specs;
-    messageText += `${tr('รายละเอียด:', 'Details:')}\n`;
-    messageText += `- ${tr('ประหยัด/เดือน:', 'Savings/month:')} ฿${sp.saving}\n`;
-    messageText += `- ${tr('แผงโซลาร์:', 'Solar panels:')} ${sp.panels}\n`;
-    messageText += `- ${tr('พื้นที่ติดตั้ง:', 'Installation area:')} ${sp.area}\n`;
-    messageText += `- ${tr('ผลิตไฟได้:', 'Generation:')} ${sp.production}\n`;
-    messageText += `- ${tr('คืนทุน:', 'Payback:')} ${sp.payback}\n`;
-    if (sp.backup) {
-      messageText += `- ${tr('สำรองไฟได้:', 'Backup power:')} ${sp.backup}\n`;
-    }
-    messageText += `\n`;
-  }
-  return messageText;
+const inputClass = 'w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition';
+const labelClass = 'block text-base font-medium text-kb-dark mb-1.5';
+
+// One question answered by a tap; tapping the picked answer again clears it
+const Picker = ({ label, options, value, onPick, columns }) => {
+  const { t } = useLang();
+  return (
+    <div role="group" aria-label={label}>
+      <p className={labelClass}>{label}</p>
+      <div className={`grid gap-2 ${columns}`}>
+        {options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            aria-pressed={value === o.id}
+            onClick={() => onPick(value === o.id ? '' : o.id)}
+            className={`min-h-[3rem] rounded-lg border px-2 py-2 text-base font-medium text-kb-dark transition-colors ${value === o.id ? 'bg-kb-orange border-kb-orange' : 'bg-white border-gray-300 hover:border-kb-orange'}`}
+          >
+            {t(o.label)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 };
+
+// quoteText() takes a translate function; this one always answers in Thai
+const thai = (th) => th.th ?? th;
+
+const emptyPerson = { name: '', phone: '', email: '', message: '' };
 
 const Contact = () => {
   const { t, lang } = useLang();
-  // The package-prefill effect runs once; read the current language through a ref
-  const tRef = useRef(t);
-  tRef.current = t;
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    message: '',
-    selectedPackage: null
-  });
+  const [formData, setFormData] = useState(emptyPerson);
+  const [quote, setQuote] = useState(emptyQuote);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [phoneError, setPhoneError] = useState(false);
+  const cardRef = useRef(null);
 
-  // Listen for package selection event
+  // Answers handed over by a package, the calculator or the box at the end of an article
   useEffect(() => {
-    // Check sessionStorage on mount
-    const savedPackage = sessionStorage.getItem('selectedPackage');
-    if (savedPackage) {
-      try {
-        const packageData = JSON.parse(savedPackage);
-        const messageText = buildPackageMessage(packageData, tRef.current);
-        setFormData(prev => ({
-          ...prev,
-          selectedPackage: packageData,
-          message: messageText
-        }));
-        // Clear after reading
-        sessionStorage.removeItem('selectedPackage');
-      } catch (e) {
-        console.error('Error parsing package data:', e);
-      }
-    }
-
-    // A message carried over from the box at the end of an article
-    const carried = sessionStorage.getItem('contactMessage');
-    if (carried) {
-      setFormData(prev => ({ ...prev, message: carried }));
-      sessionStorage.removeItem('contactMessage');
-    }
-
-    // Listen for custom event
-    const handlePackageSelected = (event) => {
-      const packageData = event.detail;
-      const messageText = buildPackageMessage(packageData, tRef.current);
-      setFormData(prev => ({
-        ...prev,
-        selectedPackage: packageData,
-        message: messageText
-      }));
+    const receive = () => {
+      const answers = takeQuote();
+      if (!answers) return;
+      // A new calculator result or package replaces the old one; other answers stay
+      setQuote((prev) => ({ ...prev, ...answers }));
+      setSubmitted(false);
     };
-
-    window.addEventListener('packageSelected', handlePackageSelected);
-    return () => window.removeEventListener('packageSelected', handlePackageSelected);
+    receive();
+    window.addEventListener('quote', receive);
+    return () => window.removeEventListener('quote', receive);
   }, []);
+
+  // The calculator's figures no longer hold once its answers are changed here
+  const pick = (key) => (value) => setQuote((prev) => ({ ...prev, [key]: value, calc: key === 'bill' || key === 'usage' ? null : prev.calc }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Thai numbers have 9 or 10 digits; a mistyped one means we could never call back
+    if (formData.phone.replace(/\D/g, '').length < 9) {
+      setPhoneError(true);
+      document.getElementById('contact-phone').focus();
+      return;
+    }
     setLoading(true);
     setError(false);
 
-    const message = formData.selectedPackage
-      ? `แพ็คเกจที่เลือก: ${formData.selectedPackage.name}\n\n${formData.message}`
-      : formData.message;
+    // Always Thai: Kru Ball reads it
+    const message = [quoteText(quote, thai), formData.message].filter(Boolean).join('\n\n');
 
     let emailOk = false;
     try {
@@ -135,17 +124,21 @@ const Contact = () => {
     if (emailOk || await backup) {
       track('generate_lead', { method: 'form' });
       setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: '', phone: '', email: '', message: '', selectedPackage: null });
-      }, 5000);
+      cardRef.current?.scrollIntoView({ block: 'start' });
     } else {
       setError(true);
     }
     setLoading(false);
   };
 
+  const startAgain = () => {
+    setFormData(emptyPerson);
+    setQuote(emptyQuote);
+    setSubmitted(false);
+  };
+
   const handleChange = (e) => {
+    if (e.target.name === 'phone') setPhoneError(false);
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -154,6 +147,7 @@ const Contact = () => {
     `${t('ชื่อ', 'Name')}: ${formData.name}`,
     `${t('โทร', 'Phone')}: ${formData.phone}`,
     formData.email && `${t('อีเมล', 'Email')}: ${formData.email}`,
+    quoteText(quote, t),
     formData.message,
   ].filter(Boolean).join('\n');
 
@@ -244,107 +238,75 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div>
-            <div className="rounded-2xl bg-kb-light p-6 sm:p-8 lg:p-10">
-              <h3 className="text-2xl sm:text-3xl font-bold text-kb-dark mb-6 sm:mb-8">{t('ขอรับการประเมินระบบโซลาร์', 'Request Solar Assessment')}</h3>
-              
-              {/* Selected Package Display */}
-              {formData.selectedPackage && (
-                <motion.div 
-                  className="mb-4 p-4 bg-gradient-to-r from-kb-orange/10 to-amber-500/10 border-l-4 border-kb-orange rounded-lg"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-kb-orange rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Package className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold text-kb-dark mb-1">{t('คุณได้เลือกแพ็คเกจ:', 'You selected the package:')}</p>
-                      <p className="text-lg font-bold text-kb-orange mb-2">{formData.selectedPackage.name}</p>
-                      <p className="text-sm text-gray-600">{t('ทีมงานจะติดต่อกลับเพื่อให้คำปรึกษาและประเมินราคาฟรี', 'Our team will contact you for a free consultation and quote.')}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-              
+          {/* Quote form: first on a phone, on the right on a computer */}
+          <div className="max-lg:order-first">
+            <div id="quote-form" ref={cardRef} className="scroll-mt-24 rounded-2xl bg-kb-light p-5 sm:p-8 lg:p-10">
               {submitted ? (
-                <motion.div 
-                  className="flex flex-col items-center justify-center py-12"
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 200 }}
-                >
-                  <motion.div 
-                    className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4"
-                    animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <CheckCircle className="w-8 h-8 text-green-500" />
-                  </motion.div>
-                  <p className="text-kb-dark font-semibold text-lg">{t('ส่งข้อความสำเร็จ!', 'Message sent!')}</p>
-                  <p className="text-kb-gray">{t('เราจะติดต่อกลับโดยเร็วที่สุด', 'We will get back to you as soon as possible.')}</p>
-                </motion.div>
+                <div role="status" className="py-8 text-center">
+                  <CheckCircle className="w-12 h-12 mx-auto text-green-600" strokeWidth={1.75} />
+                  <h3 className="mt-4 text-2xl font-bold text-kb-dark">{t('ได้รับข้อมูลแล้ว', 'We have your request')}</h3>
+                  <p className="mt-2 text-gray-700 text-lg leading-relaxed">{t(`เราจะโทรกลับที่ ${formData.phone} โดยเร็วที่สุด`, `We will call you back on ${formData.phone} as soon as possible.`)}</p>
+                  <p className="mt-6 text-gray-700 leading-relaxed">{t('มีบิลค่าไฟอยู่ใกล้ตัว ถ่ายรูปส่งมาทาง LINE ช่วยให้เสนอราคาได้แม่นขึ้น', 'Have your electricity bill nearby? A photo on LINE helps us quote more accurately.')}</p>
+                  <div className="mt-5 flex flex-col sm:flex-row justify-center gap-3">
+                    <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งบิลทาง LINE', 'Send the bill on LINE')}</a>
+                    <button type="button" onClick={startAgain} className="btn-kb-ghost">{t('กรอกใหม่อีกครั้ง', 'Send another request')}</button>
+                  </div>
+                </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-kb-dark">{t('ขอใบเสนอราคา', 'Get a quote')}</h3>
+                    <p className="mt-1.5 text-gray-700 leading-relaxed">{t('กดเลือกเท่าที่รู้ ข้อไหนไม่รู้ข้ามได้', 'Tap what you know and skip the rest.')}</p>
+                  </div>
                   {/* Hidden from people; bots that fill it in are ignored by the lead sheet */}
                   <input type="text" name="kb_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                  <motion.div
-                  >
-                    <label htmlFor="contact-name" className="block text-base font-medium text-kb-dark mb-1">{t('ชื่อ-นามสกุล', 'Full name')}</label>
-                    <input
-                      type="text"
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
-                      placeholder={t('กรุณากรอกชื่อ', 'Enter your name')}
-                    />
-                  </motion.div>
-                  <motion.div
-                  >
-                    <label htmlFor="contact-phone" className="block text-base font-medium text-kb-dark mb-1">{t('เบอร์โทรศัพท์', 'Phone number')}</label>
-                    <input
-                      type="tel"
-                      id="contact-phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
-                      placeholder="08X-XXX-XXXX"
-                    />
-                  </motion.div>
-                  <motion.div
-                  >
-                    <label htmlFor="contact-email" className="block text-base font-medium text-kb-dark mb-1">{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
-                    <input
-                      type="email"
-                      id="contact-email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition"
-                      placeholder="email@example.com"
-                    />
-                  </motion.div>
-                  <motion.div
-                  >
-                    <label htmlFor="contact-message" className="block text-base font-medium text-kb-dark mb-1">{t('ข้อความ', 'Message')}</label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      rows={4}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:border-kb-orange focus:ring-2 focus:ring-kb-orange/40 outline-none transition resize-none"
-                      placeholder={t('สนใจติดตั้งระบบโซลาร์เซลล์ / ต้องการคำปรึกษา...', 'Interested in a solar system / need advice...')}
-                    />
-                  </motion.div>
+
+                  {quote.package && (
+                    <div className="flex items-center gap-3 rounded-lg bg-kb-peach pl-4 pr-1 py-1">
+                      <p className="flex-1 py-2 text-kb-dark">{t('แพ็คเกจที่เลือก', 'Selected package')} <strong className="block sm:inline">{quote.package}</strong></p>
+                      <button type="button" onClick={() => setQuote({ ...quote, package: '' })} aria-label={t('เอาแพ็คเกจออก', 'Remove package')} className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-lg hover:bg-orange-100"><X className="w-5 h-5" /></button>
+                    </div>
+                  )}
+                  {quote.calc && (
+                    <p className="rounded-lg bg-kb-peach px-4 py-3 text-kb-dark leading-relaxed">
+                      {t(`จากผลคำนวณ: ค่าไฟ ${baht(quote.calc.bill)} บาท ระบบ ${quote.calc.size}kW ประหยัดประมาณเดือนละ ${baht(quote.calc.monthly)} บาท`, `From the calculator: ${baht(quote.calc.bill)} THB bill, ${quote.calc.size}kW system, saves about ${baht(quote.calc.monthly)} THB a month`)}
+                    </p>
+                  )}
+
+                  <Picker label={t('ค่าไฟต่อเดือน (บาท)', 'Monthly electricity bill (THB)')} options={BILLS} value={quote.bill} onPick={pick('bill')} columns="grid-cols-2" />
+                  <Picker label={t('ติดตั้งที่ไหน', 'Where will it be installed?')} options={BUILDINGS} value={quote.building} onPick={pick('building')} columns="grid-cols-2" />
+                  <Picker label={t('ใช้ไฟมากช่วงไหน', 'When do you use the most power?')} options={USAGE} value={quote.usage} onPick={pick('usage')} columns="grid-cols-3" />
+                  <Picker label={t('ระบบไฟ', 'Electrical supply')} options={PHASES} value={quote.phase} onPick={pick('phase')} columns="grid-cols-3" />
+                  <div>
+                    <label htmlFor="contact-province" className={labelClass}>{t('จังหวัด', 'Province')}</label>
+                    <div className="relative">
+                      <select id="contact-province" value={quote.province} onChange={(e) => pick('province')(e.target.value)} className={`${inputClass} appearance-none pr-12`}>
+                        <option value="">{t('เลือกจังหวัด', 'Choose a province')}</option>
+                        {[...allProvinces].sort((a, b) => t(a).localeCompare(t(b), lang)).map((p) => <option key={p.th} value={p.th}>{t(p)}</option>)}
+                      </select>
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  <div className="border-t border-gray-300 pt-5 grid sm:grid-cols-2 gap-5 sm:gap-4">
+                    <div>
+                      <label htmlFor="contact-name" className={labelClass}>{t('ชื่อ', 'Name')}</label>
+                      <input type="text" id="contact-name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={inputClass} />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-phone" className={labelClass}>{t('เบอร์โทรศัพท์', 'Phone number')}</label>
+                      <input type="tel" id="contact-phone" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} required aria-invalid={phoneError} aria-describedby={phoneError ? 'contact-phone-error' : undefined} className={inputClass} />
+                      {phoneError && <p id="contact-phone-error" role="alert" className="mt-1.5 text-red-700">{t('เบอร์ไม่ครบ กรอก 9-10 หลัก', 'Number too short: enter 9-10 digits')}</p>}
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className={labelClass}>{t('อีเมล (ไม่บังคับ)', 'Email (optional)')}</label>
+                    <input type="email" id="contact-email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={inputClass} />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-message" className={labelClass}>{t('อยากบอกอะไรเพิ่ม (ไม่บังคับ)', 'Anything else? (optional)')}</label>
+                    <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} rows={3} className={`${inputClass} resize-none`} placeholder={t('เช่น มีรถ EV อยากสำรองไฟตอนไฟดับ', 'e.g. I have an EV, or want backup power')} />
+                  </div>
                   <button
                     type="submit"
                     disabled={loading}
@@ -358,7 +320,7 @@ const Contact = () => {
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        {t('ส่งข้อความ', 'Send Message')}
+                        {t('ขอใบเสนอราคา', 'Get my quote')}
                       </>
                     )}
                   </button>

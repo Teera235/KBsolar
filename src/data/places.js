@@ -124,3 +124,8 @@ const englishToThaiMap = {
 /** Display name { th, en } for any shape on the map, worked in or not. */
 export const shapeName = (id, svgName) => provinces[id]
   || { th: englishToThaiMap[svgName] || svgName, en: englishFixes[svgName] || svgName };
+
+/** Every province as { th, en }, for the quote form. Pattaya has its own shape on the map but is part of Chonburi. */
+export const allProvinces = Object.entries(englishToThaiMap)
+  .filter(([en]) => en !== 'Phatthaya')
+  .map(([en, th]) => provinces[provinceIdMap[th]] || { th, en: englishFixes[en] || en });
