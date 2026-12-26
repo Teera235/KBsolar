@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { SectionHeading } from './ui';
 
@@ -25,6 +26,13 @@ const Services = () => {
       description: t('ระบบโซลาร์เซลล์ขนาดใหญ่สำหรับโรงงานอุตสาหกรรม ออกแบบตามโหลดการใช้งานจริง', 'Large-scale solar systems for factories, designed around the actual load.'), 
       features: [t('ระบบขนาดใหญ่', 'Large Scale Systems'), t('ระบบเชื่อมต่อสายส่ง (Grid-Tied)', 'Grid-Tied Solutions'), t('กำลังผลิต 100+ kWp', '100+ kWp Capacity')],
       image: '/media/services/industrial.webp'
+    },
+    {
+      title: t('โซลาร์พร้อมที่ชาร์จรถ EV และไฟ 3 เฟส', 'Solar with EV Charging and 3-Phase'),
+      description: t('ออกแบบโซลาร์ แบตเตอรี่ และที่ชาร์จรถให้ทำงานด้วยกัน ทั้งบ้านไฟ 1 เฟสและ 3 เฟส', 'Solar, battery and car charger designed to work together, for single-phase and three-phase homes.'),
+      features: [t('ที่ชาร์จ AC และ DC', 'AC and DC chargers'), t('ดึงไฟจากรถมาใช้ในบ้าน (V2H)', 'Vehicle-to-home (V2H)')],
+      image: '/media/work/sm/1-06-2026-2.webp',
+      link: '/solar-ev-3-phase'
     },
     { 
       title: t('วิเคราะห์พลังงานและออกแบบระบบ', 'Energy Analysis & System Design'), 
@@ -73,6 +81,7 @@ const Services = () => {
               <h3 className="mt-6 text-xl lg:text-2xl font-bold text-kb-dark !leading-snug">{service.title}</h3>
               <p className="mt-2.5 text-gray-600 leading-relaxed">{service.description}</p>
               <p className="mt-3 text-kb-dark font-semibold text-base leading-relaxed">{service.features.join(', ')}</p>
+              {service.link && <Link to={service.link} className="mt-1 inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark">{t('ดูตัวอย่างงานและรายละเอียด', 'See examples and details')}</Link>}
             </article>
           ))}
         </div>

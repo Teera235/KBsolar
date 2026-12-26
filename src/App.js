@@ -6,6 +6,8 @@ import HomePage from './pages/HomePage';
 import BlogDetail from './components/BlogDetail';
 import Guide, { BlogIndex } from './components/Guide';
 import { guides } from './data/guides';
+import EvPage from './components/EvPage';
+import { ev } from './data/ev';
 import { ProjectPage, ProjectsIndex, ProvincePage } from './components/ProjectPages';
 
 // scripts/prerender.js passes its own Router to draw a page on the server
@@ -22,6 +24,7 @@ function App({ Router = BrowserRouter, routerProps }) {
           <Route path="/projects" element={<ProjectsIndex />} />
           <Route path="/projects/province/:slug" element={<ProvincePage />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path={`/${ev.slug}`} element={<EvPage />} />
           <Route path="*" element={<BlogDetail />} />
         </Routes>
         <Analytics />

@@ -294,6 +294,7 @@ export const guides = [
           th: ['ไม่ต้องเปลี่ยนเพราะโซลาร์อย่างเดียว ควรเปลี่ยนเมื่อบ้านใช้ไฟมากจนมิเตอร์เดิมไม่พอ เช่น เพิ่มแอร์หลายตัวหรือติดที่ชาร์จรถไฟฟ้าขนาดใหญ่ ถ้ามีแผนแบบนั้นอยู่แล้ว ให้เปลี่ยนก่อนติดโซลาร์ จะได้ไม่ต้องซื้ออินเวอร์เตอร์สองครั้ง'],
           en: ['Not for solar alone. Upgrade when the house needs more than the current meter can give, for example with several new air conditioners or a large EV charger. If that is already the plan, upgrade before going solar so you do not buy an inverter twice.'],
         },
+        link: { to: '/solar-ev-3-phase', th: 'ดูงานไฟ 3 เฟสและงานที่มีที่ชาร์จรถ', en: 'See our three-phase and EV charger jobs' },
       },
     ],
     sources: [
@@ -504,6 +505,7 @@ export const guides = [
           th: ['คิดจากรถที่ใช้ไฟ 18 หน่วยต่อ 100 กม. ใกล้เคียง BYD Atto 3 บวกไฟที่หายระหว่างชาร์จอีกราว 10% และแผง 1 kW ที่ผลิตได้เฉลี่ยวันละ 4 หน่วย วันฝนตกจะได้น้อยกว่านี้'],
           en: ['This assumes a car using 18 units per 100 km, close to a BYD Atto 3, about 10% lost while charging, and 4 units a day from each kW of panels on average. Rainy days give less.'],
         },
+        link: { to: '/solar-ev-3-phase', th: 'ดูบ้านที่เราติดโซลาร์พร้อมที่ชาร์จรถ', en: 'See homes with solar and a car charger' },
       },
       {
         h: { th: 'ชาร์จแบบไหนถูกกว่า', en: 'Which way of charging is cheapest' },

@@ -38,6 +38,7 @@ const { blogPosts } = require('../src/data/posts');
 const { guides } = require('../src/data/guides');
 const { projects, provincePages, provincePage, projectHeading, sizeRange, postedOn } = require('../src/data/projects');
 const { korat } = require('../src/data/korat');
+const { ev } = require('../src/data/ev');
 const { blogContent } = require('../src/components/BlogDetail');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -129,6 +130,18 @@ for (const area of provincePages) {
       { '@type': 'Service', serviceType: 'ติดตั้งโซลาร์เซลล์', name: 'รับติดตั้งโซลาร์เซลล์ โคราช', url: SITE + url, provider: { '@id': business['@id'] }, areaServed: { '@type': 'AdministrativeArea', name: 'จังหวัดนครราชสีมา' } },
       { '@type': 'FAQPage', mainEntity: korat.faq.map(({ q, a }) => ({ '@type': 'Question', name: q.th, acceptedAnswer: { '@type': 'Answer', text: a.th } })) },
     ] : [])],
+  });
+}
+{
+  const url = `/${ev.slug}`;
+  pages.push({
+    url, file: `${ev.slug}/index.html`, title: ev.pageTitle, description: ev.pageDescription, type: 'website', image: sharePicture(ev.slug, url),
+    schema: [
+      { '@type': 'Service', serviceType: 'ติดตั้งโซลาร์เซลล์พร้อมที่ชาร์จรถ EV และระบบ 3 เฟส', name: ev.title.th, description: ev.pageDescription, url: SITE + url, provider: { '@id': business['@id'] }, areaServed: business.areaServed },
+      business,
+      { '@type': 'FAQPage', mainEntity: ev.faq.map(({ q, a }) => ({ '@type': 'Question', name: q.th, acceptedAnswer: { '@type': 'Answer', text: a.th } })) },
+      trail([ev.title.th, url]),
+    ],
   });
 }
 for (const job of projects) {
