@@ -245,8 +245,8 @@ const Contact = () => {
                 <div role="status" className="py-8 text-center">
                   <CheckCircle className="w-12 h-12 mx-auto text-green-600" strokeWidth={1.75} />
                   <h3 className="mt-4 text-2xl font-bold text-kb-dark">{t('ได้รับข้อมูลแล้ว', 'We have your request')}</h3>
-                  <p className="mt-2 text-gray-700 text-lg leading-relaxed">{t(`เราจะโทรกลับที่ ${formData.phone} โดยเร็วที่สุด`, `We will call you back on ${formData.phone} as soon as possible.`)}</p>
-                  <p className="mt-6 text-gray-700 leading-relaxed">{t('มีบิลค่าไฟอยู่ใกล้ตัว ถ่ายรูปส่งมาทาง LINE ช่วยให้เสนอราคาได้แม่นขึ้น', 'Have your electricity bill nearby? A photo on LINE helps us quote more accurately.')}</p>
+                  <p className="mt-2 text-gray-700 text-lg leading-relaxed text-balance">{t(`เราจะโทรกลับที่ ${formData.phone} โดยเร็วที่สุด`, `We will call you back on ${formData.phone} as soon as possible.`)}</p>
+                  <p className="mt-6 text-gray-700 leading-relaxed text-balance">{t('มีบิลค่าไฟอยู่ใกล้ตัว ถ่ายรูปส่งมาทาง LINE ช่วยให้เสนอราคาได้แม่นขึ้น', 'Have your electricity bill nearby? A photo on LINE helps us quote more accurately.')}</p>
                   <div className="mt-5 flex flex-col sm:flex-row justify-center gap-3">
                     <a href="https://line.me/R/ti/p/@kbsolar" target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งบิลทาง LINE', 'Send the bill on LINE')}</a>
                     <button type="button" onClick={startAgain} className="btn-kb-ghost">{t('กรอกใหม่อีกครั้ง', 'Send another request')}</button>
