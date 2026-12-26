@@ -52,7 +52,9 @@ const Services = () => {
       title: t('ติดตามระบบและบำรุงรักษา', 'Monitoring & Maintenance'), 
       description: t('ระบบติดตามการผลิตไฟฟ้าแบบ Real-time พร้อมบริการดูแลรักษาตลอดอายุการใช้งาน', 'Real-time monitoring of power generation, with maintenance service for the life of the system.'), 
       features: [t('ติดตามระบบตลอด 24/7', '24/7 Monitoring'), t('บำรุงรักษาเชิงป้องกัน', 'Preventive Maintenance'), t('รายงานประสิทธิภาพการผลิต', 'Performance Reports')],
-      image: '/media/services/monitoring.webp'
+      image: '/media/services/monitoring.webp',
+      link: '/add-battery-to-solar',
+      linkText: t('มีโซลาร์แล้ว อยากเพิ่มแบตเตอรี่', 'Add a battery to your solar')
     }
   ];
 
@@ -83,7 +85,7 @@ const Services = () => {
               <h3 className="mt-6 text-xl lg:text-2xl font-bold text-kb-dark !leading-snug">{service.title}</h3>
               <p className="mt-2.5 text-gray-600 leading-relaxed">{service.description}</p>
               <p className="mt-3 text-kb-dark font-semibold text-base leading-relaxed">{service.features.join(', ')}</p>
-              {service.link && <Link to={service.link} className="mt-1 inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark">{t('ดูตัวอย่างงานและรายละเอียด', 'See examples and details')}</Link>}
+              {service.link && <Link to={service.link} className="mt-1 inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark">{service.linkText || t('ดูตัวอย่างงานและรายละเอียด', 'See examples and details')}</Link>}
             </article>
           ))}
         </div>

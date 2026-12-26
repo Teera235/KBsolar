@@ -87,6 +87,7 @@ const Footer = () => {
               <li><a href="/projects" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('ผลงาน', 'Projects')}</a></li>
               <li><a href="/solar-ev-3-phase" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('รถ EV / 3 เฟส', 'EV / 3-phase')}</a></li>
               <li><a href="/solar-factory-hotel-shop" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('โรงงาน / โรงแรม', 'Factories / hotels')}</a></li>
+              <li><a href="/add-battery-to-solar" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('เพิ่มแบตเตอรี่', 'Add a battery')}</a></li>
               <li><a href="/blog" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('บทความ', 'Articles')}</a></li>
               <li><a href="/#faq" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('คำถามที่พบบ่อย', 'FAQ')}</a></li>
               <li><a href="/#contact" className="inline-block py-1.5 text-gray-600 hover:text-kb-orange-dark transition-colors">{t('ติดต่อเรา', 'Contact Us')}</a></li>

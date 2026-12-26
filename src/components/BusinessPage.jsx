@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../i18n';
 import { usePageTitle } from '../seo';
 import { useTop } from '../page';
@@ -8,85 +7,13 @@ import { business, businessJobs } from '../data/business';
 import { projects } from '../data/projects';
 import { placeName } from '../data/places';
 import { photo } from '../photo';
-import { lineUrl } from '../line';
-import { sendToQuote } from '../quote';
 import { ContactButtons, Crumbs, JobGrid, Opening, wrap } from './ProjectPages';
+import AskChoices from './AskChoices';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 
 const h2 = 'text-2xl lg:text-4xl font-bold text-kb-dark !leading-[1.35]';
 const linkStyle = 'inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4 hover:text-kb-orange-dark';
-
-// `building` is the matching answer in the quote form
-const PLACES = [
-  { building: 'industrial', label: { th: 'โรงงาน', en: 'Factory' } },
-  { building: 'commercial', label: { th: 'โรงแรม / รีสอร์ท', en: 'Hotel / resort' } },
-  { building: 'commercial', label: { th: 'ร้านค้า / สำนักงาน', en: 'Shop / office' } },
-];
-const BILLS = [
-  { th: 'ไม่ถึง 10,000', en: 'Under 10,000' },
-  { th: '10,000-50,000', en: '10,000-50,000' },
-  { th: '50,000-100,000', en: '50,000-100,000' },
-  { th: 'มากกว่า 100,000', en: 'Over 100,000' },
-];
-
-const Choices = ({ label, options, picked, onPick, className }) => {
-  const { t } = useLang();
-  return (
-    <div role="group" aria-label={label}>
-      <p className="font-semibold">{label}</p>
-      <div className={`mt-3 grid gap-3 ${className}`}>
-        {options.map((o) => (
-          <button key={o.en} type="button" aria-pressed={picked === o} onClick={() => onPick(o)} className={`min-h-[3rem] rounded-xl px-2 py-2 font-semibold transition-colors ${picked === o ? 'bg-kb-orange text-kb-dark' : 'bg-white text-kb-dark hover:bg-orange-100'}`}>
-            {t(o)}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/** Place and bill go into the LINE message, or into the quote form. No price: these jobs are quoted one by one. */
-const AskBusiness = ({ className = '' }) => {
-  const { t } = useLang();
-  const [place, setPlace] = useState(null);
-  const [bill, setBill] = useState(null);
-  const placeOptions = PLACES.map((p) => p.label);
-  const answers = [
-    place && t(`สถานที่: ${place.th}`, `Building: ${place.en}`),
-    bill && t(`ค่าไฟเดือนละ ${bill.th} บาท`, `Monthly electricity bill: ${bill.en} THB`),
-  ].filter(Boolean);
-  const message = [t('สนใจติดตั้งโซลาร์เซลล์ให้ธุรกิจ', 'I am interested in solar for my business.'), ...answers, t(`ดูจากหน้า: ${business.title.th}`, `From the page: ${business.title.en}`)].join('\n');
-
-  return (
-    <section className={`bg-kb-peach text-kb-dark rounded-2xl p-6 sm:p-10 ${className}`}>
-      <h2 className="text-2xl lg:text-3xl font-bold !leading-[1.35]">{t('ให้ครูบอลประเมินให้ก่อน', 'Get a first estimate from Kru Ball')}</h2>
-      <div className="mt-6 space-y-6">
-        <Choices label={t('จะติดที่ไหน', 'Where is it for?')} options={placeOptions} picked={place} onPick={setPlace} className="sm:grid-cols-3" />
-        <Choices label={t('ค่าไฟเดือนละประมาณ (บาท)', 'Monthly bill, roughly (THB)')} options={BILLS} picked={bill} onPick={setBill} className="grid-cols-2 sm:grid-cols-4" />
-      </div>
-      <p className="mt-6 text-lg text-gray-700 leading-relaxed">{t('ส่งบิลค่าไฟกับรูปหลังคามาด้วย จะประเมินได้ใกล้เคียงขึ้น', 'Add your electricity bill and a photo of the roof for a closer estimate.')}</p>
-      <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-        <a href={lineUrl(message)} target="_blank" rel="noopener noreferrer" className="btn-kb"><MessageCircle className="w-5 h-5" />{t('ส่งให้ครูบอลทาง LINE', 'Send to Kru Ball on LINE')}</a>
-        <a href="tel:0872500566" className="btn-kb-ghost"><Phone className="w-5 h-5" />{t('โทร 087-250-0566', 'Call 087-250-0566')}</a>
-      </div>
-      <p className="mt-5 text-gray-700">
-        {t('ไม่สะดวกตอนนี้ ', 'Not a good time? ')}
-        <a
-          href="/#contact"
-          onClick={() => sendToQuote({
-            building: PLACES[placeOptions.indexOf(place)]?.building || '',
-            bill: bill && bill !== BILLS[0] ? 'over6000' : '',
-            about: [t(business.title), ...answers].join(', '),
-          })}
-          className="inline-block py-2 font-semibold text-kb-dark underline decoration-kb-orange decoration-2 underline-offset-4"
-        >
-          {t('ฝากเบอร์ให้เราโทรกลับ', 'Leave your number and we will call back')}
-        </a>
-      </p>
-    </section>
-  );
-};
 
 /** One weekday: the hours the rate is high, and the hours the sun is up under them. */
 const DayBar = () => {
@@ -215,7 +142,7 @@ const BusinessPage = () => {
               </div>
             ))}
           </div>
-          <AskBusiness className="mt-14 lg:mt-20" />
+          <AskChoices {...business.ask} about={business.title} className="mt-14 lg:mt-20" />
         </section>
       </main>
       <Footer />

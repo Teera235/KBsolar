@@ -208,6 +208,7 @@ export const guides = [
           th: ['ชั่วโมงในตารางเท่ากับใช้ไฟต่อเนื่องราว 1.4 kW ถ้าเปิดแอร์หลายตัวพร้อมกันจะหมดเร็วกว่านี้ ถ้าเปิดแค่ไฟ พัดลม ตู้เย็น จะอยู่ได้นานกว่า'],
           en: ['These hours assume a steady load of about 1.4 kW. Several air conditioners at once will drain it faster; just lights, fans and a fridge will last longer.'],
         },
+        link: { to: '/add-battery-to-solar', th: 'มีโซลาร์อยู่แล้ว ดูวิธีเพิ่มแบตเตอรี่', en: 'Already have solar? How to add a battery' },
       },
       {
         h: { th: 'แบตเตอรี่ช่วยประหยัดได้แค่ไหน', en: 'How much a battery saves' },

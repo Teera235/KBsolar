@@ -108,7 +108,35 @@ export const business = {
         th: 'ได้ แต่ต้องดูอุปกรณ์เดิมก่อน ร้านเครื่องเขียนที่อำนาจเจริญและร้านเต้าหู้ที่นครปฐมใช้ชุดเดิมต่อ แล้วเพิ่มแผงกับแบตเตอรี่ให้ทำงานร่วมกัน',
         en: 'Yes, once we have checked what you have. A stationery shop in Amnat Charoen and a tofu maker in Nakhon Pathom both kept their old systems and added panels and batteries to work alongside.',
       },
-      link: { to: '/projects/sigenergy-25kw-3-phase-battery-54kwh-tofu-nakhon-pathom-69', th: 'ดูงานร้านเต้าหู้', en: 'See the tofu maker\'s job' },
+      link: { to: '/add-battery-to-solar', th: 'ดูวิธีเพิ่มแบตเตอรี่ให้ระบบเดิม', en: 'See how to add a battery' },
     },
   ],
+
+  // `quote` is the matching answer in the quote form; its bill ranges stop at 6,000 THB
+  ask: {
+    title: { th: 'ให้ครูบอลประเมินให้ก่อน', en: 'Get a first estimate from Kru Ball' },
+    intro: { th: 'สนใจติดตั้งโซลาร์เซลล์ให้ธุรกิจ', en: 'I am interested in solar for my business.' },
+    note: { th: 'ส่งบิลค่าไฟกับรูปหลังคามาด้วย จะประเมินได้ใกล้เคียงขึ้น', en: 'Add your electricity bill and a photo of the roof for a closer estimate.' },
+    groups: [
+      {
+        label: { th: 'จะติดที่ไหน', en: 'Where is it for?' }, className: 'sm:grid-cols-3',
+        say: (o, lang) => (lang === 'th' ? `สถานที่: ${o}` : `Building: ${o}`),
+        options: [
+          { th: 'โรงงาน', en: 'Factory', quote: { building: 'industrial' } },
+          { th: 'โรงแรม / รีสอร์ท', en: 'Hotel / resort', quote: { building: 'commercial' } },
+          { th: 'ร้านค้า / สำนักงาน', en: 'Shop / office', quote: { building: 'commercial' } },
+        ],
+      },
+      {
+        label: { th: 'ค่าไฟเดือนละประมาณ (บาท)', en: 'Monthly bill, roughly (THB)' }, className: 'grid-cols-2 sm:grid-cols-4',
+        say: (o, lang) => (lang === 'th' ? `ค่าไฟเดือนละ ${o} บาท` : `Monthly electricity bill: ${o} THB`),
+        options: [
+          { th: 'ไม่ถึง 10,000', en: 'Under 10,000' },
+          { th: '10,000-50,000', en: '10,000-50,000', quote: { bill: 'over6000' } },
+          { th: '50,000-100,000', en: '50,000-100,000', quote: { bill: 'over6000' } },
+          { th: 'มากกว่า 100,000', en: 'Over 100,000', quote: { bill: 'over6000' } },
+        ],
+      },
+    ],
+  },
 };
