@@ -4,8 +4,8 @@ import { useLang } from '../i18n';
 import { lineUrl } from '../line';
 import { BILLS, sendToQuote } from '../quote';
 
-/** Pick a bill, see a likely size and price, then ask on LINE, by phone or through the form. `about` names the page. */
-const AskBox = ({ about, className = '' }) => {
+/** Pick a bill, see a likely size and price, then ask on LINE, by phone or through the form. `about` names the page; `note` says what the price leaves out. */
+const AskBox = ({ about, note, className = '' }) => {
   const { t } = useLang();
   const [picked, setPicked] = useState(null);
   const message = [
@@ -33,6 +33,7 @@ const AskBox = ({ about, className = '' }) => {
       <p aria-live="polite" className="mt-6 min-h-[3.5rem] text-lg text-gray-700 leading-relaxed">
         {!picked && t('เลือกช่วงค่าไฟ (บาท) แล้วดูขนาดกับราคาเริ่มต้นได้ทันที', 'Pick a range (THB) to see a likely size and starting price.')}
         {picked?.size && t(`น่าจะเหมาะกับระบบ On-Grid ${picked.size} ราคาเริ่มต้น ${picked.price} บาท ส่งรูปบิลค่าไฟมาให้ครูบอลดูขนาดที่แน่นอนได้`, `An on-grid ${picked.size} system is a likely fit, from ${picked.price} THB. Send Kru Ball a photo of your bill to confirm the size.`)}
+        {picked?.size && note && <strong className="block mt-1 font-semibold text-kb-dark">{note}</strong>}
         {picked && !picked.size && t('น่าจะต้องใช้ระบบ 8-10kW ขึ้นไป ส่งรูปบิลค่าไฟมาให้ครูบอลออกแบบและเสนอราคาให้', 'You will likely need 8-10kW or more. Send Kru Ball a photo of your bill for a design and a quote.')}
       </p>
       <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">

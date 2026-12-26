@@ -119,7 +119,7 @@ const EvPage = () => {
               </div>
             ))}
           </div>
-          <AskBox about={t(ev.title)} className="mt-14 lg:mt-20" />
+          <AskBox about={t(ev.title)} note={t('ราคานี้เป็นระบบ 1 เฟส ยังไม่รวมที่ชาร์จรถ', 'This price is for single-phase supply and does not include a car charger.')} className="mt-14 lg:mt-20" />
         </section>
       </main>
       <Footer />
