@@ -1,122 +1,118 @@
-# KB SOLAR Website
+<div align="center">
 
-เว็บไซต์ทางการของ **KB SOLAR** ผู้ให้บริการออกแบบและติดตั้งระบบโซลาร์เซลล์ครบวงจร
-พัฒนาด้วย React + Tailwind CSS และ deploy บน Vercel
+<img src=".github/readme/logo.webp" alt="KB Solar Energy logo" width="84" />
 
-> Production: <https://www.kb-solarenergy.com>
+# KB Solar Energy
 
----
+The website of a solar installer in Thailand. It shows real installations, estimates savings and turns visitors into quote requests.
 
-## Tech Stack
+[**Visit the live site**](https://www.kb-solarenergy.com) &nbsp;|&nbsp; [Installations](https://www.kb-solarenergy.com/projects) &nbsp;|&nbsp; [Buyer guides](https://www.kb-solarenergy.com/blog)
 
-| หมวด | เทคโนโลยี |
-| --- | --- |
-| Framework | React 18 (Create React App) |
-| Styling | Tailwind CSS 3, PostCSS, Autoprefixer |
-| Animation | Framer Motion |
-| Charts | Recharts |
-| Routing | React Router DOM v7 |
-| Icons | Lucide React |
-| Forms | EmailJS |
-| Analytics | Vercel Analytics |
-| Image Pipeline | Sharp (WebP conversion) |
-| Hosting | Vercel |
+![React 18](https://img.shields.io/badge/React_18-0D1B2E?logo=react&logoColor=61DAFB) ![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS_3-0D1B2E?logo=tailwindcss&logoColor=38BDF8) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0D1B2E?logo=framer&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-0D1B2E?logo=vercel&logoColor=white)
 
----
+<a href="https://www.kb-solarenergy.com"><img src=".github/readme/home.webp" alt="KB Solar home page with owner Kru Ball in front of a solar rooftop" width="100%" /></a>
 
-## Project Structure
+</div>
 
+## The project
+
+KB Solar designs and installs solar systems for homes, shops, hotels and factories. Someone thinking about solar wants to know three things before they call: what it costs, what it saves, and whether the team has done a job like theirs.
+
+The site is built around those questions. It is in Thai with a full English version, and made to work well on phones.
+
+| 88 | 24 | 116 | 2 |
+| :---: | :---: | :---: | :---: |
+| installations, each with its own page | Thai provinces covered, plus Laos | pages ready for search engines | languages |
+
+## What we built
+
+### Every installation is a page
+
+Each job has its own address with photos, equipment, panel capacity and estimated savings. Visitors can browse by building type or province.
+
+<a href="https://www.kb-solarenergy.com/projects/sigenergy-20kw-3-phase-ev-charger-bangkok-48"><img src=".github/readme/job.webp" alt="Page for a 20 kW installation in Bangkok" width="100%" /></a>
+
+### A map of the work
+
+Pick a province to see the jobs there. Bangkok and its neighbours get a magnified inset, because they are too small to tap at country scale.
+
+<img src=".github/readme/map.webp" alt="Map of Thailand shaded by number of installations, with a magnified Bangkok area" width="100%" />
+
+### A savings calculator that uses real prices
+
+Enter a monthly bill and the share of power used by day. The calculator suggests a system size, its package price, the monthly saving and the payback time. It counts only the power used while the panels are producing, so the estimate stays cautious.
+
+<img src=".github/readme/calculator.webp" alt="Calculator result for a 4,500 baht monthly bill" width="100%" />
+
+### Made for the phone in your hand
+
+The quote form is mostly taps, and it carries over the answers from the calculator. A LINE chat button stays on screen for people who would rather message.
+
+<img src=".github/readme/phones.webp" alt="Four phone screens: Thai home page, installation page, calculator result and quote form" width="100%" />
+
+### Pages for specific buyers
+
+Fifteen guides and news posts, plus a dedicated page for [EV owners and three-phase homes](https://www.kb-solarenergy.com/solar-ev-3-phase), answer common questions. The guides link to matching installations.
+
+<a href="https://www.kb-solarenergy.com/solar-ev-3-phase"><img src=".github/readme/ev.webp" alt="Page about solar for EV charging and three-phase homes" width="100%" /></a>
+
+## Faster on slow phones
+
+Time until the first content is visible, before and after the December 2026 speed work:
+
+| Page | Before | After |
+| --- | ---: | ---: |
+| Home | 12.4 s | **1.3 s** |
+| Installations | 12.6 s | **0.8 s** |
+| EV and three-phase | 7.1 s | **0.8 s** |
+
+<sub>Lab test with a simulated phone: 390 px screen, slow 4G (1.6 Mbps, 150 ms delay) and a processor slowed four times. Large photos finish loading later.</sub>
+
+Three changes made the difference:
+
+- **Content first.** Pages arrive as finished HTML, and React takes over without redrawing them. A loading screen used to cover content that was already there.
+- **Only the code a page needs.** The first download went from 333 KB to 66 KB of compressed JavaScript.
+- **Photos cut for the screen.** Phones get smaller copies in place of desktop files.
+
+## How it works
+
+```mermaid
+flowchart LR
+  D["Content in src/data"] --> B["React build"]
+  B --> P["Prerender: one HTML file per page"]
+  P --> V["Vercel"]
+  V --> U["Visitor"]
+  U -->|quote form| E["Email via EmailJS"]
+  U -->|second copy| S["Google Sheet"]
 ```
-KBsolar/
-├── docs/                    เอกสารโครงการ (architecture, deployment, assets)
-├── public/                  static assets ที่ publish ตรงจาก /
-│   ├── BRAND/               โลโก้แบรนด์พาร์ทเนอร์ (Solis, AIKO, JA, LVTopSun)
-│   ├── Blog/                รูปปกบทความ
-│   ├── Process/             ภาพขั้นตอนการติดตั้ง
-│   ├── Teerathap-logo/      โลโก้บริษัทในเครือ
-│   ├── diagrams/            ไดอะแกรมในบทความ
-│   ├── partners/            โลโก้พาร์ทเนอร์ขนาดย่อ
-│   ├── projects/            อัลบั้มรูปผลงานตามวันที่
-│   └── services/            รูปหมวดบริการ
-├── scripts/                 สคริปต์เสริม (build/asset tooling)
-│   ├── convert-to-webp.js   แปลง jpg/png เป็น webp
-│   └── update-to-webp.js    อัปเดต reference ในโค้ดให้เป็น .webp
-├── src/
-│   ├── components/          UI components แยกตามหน้าที่
-│   ├── pages/               หน้า route-level
-│   ├── App.js               root component / router
-│   ├── index.js             React entry
-│   └── index.css            Tailwind directives + global styles
-├── .env.example             ตัวอย่างค่าที่ต้องใช้ (copy เป็น .env)
-├── package.json
-├── tailwind.config.js
-├── postcss.config.js
-└── vercel.json              config routing/headers บน Vercel
-```
 
-รายละเอียดเต็มดูที่ [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **One source for content.** Jobs, guides and prices live in [`src/data`](src/data). Adding a job there creates its page, map entry and sitemap entry.
+- **Readable without JavaScript.** [`scripts/prerender.js`](scripts/prerender.js) writes each page with its own title, share image and structured data for search engines and AI assistants.
+- **Enquiries are kept twice.** The form sends an email and saves a copy to a Google Sheet. If both fail, the visitor is offered LINE and phone.
 
----
+## Run it locally
 
-## Getting Started
-
-ต้องใช้ **Node.js 18+**
+You need Node.js 20 or newer. The repository includes the original job photos, so a shallow clone saves time.
 
 ```bash
-# ติดตั้ง dependencies
+git clone --depth 1 https://github.com/Teera235/KBsolar.git
+cd KBsolar
 npm install
-
-# copy environment file แล้วใส่ค่าของคุณ
-cp .env.example .env
-
-# เริ่ม dev server ที่ http://localhost:3000
 npm start
 ```
 
----
+The site opens at `http://localhost:3000`. The quote form there is connected to the real inbox, so please do not send test enquiries.
 
-## Available Scripts
-
-| คำสั่ง | ทำอะไร |
+| Command | What it does |
 | --- | --- |
-| `npm start` | รัน dev server (React Scripts) |
-| `npm run build` | สร้าง production build ที่โฟลเดอร์ `build/` |
-| `npm test` | รัน test suite (CRA default) |
-| `npm run images:convert` | แปลงรูป jpg/png ภายใต้ `public/` เป็น `.webp` |
-| `npm run images:rewrite` | อัปเดต reference ในโค้ดให้ชี้ไฟล์ `.webp` |
-| `npm run media` | สร้างรูปผลงาน (ตัดแถบติดต่อท้ายรูปโพสต์ออก) และรูปพื้นหลัง hero ขนาดเว็บ ลง `public/media/` — รันทุกครั้งที่เพิ่มผลงานใหม่ใน `Projects.jsx` |
+| `npm start` | Runs the development server |
+| `npm run build` | Builds the site and prerenders every page into `build/` |
+| `npm run media` | Creates web-sized photos after you add a job |
 
-หลังเพิ่มรูปใหม่: รัน `npm run images:convert` แล้วค่อย commit
-ทั้งไฟล์ต้นฉบับและ `.webp` (หรือจะเก็บเฉพาะ `.webp` ก็ได้)
+Merging to `main` publishes the site through Vercel.
 
----
+## Credits
 
-## Deployment
+Designed and developed by [Teerathap Yaisungnoen](https://github.com/Teera235) for KB Solar Energy Co., Ltd.
 
-โปรเจกต์ deploy อัตโนมัติผ่าน Vercel ทุกครั้งที่ push ไปยัง `main`
-
-- production build command: `npm run build`
-- output directory: `build/`
-- SPA routing และ security headers ตั้งไว้ใน [`vercel.json`](vercel.json)
-
-ถ้าต้อง deploy ด้วยตัวเอง:
-
-```bash
-npm install -g vercel
-vercel --prod
-```
-
----
-
-## Documentation
-
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — โครงสร้างแอป, routing, data flow
-- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — ขั้นตอน deploy และ rollback
-- [`docs/ASSETS.md`](docs/ASSETS.md) — การจัดการรูป, WebP pipeline, naming convention
-- [`docs/CHANGELOG.md`](docs/CHANGELOG.md) — บันทึกการเปลี่ยนแปลง
-
----
-
-## License
-
-© KB SOLAR. All rights reserved.
+© KB Solar Energy. All rights reserved.
