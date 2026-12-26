@@ -5,6 +5,7 @@
  *     posts carry along their bottom cut off (the lowest 12.8%), up to 1600px wide,
  *     an 800px copy in media/work/sm for cards and phones, and a 480px copy in media/work/xs for small cards
  *   - media/sky-1200.webp, media/sky-2000.webp: the hero background at two widths
+ *   - media/sky-phone.webp: the part of that background a phone shows
  *   - media/steps/<name>.webp: one picture per working step, cut out of the collages in public/Process
  *   - media/services/<name>.webp: the service cards
  *   - media/scene/<name>.webp: large photos for full-width areas, at full size, strip cut off, one tone,
@@ -53,6 +54,11 @@ async function main() {
   const hero = source('/projects/12-05-2025/4.webp');
   await save(hero, path.join(out, 'sky-1200.webp'), 1200, { quality: 82, crop: true });
   await save(hero, path.join(out, 'sky-2000.webp'), 2000, { quality: 82, crop: true });
+  // Phones see about half the width of the photo: keep 65% of it, placed so that object-position 70% still fits
+  const full = await sharp(path.join(out, 'sky-2000.webp')).metadata();
+  const w = Math.round(full.width * 0.65);
+  await sharp(path.join(out, 'sky-2000.webp')).extract({ left: Math.round(full.width * 0.245), top: 0, width: w, height: full.height })
+    .resize({ width: 1100 }).webp({ quality: 80, effort: 6 }).toFile(path.join(out, 'sky-phone.webp'));
   await save(path.join(pub, 'teacher.webp'), path.join(out, 'kruball-720.webp'), 720, { quality: 82 }); // hero cut-out on phones
   fs.mkdirSync(path.join(out, 'steps'), { recursive: true });
   const panes = {
