@@ -76,15 +76,12 @@ Three changes made the difference:
 
 ## How it works
 
-```mermaid
-flowchart LR
-  D["Content in src/data"] --> B["React build"]
-  B --> P["Prerender: one HTML file per page"]
-  P --> V["Vercel"]
-  V --> U["Visitor"]
-  U -->|quote form| E["Email via EmailJS"]
-  U -->|second copy| S["Google Sheet"]
-```
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme/flow-phone-dark.webp" />
+  <source media="(max-width: 600px)" srcset=".github/readme/flow-phone-light.webp" />
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/flow-dark.webp" />
+  <img src=".github/readme/flow-light.webp" alt="Jobs, guides and prices become 116 finished pages, which visitors open through Vercel. A quote request goes to email and to a Google Sheet." width="100%" />
+</picture>
 
 - **One source for content.** Jobs, guides and prices live in [`src/data`](src/data). Adding a job there creates its page, map entry and sitemap entry.
 - **Readable without JavaScript.** [`scripts/prerender.js`](scripts/prerender.js) writes each page with its own title, share image and structured data for search engines and AI assistants.
