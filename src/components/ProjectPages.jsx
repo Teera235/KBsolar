@@ -58,7 +58,7 @@ export const JobGrid = ({ jobs, heading: Heading = 'h2', children }) => {
         <Link key={p.id} to={`/projects/${p.slug}`} className="group">
           <div className="card-kb-img rounded-2xl aspect-[4/3]"><img loading="lazy" {...photo(p.images[0], '(max-width: 1023px) 50vw, 380px', true)} alt="" className="w-full h-full object-cover" /></div>
           <Heading className="mt-4 text-base lg:text-xl font-bold text-kb-dark leading-snug group-hover:text-kb-orange-dark transition-colors">{tx(p.title)}</Heading>
-          <p className="mt-1 text-gray-600">{t(placeName(p.location))} <span className="ml-2 font-semibold text-kb-dark whitespace-nowrap">{p.systemSize} kWp</span></p>
+          <p className="mt-1 text-gray-600 flex flex-wrap gap-x-3">{t(placeName(p.location))} <span className="font-semibold text-kb-dark whitespace-nowrap">{p.systemSize} kWp</span></p>
         </Link>
       ))}
       {children}
