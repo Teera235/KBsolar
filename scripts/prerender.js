@@ -42,6 +42,7 @@ const { projects, provincePages, provincePage, projectHeading, sizeRange, posted
 const { korat } = require('../src/data/korat');
 const { ev } = require('../src/data/ev');
 const { business: businessPage } = require('../src/data/business');
+const { addBattery } = require('../src/data/addBattery');
 const { blogContent } = require('../src/components/BlogDetail');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -135,7 +136,7 @@ for (const area of provincePages) {
     ] : [])],
   });
 }
-for (const [page, serviceType] of [[ev, 'ติดตั้งโซลาร์เซลล์พร้อมที่ชาร์จรถ EV และระบบ 3 เฟส'], [businessPage, 'ติดตั้งโซลาร์เซลล์สำหรับโรงงาน โรงแรม ร้านค้า และสำนักงาน']]) {
+for (const [page, serviceType] of [[ev, 'ติดตั้งโซลาร์เซลล์พร้อมที่ชาร์จรถ EV และระบบ 3 เฟส'], [businessPage, 'ติดตั้งโซลาร์เซลล์สำหรับโรงงาน โรงแรม ร้านค้า และสำนักงาน'], [addBattery, 'เพิ่มแบตเตอรี่ให้ระบบโซลาร์เซลล์เดิม']]) {
   const url = `/${page.slug}`;
   pages.push({
     url, file: `${page.slug}/index.html`, title: page.pageTitle, description: page.pageDescription, type: 'website', image: sharePicture(page.slug, url),
